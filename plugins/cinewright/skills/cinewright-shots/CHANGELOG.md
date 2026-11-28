@@ -7,6 +7,11 @@ Entry shape: `### C-20261121-1 · 2026-11-21 · Card field transition_in and TRA
 - files: references/shot-list-order.md; shared/schemas/shot-card.schema.json; shared/lib/cine.py
 - McCloud's six transitions as an optional card field; continuity diff TRANSITION warns when one type passes 80% of five or more cuts. Test: test_dread_build_and_transition_mix.
 
+### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
+- because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
+- files: references/held-stills.md (new, from shared/vocab), needs.json
+- Held, zoomed or looped stills show nothing mid-motion; a chain of stills widens or steps back through a centred opening about three fifths wide. Video prompts keep mid-action verbs. <!-- harvestwright: kevintngo-zoom1 https://github.com/kevintngo/zoom1 tier - 2026-11-28 -->
+
 ### C-20261101-1 · 2026-11-01 · Scene setups for fights, chases, cars and arguments (MS1)
 - because: book distillation (Kenworthy, *Master Shots* Vol. 1, 2009), pre-approved
 - files: references/scene-setups.md (new), references/blocking.md, SKILL.md
