@@ -18,6 +18,7 @@ volatile_claims: ["Kling 3.0 binds a voice to an Element from 5-30 s of speech",
 - Reference-video models (Wan2.6-R2V, Sora 2 cameos) take look and voice from a video of a consenting person.
 - The take's voice drifts but acting and lips are right: convert its dialogue to the reference voice and keep the timing (entry voice-conversion).
 - The line or its timing changes: generate it from the locked voice, then lip-sync the picture (InfiniteTalk, MuseTalk 1.5, Kling Lip Sync) or keep the mouth off screen.
+- A static portrait that only needs to talk (narrator insert, a speaking painting, a dialogue preview before paying for a video render): Ampixa talkinghead (Apache-2.0, Ditto + LivePortrait, 168-248 MB) animates head and shoulders from one frontal, mouth-closed photo. Head only, no body or camera motion; lip sync a little below Ditto; CPU took about 31x real time here (8.5 s clip in 264 s), real time needs Core ML or TensorRT. Not for film shots. (harvest 2026-11-28)
 - A line you will replace: ask the model for clean dialogue, no music, low ambience; cinewright-sound rebuilds the bed.
 - Dubbing an existing clip (single user report, untested here): pull the voice off a noisy track with SAM-Audio Large (it beat MelBandRoFormer there), fit each translated line to the original line's length before TTS (Fish S2 Pro in that report), then lip-sync.
 
