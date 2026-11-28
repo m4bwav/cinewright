@@ -7,6 +7,11 @@ Entry shape: `### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinem
 - files: references/filtration.md (new), SKILL.md (Step 3 pointer)
 - Filter looks as visible traits, mist vs fog vs double fog, one grade per scene with neighbours matched, eyes sharp, no cancelling stacks, partial polarizing. Book rules, unverified.
 
+### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
+- because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
+- files: references/held-stills.md (new, from shared/vocab), needs.json
+- Held, zoomed or looped stills show nothing mid-motion; a chain of stills widens or steps back through a centred opening about three fifths wide. Video prompts keep mid-action verbs. <!-- harvestwright: kevintngo-zoom1 https://github.com/kevintngo/zoom1 tier - 2026-11-28 -->
+
 ### C-20261117-1 · 2026-11-17 · Low-key practical recipe (In Praise of Shadows)
 - because: book distillation (technique-harvest round 20), R-20261117-1
 - files: references/light-sources.md (one rule)
