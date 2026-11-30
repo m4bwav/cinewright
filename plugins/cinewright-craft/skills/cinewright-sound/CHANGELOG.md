@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261129-1 · 2026-11-29 · voice fit: narration cues fitted to the timeline
+- because: harvest mt-party (MengTo/a-long-expected-party, MIT): a timeline-driven film fits each spoken cue to the gap before the next by a capped, pitch-kept speed-up. Held-out 6-cue list: overlaps 4 (4.40 s) placed as-is, 1 (0.09 s) after fit.
+- files: SKILL.md (Step 4), shared/lib/cine.py (`voice fit`), tests/test_cine.py
+- Step 4 points to `CINE voice fit`, which reports rate, room and leftover overlap per cue and prints the adelay/atempo/amix chain.
+
 ### C-20261114-1 · 2026-11-14 · Reduced sound, music as refrain (Sculpting in Time)
 - because: book distillation (technique-harvest), R-20261114-1
 - files: references/sound-layers.md, music-spotting.md

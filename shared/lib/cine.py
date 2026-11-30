@@ -15,10 +15,12 @@ Run it; do not read it. Python 3.9+, standard library only.
   python scripts/cine.py takes log PROJECT --card ID --model M --verdict V | takes lastframe CLIP --out PNG
   python scripts/cine.py voice measure FILE [--start S --end S] [--text LINE] | voice ref FILE --out WAV
   python scripts/cine.py voice check PROJECT [--character ID --clip FILE [--start S --end S]]
+  python scripts/cine.py voice fit CUES.json [--runtime S] [--filter]
 
 A PROJECT folder holds bibles/style.json, characters.json, locations.json,
 scenes.json and cards/*.json (one shot card per file).
 """
+# harvestwright: mt-party https://github.com/MengTo/a-long-expected-party tier - 2026-11-29
 import argparse
 import datetime
 import hashlib
@@ -2648,7 +2650,39 @@ def voice_baseline(p, cid):
             "tolerance_st": v.get("tolerance_st", 2.0), "refs": ms}
 
 
+
+def voice_fit(cues, runtime=None, gap=0.25, max_rate=1.4):
+    cues, rows = sorted(cues, key=lambda c: float(c["start"])), []
+    for i, c in enumerate(cues):
+        t = float(c["start"])
+        d = float(c["seconds"]) if c.get("seconds") is not None else float(json.loads(run_tool([need_tool("ffprobe"),
+            "-v", "error", "-show_entries", "format=duration", "-of", "json", str(c["file"])]).stdout)["format"]["duration"])
+        end = float(cues[i + 1]["start"]) if i + 1 < len(cues) else runtime
+        room = None if end is None else float(end) - t - gap
+        rate = 1.0 if room is None else max_rate if room <= 0 else min(max(d / room, 1.0), max_rate)
+        over = 0.0 if room is None else max(0.0, d / rate - max(room, 0.0))
+        rows.append({"start": t, "seconds": round(d, 3), "room": None if room is None else round(room, 3), "rate": round(rate, 3),
+                     "played": round(d / rate, 3), "over": round(over, 3)})
+    return rows
+
+
+def voice_fit_filter(rows):
+    p = ["[%d:a]%sadelay=%d|%d[v%d]" % (i, ("atempo=%.4f," % r["rate"]) if r["rate"] > 1.0005 else "",
+         round(r["start"] * 1000), round(r["start"] * 1000), i) for i, r in enumerate(rows)]
+    return ";".join(p + ["%samix=inputs=%d:normalize=0[vo]" % ("".join("[v%d]" % i for i in range(len(rows))), len(rows))])
+
+
 def cmd_voice(ctx, a):
+    if a.cmd == "fit":
+        cues = json.loads(Path(a.cues).read_text(encoding="utf-8"))
+        rows = voice_fit(cues, a.runtime, max_rate=a.max_rate)
+        for r in rows:
+            print("%7.2fs line %.2fs room %s x%.2f%s" % (r["start"], r["seconds"], r["room"], r["rate"],
+                  " OVER %.2fs: move the next cue or cut words" % r["over"] if r["over"] else ""))
+        print("voice fit: %d sped up, %d over" % (sum(r["rate"] > 1 for r in rows), sum(r["over"] > 0 for r in rows)))
+        if a.filter:
+            print(voice_fit_filter(rows))
+        return 1 if any(r["over"] > 0 for r in rows) else 0
     if a.cmd == "measure":
         m = voice_measure(a.file, a.start, a.end, a.text)
         print(json.dumps(m, indent=2) if a.json else "\n".join(voice_lines(m)))
@@ -2838,6 +2872,11 @@ def build_parser(prog="cine.py"):
     s.add_argument("--end", type=float)
     s.add_argument("--text", help="the words said, for pace")
     s.add_argument("--json", action="store_true")
+    s = v.add_parser("fit", help="speed narration lines into their room before the next cue; flag overlaps")
+    s.add_argument("cues", help="JSON [{start, file or seconds}]")
+    s.add_argument("--runtime", type=float, help="film length: room for the last cue")
+    s.add_argument("--max-rate", type=float, default=1.4, help="fastest speed-up")
+    s.add_argument("--filter", action="store_true", help="print the ffmpeg filter_complex")
     s = v.add_parser("ref", help="cut a clean mono reference clip for a cloning engine")
     s.add_argument("file")
     s.add_argument("--out", required=True)
