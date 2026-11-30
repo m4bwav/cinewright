@@ -38,7 +38,7 @@ Resample to 48 kHz, keep the usable dialogue, cover seams with continuous ambien
 
 ## Step 4: mix and loudness
 
-1. Mix in order: dialogue, effects, ambience, music (`kb show mix-and-loudness`).
+1. Mix in order: dialogue, effects, ambience, music (`kb show mix-and-loudness`). Narration over a timeline: list each line's start and file in a JSON file, run `CINE voice fit cues.json --runtime <film s> --filter`; it speeds a line into the room before the next one (pitch kept, at most x1.4) and prints the ffmpeg chain that places them. An OVER line means move the next cue or cut words, not a faster read.
 2. Reach the target once on the whole mix: measure, gain and limiter if the peak needs room, then a linear loudnorm pass.
 3. Run `CINE qc loud <mix> --preset <target>` on the mix and on the delivery file; both must PASS. Quote the lines.
 4. Stems (dialogue, music, effects) take the same gain as the mix.

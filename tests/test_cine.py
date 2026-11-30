@@ -1796,6 +1796,24 @@ class TestVoice(Base):
         self.assertAlmostEqual(m["wpm"], 120, delta=12)
         self.assertEqual(m["warnings"], [])
 
+    def test_fit_speeds_lines_into_their_room_and_flags_the_rest(self):
+        cues = self.tmp / "cues.json"
+        lib.write_text(cues, json.dumps([{"start": 0, "seconds": 3}, {"start": 3.25, "seconds": 4.2},
+                                         {"start": 6.5, "seconds": 6}, {"start": 10, "seconds": 1}]))
+        code, text = run("voice", "fit", cues, "--runtime", "12", "--json")
+        self.assertEqual(code, 1, text)
+        rows = json.loads(text)["cues"]
+        self.assertEqual(rows[0]["rate"], 1.0)
+        self.assertAlmostEqual(rows[1]["rate"], 4.2 / 3.0, places=3)
+        self.assertEqual(rows[2]["rate"], 1.4)
+        self.assertAlmostEqual(rows[2]["over"], 6 / 1.4 - 3.25, places=2)
+        self.assertEqual(rows[3]["over"], 0)
+        self.assertIn("[1:a]atempo=1.4000,adelay=3250|3250[v1]", json.loads(text)["filter"])
+        lib.write_text(cues, json.dumps([{"start": 0, "seconds": 2}, {"start": 5, "seconds": 2}]))
+        code, text = run("voice", "fit", cues)
+        self.assertEqual(code, 0, text)
+        self.assertIn("0 sped up, 0 still over", text)
+
     def test_ref_cuts_a_span(self):
         src = tone(self.tmp / "take.wav", 220, seconds=6)
         out = self.tmp / "ref.wav"
