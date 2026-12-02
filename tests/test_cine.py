@@ -1796,6 +1796,26 @@ class TestVoice(Base):
         self.assertAlmostEqual(m["wpm"], 120, delta=12)
         self.assertEqual(m["warnings"], [])
 
+    def test_captions_cut_long_cues_at_clause_marks_and_time_by_characters(self):
+        self.assertEqual(lib.caption_split("Merchants traded promises, not flowers; nobody saw the bulbs."),
+                         ["Merchants traded promises,", "not flowers; nobody saw the bulbs."])
+        self.assertEqual(lib.caption_split("A line just over the width limit at 46 cols."), ["A line just over the width limit at 46 cols."])
+        self.assertEqual(lib.caption_split("It was 330\u00a0000 km away from the Earth when the oxygen tank burst"),
+                         ["It was 330\u00a0000 km away from the", "Earth when the oxygen tank burst"])
+        self.assertEqual(lib.caption_width("宇宙"), 4)
+        self.assertEqual(len(lib.caption_split("あ" * 30)), 2)
+        rows = lib.voice_captions([{"start": 0, "end": 4, "text": "aaaaaaaaaaaaaaaaaaaaaaaaa, bbbbbbbbbbbbbbbbbbbbbbbbb"},
+                                   {"start": 4.5, "seconds": 1, "text": "Short."}])
+        self.assertEqual([r["start"] for r in rows], [0, 2.039, 4.5])
+        self.assertEqual(rows[1]["end"], 4.5)
+        self.assertEqual(rows[2]["end"], 6.5)
+        self.assertEqual(lib.srt_time(3723.5), "01:02:03,500")
+        cues = self.tmp / "caps.json"
+        lib.write_text(cues, json.dumps([{"start": 0, "end": 3, "text": "x" * 60}]))
+        code, text = run("voice", "captions", cues, "--out", self.tmp / "caps.srt")
+        self.assertEqual(code, 1, text)
+        self.assertIn("WIDE 0.00s", text)
+
     def test_fit_speeds_lines_into_their_room_and_flags_the_rest(self):
         rows = lib.voice_fit([{"start": 0, "seconds": 3}, {"start": 3.25, "seconds": 4.2},
                               {"start": 6.5, "seconds": 6}, {"start": 10, "seconds": 1}], runtime=12)

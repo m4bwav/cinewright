@@ -1,0 +1,3 @@
+## [2026-12-01] add | voice captions: narration cues to a readable SRT (0.6.34)
+
+Harvest d12-papermorph (DozenTwelve/Papermorph, MIT). `cine.py voice captions CUES.json [--width 42] [--out F.srt]`: a cue wider than 42 columns (CJK counts 2) is cut at the clause mark nearest its middle, else at the nearest space when over by a fifth (halves of a cut cue cut at any space), else between CJK characters; no-break spaces never cut; pieces timed by character share, last piece lingers 1 s or until the next cue. Held-out 6-cue list: 5 cues wider than 42 before, 0 after. shared/lib is 199 KB LF (203 KB if checked out CRLF): added .gitattributes `*.py text eol=lf` so Windows CI measures LF. The next shared/lib addition needs a trim first.
