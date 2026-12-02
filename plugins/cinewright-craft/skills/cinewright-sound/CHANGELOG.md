@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261201-1 · 2026-12-01 · voice captions: narration cues to a readable SRT (0.6.34)
+- because: harvest d12-papermorph (DozenTwelve/Papermorph, MIT, captions rule in its core/sound reference): a cue wider than 42 columns (about 3 s of speech) is cut at the clause mark nearest its middle, else at the nearest space when over by a fifth, and each piece starts at its share of the characters. Held-out 6-cue list: 5 cues wider than 42 before, 0 after. Written fresh from the harvest notes.
+- files: SKILL.md (Step 4), shared/lib/cine.py (`voice captions`), tests/test_cine.py, .gitattributes (LF for *.py so the shared/lib budget reads the same on Windows)
+
 ### C-20261129-1 · 2026-11-29 · voice fit: narration cues fitted to the timeline
 - because: harvest mt-party (MengTo/a-long-expected-party, MIT): a timeline-driven film fits each spoken cue to the gap before the next by a capped, pitch-kept speed-up. Held-out 6-cue list: overlaps 4 (4.40 s) placed as-is, 1 (0.09 s) after fit.
 - files: SKILL.md (Step 4), shared/lib/cine.py (`voice fit`), tests/test_cine.py

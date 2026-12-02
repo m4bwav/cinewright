@@ -1,0 +1,2 @@
+# Keep line endings LF on every checkout: the shared/lib size budget and the copy hashes measure bytes.
+*.py text eol=lf

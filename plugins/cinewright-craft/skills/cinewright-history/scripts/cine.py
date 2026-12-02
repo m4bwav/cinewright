@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# copied from shared/lib/cine.py sha256:47cb7049c6a0020858fdd5a776b80df19b34a98de26028e19a079c1e088a0db4; edit the source
+# copied from shared/lib/cine.py sha256:65c658583f165f5beac1945f3ef966ea960367ba287d17ad740b44c1fcfdfc3a; edit the source
 """cinewright runtime CLI: kb, cards, compile, continuity, qc, takes, voice.
 
 Run it; do not read it. Python 3.9+, standard library only.
@@ -17,11 +17,13 @@ Run it; do not read it. Python 3.9+, standard library only.
   python scripts/cine.py voice measure FILE [--start S --end S] [--text LINE] | voice ref FILE --out WAV
   python scripts/cine.py voice check PROJECT [--character ID --clip FILE [--start S --end S]]
   python scripts/cine.py voice fit CUES.json [--runtime S] [--filter]
+  python scripts/cine.py voice captions CUES.json [--width 42] [--out FILE.srt]
 
 A PROJECT folder holds bibles/style.json, characters.json, locations.json,
 scenes.json and cards/*.json (one shot card per file).
 """
 # harvestwright: mt-party https://github.com/MengTo/a-long-expected-party tier - 2026-11-29
+# harvestwright: d12-papermorph https://github.com/DozenTwelve/Papermorph tier - 2026-12-01
 import argparse
 import datetime
 import hashlib
@@ -2673,7 +2675,70 @@ def voice_fit_filter(rows):
     return ";".join(p + ["%samix=inputs=%d:normalize=0[vo]" % ("".join("[v%d]" % i for i in range(len(rows))), len(rows))])
 
 
+CAPTION_MARKS = ",;:\u2014\u2013"
+
+
+def caption_width(text):  # CJK counts two columns, direction marks none
+    return sum(0 if ch in "\u200e\u200f" else 2 if (0x1100 <= ord(ch) <= 0x115F or 0x2E80 <= ord(ch) <= 0xA4CF
+               or 0xAC00 <= ord(ch) <= 0xD7A3 or 0xF900 <= ord(ch) <= 0xFF60) else 1 for ch in text)
+
+
+def caption_split(text, width=42, slack=0.2):
+    """Cut a too-wide cue at the clause mark nearest its middle, else (over by more than slack) at the nearest
+    plain space, else between two CJK characters. A no-break space never takes a cut."""
+    text = text.strip()
+    if caption_width(text) <= width:
+        return [text]
+    cuts = [i + 1 for i, ch in enumerate(text[:-1]) if ch in CAPTION_MARKS and text[i + 1] == " "]
+    if not cuts and caption_width(text) > width * (1 + slack):
+        cuts = [i for i, ch in enumerate(text) if ch == " "] or [
+            i for i in range(1, len(text)) if caption_width(text[i - 1:i + 1]) == 4]
+    if not cuts:
+        return [text]
+    at = min(cuts, key=lambda i: (abs(i - len(text) / 2.0), i))
+    # once cut, the halves cut at any space: the slack only spares a cue slightly too wide
+    return caption_split(text[:at], width, 0) + caption_split(text[at:], width, 0)
+
+
+def voice_captions(cues, width=42, linger=1.0):
+    """Cues [{start, end or seconds, text}] to pieces, each starting at its share of the cue's characters."""
+    cues, out = sorted(cues, key=lambda c: float(c["start"])), []
+    for i, c in enumerate(cues):
+        t0 = float(c["start"])
+        t1 = float(c["end"]) if c.get("end") is not None else t0 + float(c["seconds"])
+        last = t1 + linger if i + 1 == len(cues) else min(t1 + linger, float(cues[i + 1]["start"]))
+        pieces = caption_split(str(c["text"]), width)
+        total, done = sum(map(len, pieces)), 0
+        for j, x in enumerate(pieces):
+            start = t0 + (t1 - t0) * done / total
+            done += len(x)
+            end = last if j == len(pieces) - 1 else t0 + (t1 - t0) * done / total
+            out.append({"start": round(start, 3), "end": round(max(end, start), 3), "text": x, "width": caption_width(x)})
+    return out
+
+
+def srt_time(t):
+    ms = int(round(t * 1000))
+    return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+
+
+def captions_srt(rows):
+    return "".join("%d\n%s --> %s\n%s\n\n" % (i + 1, srt_time(r["start"]), srt_time(r["end"]), r["text"].replace("\u00a0", " "))
+                   for i, r in enumerate(rows))
+
+
 def cmd_voice(ctx, a):
+    if a.cmd == "captions":
+        cues = json.loads(Path(a.cues).read_text(encoding="utf-8"))
+        rows = voice_captions(cues, a.width, a.linger)
+        wide = [r for r in rows if r["width"] > a.width]
+        srt = captions_srt(rows)
+        write_text(Path(a.out), srt) if a.out else sys.stdout.write(srt)
+        for r in wide:
+            print("WIDE %.2fs: no place to cut (%d columns); put a comma where it should break" % (r["start"], r["width"]), file=sys.stderr)
+        print("voice captions: %d cue(s) -> %d piece(s); wider than %d: %d before, %d after" % (len(cues), len(rows), a.width,
+              sum(caption_width(str(c["text"])) > a.width for c in cues), len(wide)), file=sys.stderr)
+        return 1 if wide else 0
     if a.cmd == "fit":
         cues = json.loads(Path(a.cues).read_text(encoding="utf-8"))
         rows = voice_fit(cues, a.runtime, max_rate=a.max_rate)
@@ -2878,6 +2943,11 @@ def build_parser(prog="cine.py"):
     s.add_argument("--runtime", type=float, help="film length: room for the last cue")
     s.add_argument("--max-rate", type=float, default=1.4, help="fastest speed-up")
     s.add_argument("--filter", action="store_true", help="print the ffmpeg filter_complex")
+    s = v.add_parser("captions", help="narration cues to an SRT: long cues cut at a clause mark, timed by character share")
+    s.add_argument("cues", help="JSON [{start, end or seconds, text}]")
+    s.add_argument("--width", type=int, default=42, help="widest caption line in columns (CJK counts 2)")
+    s.add_argument("--linger", type=float, default=1.0, help="seconds a cue's last piece stays after its narration")
+    s.add_argument("--out", help="write the SRT here instead of stdout")
     s = v.add_parser("ref", help="cut a clean mono reference clip for a cloning engine")
     s.add_argument("file")
     s.add_argument("--out", required=True)
