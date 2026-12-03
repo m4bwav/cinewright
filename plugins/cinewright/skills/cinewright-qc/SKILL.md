@@ -20,7 +20,8 @@ Read `evergreen.json`. If `contradiction` is set or today is on or after `next_d
 2. `CINE qc spec <clip> --project <p> --card <id> --params <compiled settings>`: fps, size, aspect, length, audio stream. For a multi-shot generation pass its label (`--card 1A+1B+1C`). Quote its last line.
 3. `CINE qc measure <clip> --project <p> --card <label>`: machine checks a sheet misses (planned cuts found, early or late; frozen picture; flicker, which only warns; dead air; clipping; speech where a line is planned; `--every <s>` adds seam level jumps in a cut film) and a 0-100 score. Its fails are facts to confirm in Step 2, not verdicts on look or acting. When takes compete, it drops the broken ones; rank the rest two at a time, both orders (`kb show take-selection`).
 4. A segment continued from another (chained renders): `python scripts/cine_seam.py <A> <B> [...]` (or `<film> --at t,..` / `--every s`) scores each join (spike, colour step, settle, a framing jump) and the drift inside each segment. Competing takes of a continuation: rank them by its join first, then judge the survivors by the rubric. Colour-match B to A's tail (MKL, constant) only when the colour step is 3 dE or more.
-5. `CINE takes lastframe <clip> --out <p>/qc/<id>-<n>.last.png` for the end state.
+5. A clip meant to loop (ambient, idle, a background plate): when pixelwright is installed, `pxw.py loopcheck <clip.gif or frames> --find-loop` reports the seam over the median frame step (pass at 2.0 or under) and any jump frame (flow-off 3.0 or more). Judge the seam against the median step, never the largest inner step: a jump inside the clip raises that bar and hides a bad seam.
+6. `CINE takes lastframe <clip> --out <p>/qc/<id>-<n>.last.png` for the end state.
 
 ## Step 2: judge
 

@@ -6,6 +6,10 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
 - files: vocab failures-framing Rules (one line)
 
+### C-20261203-1 · 2026-12-03 · Step 1: loop seam against the median step (pixelwright loopcheck)
+- because: technique harvest sg-loop-repair of aldegad/sprite-gen (Apache-2.0); on its demo GIFs a seam rule measured against the largest inner step passed two clips whose seams were 3.76x and 2.10x the median step; pixelwright 0.41.0 ships the check
+- files: SKILL.md Step 1 (new item 5)
+
 ### C-20261121-1 · 2026-11-21 · look pass: face reads the emotion word (0.6.31)
 - because: book harvest round 7 track 74 (McCloud, Making Comics pp. 86, 93; Thomas and Johnston PDF p. 470)
 - files: references/look-pass.md (one question: `smile-without-eyes`, `face-only-mouth`, `asymmetric-face-no-cause`)
