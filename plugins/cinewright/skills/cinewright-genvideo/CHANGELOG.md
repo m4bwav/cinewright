@@ -2,6 +2,10 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261204-1 · 2026-12-04 · shot-remake route and remake.py fit/compare/lint
+- because: technique harvest 2026-12-04, ms-video-remake and ms-copy-kakasi (limin112/min-skill video-remake and copy-kakasi skills, MIT, (c) 2026 limin112 and Berryxia); written fresh from the harvest notes, no code copied. Measured on synthetic clips: 60-frame take with 10 frozen frames to 72 frames: plain stretch 12 frozen tail frames, fit 0; held-out 100-frame take (30 frozen) to a 2.0 s 30 fps span: stretch 18 frozen, fit 0, 60 frames exact.
+- files: scripts/remake.py (new, skill-own: fit, compare, lint; kept out of shared/lib, which sits at its 200 KB runtime budget), references/shot-remake.md (new), SKILL.md (routing line), shared/schemas/shot-card.schema.json (remake_source). Tests: TestRemakeRules, TestRemakeFit.
+
 ### C-20261120-2 · 2026-11-20 · face-mush row names comfyui-gen face_refine.py (0.6.28)
 - because: technique-harvest GPU test 2026-11-20 (front-lit 50 px face, bible ref, denoise 0.5: identity 0.24 to 0.48, no shimmer; comfyui-gen PR #236)
 - files: shared/vocab/failures-picture.md (copied to genvideo and qc references)

@@ -7,6 +7,9 @@ last_checked: 2026-11-13
 sources: ["Sheila Curran Bernard, Documentary Storytelling, 5th ed., ch. 14 (book rule, unverified)", "Robert McKee, Story, 1997"]
 ---
 
+<!-- harvestwright: ms-explain-video https://github.com/limin112/min-skill tier - 2026-12-04 -->
+<!-- harvestwright: ms-digital-human https://github.com/limin112/min-skill tier - 2026-12-04 -->
+
 # Narration writing
 
 ## Rules
@@ -22,6 +25,8 @@ sources: ["Sheila Curran Bernard, Documentary Storytelling, 5th ed., ch. 14 (boo
 - Leave strong moments without narration; silence over a reaction tells more than a line.
 - Hold one point of view and one tense through the film.
 - Plant what a later block will need, then remind the viewer briefly when it pays off.
+- Explainer decks (slides or a recorded page under a voice): the measured narration audio is the master clock. Scale the slide timeline, captions and any recording to the voice file's ffprobe length, never the voice to the picture. Trim a headless-browser recording's lead-in from the head (video length minus audio length) before timing captions, or every caption lands late. A short explainer runs about 8 pages of one point each (hook, context, why, overview, method x3, close), about 90-110 s. Lay out for the record size, not a preview: type in vw, no max-width caps, about 16 % of the height kept free at the bottom for captions.
+- Per-segment visual menu (talking explainers, one presenter or several): each segment row carries its line, its language, a short acting note for the delivery, and one visual picked from a fixed menu: big text, image, highlight circle, data card, terminal, flow, tags, bar chart, quote, end roster. One visual per segment, declared, never improvised in the edit. The acting note is the column that pays most. Check each rendered line with the qc words check (`scripts/words.py` in cinewright-qc). A code-made score sounds thin; use a real music bed.
 
 ## Numbers
 

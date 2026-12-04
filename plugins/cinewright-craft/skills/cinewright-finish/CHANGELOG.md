@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261204-1 · 2026-12-04 · delivery-color: HLG-from-SDR note
+- because: technique harvest 2026-12-04, ms-hdr-video (limin112/min-skill hdr-video, MIT), verdict note; untested here
+- files: references/delivery-color.md (Rules, one line)
+
 ### C-20261204-1 · 2026-12-04 · HDR10 code values and metadata check
 - because: technique harvest Leonxlnx/room-at-dawn (MIT, method only); numbers verified by an independent ffmpeg decode
 - files: references/delivery-color.md

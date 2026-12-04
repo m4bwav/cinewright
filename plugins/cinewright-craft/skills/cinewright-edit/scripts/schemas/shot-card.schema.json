@@ -1,5 +1,5 @@
 {
-  "$comment": "copied from shared/schemas/shot-card.schema.json sha256:6fbf2909a60b46da30f804f7e882d6d115414ce0fd7810ca71663f8c96f7df70; edit the source",
+  "$comment": "copied from shared/schemas/shot-card.schema.json sha256:a974fe67723d2250fdc00c53da85e242362a7480120d33fb947bffc860d98a6f; edit the source",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Shot card",
   "description": "One shot, generator-neutral. Fields follow the shot list (slate, size, angle, move, lens, action, dialogue, duration) and the script supervisor's notes (camera side, screen direction, eyelines, wardrobe, props in hand, start and end state).",
@@ -603,6 +603,32 @@
     "seed": {
       "type": "integer",
       "minimum": 0
+    },
+    "remake_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "description": "A remake shot: the source clip span this card copies (cinewright-genvideo shot-remake). compile lints spans under 1.5 s or over 362 frames.",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
     },
     "notes": {
       "type": "string"

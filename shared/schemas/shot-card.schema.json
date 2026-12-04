@@ -143,6 +143,7 @@
     "refs": {"type": "array", "items": {"type": "string"}, "description": "Reference image ids from the bibles, or file paths."},
     "ref_type": {"type": "string", "enum": ["still", "board", "previs"], "description": "What drives the take: a still (default), a storyboard sketch (intent only) or a previs or blockout video (layout, camera, timing). Escalate a failed still take to previs."},
     "seed": {"type": "integer", "minimum": 0},
+    "remake_source": {"type": "object", "additionalProperties": false, "required": ["start", "end"], "description": "A remake shot: the source clip span this card copies (cinewright-genvideo shot-remake). compile lints spans under 1.5 s or over 362 frames.", "properties": {"file": {"type": "string"}, "start": {"type": "number", "minimum": 0}, "end": {"type": "number", "minimum": 0}, "fps": {"type": "number", "minimum": 1}}},
     "notes": {"type": "string"}
   }
 }

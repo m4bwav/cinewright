@@ -2,6 +2,7 @@
 # harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03 (qc measure --format motion tests)
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -2540,3 +2541,99 @@ class TestAnalyze(Base):
         self.assertIn("hf_ratio", r["raw"])
         self.assertTrue((self.tmp / "ad" / "contact-sheet.jpg").is_file())
         self.assertTrue((self.tmp / "ad" / "report.json").is_file())
+
+
+
+def _skill_mod(skill, name):
+    d = str(REPO / "plugins" / "cinewright" / "skills" / skill / "scripts")
+    sys.path.insert(0, d)
+    try:
+        sys.modules.pop("cine", None)
+        spec = importlib.util.spec_from_file_location("%s_%s" % (skill, name), d + "/%s.py" % name)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.path.remove(d)
+
+
+remake = _skill_mod("cinewright-genvideo", "remake")
+words = _skill_mod("cinewright-qc", "words")
+
+
+class TestRemakeRules(unittest.TestCase):
+    """remake.py fit plan and lint, words.py skip (no ffmpeg). harvest ms-video-remake, ms-copy-kakasi, ms-digital-human."""
+
+    def test_plan_speed_and_warnings(self):
+        self.assertEqual(remake.fit_plan(50, 72), (50, 50 / 72.0, []))
+        self.assertTrue(remake.fit_plan(124, 30)[2][0].startswith("speed-high"))
+        self.assertTrue(remake.fit_plan(124, 48)[2][0].startswith("speed-range"))
+        span, s, w = remake.fit_plan(50, 20, speed=3.5)
+        self.assertEqual(span, 50)
+        self.assertTrue(any(x.startswith("speed-short") for x in w))
+
+    def test_remake_lint(self):
+        self.assertTrue(remake.remake_lint({"remake_source": {"start": 2.0, "end": 3.0}})[0].startswith("fl-source-short"))
+        self.assertTrue(remake.remake_lint({"remake_source": {"start": 0, "end": 16}})[0].startswith("fl-source-long"))
+        self.assertEqual(remake.remake_lint({"remake_source": {"start": 0, "end": 3}}), [])
+        self.assertEqual(remake.remake_lint({}), [])
+
+    def test_frozen_tail_counts_repeats(self):
+        a, b = bytes([10] * 8), bytes([200] * 8)
+        self.assertEqual(remake.frozen_tail([a, b, a, a, a]), 2)
+        self.assertEqual(remake.frozen_tail([a, b]), 0)
+
+    def test_words_skips_without_voicewright(self):
+        old = os.environ.get("CINE_VW")
+        os.environ["CINE_VW"] = str(Path(tempfile.gettempdir()) / "no-such-vw.py")
+        try:
+            r = words.words_check("x.mp4", ["hello"])
+        finally:
+            os.environ.pop("CINE_VW")
+            if old is not None:
+                os.environ["CINE_VW"] = old
+        self.assertEqual(r["status"], "SKIP")
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not on PATH")
+class TestRemakeFit(Base):
+    """remake.py fit and compare, words.py with a stand-in vw.py, on synthetic clips."""
+    REMAKE = REPO / "plugins" / "cinewright" / "skills" / "cinewright-genvideo" / "scripts" / "remake.py"
+
+    def ffmpeg(self, *args):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + [str(a) for a in args], check=True)
+
+    def take(self):
+        t = self.tmp / "take.mp4"
+        self.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=320x180:r=24", "-vf", "trim=end_frame=50,tpad=stop_mode=clone:stop=10", "-frames:v", "60", t)
+        return t
+
+    def test_fit_to_exact_frames_drops_frozen_tail(self):
+        code, out = run("fit", self.take(), "--frames", "72", "--json", "--out", self.tmp / "fit.mp4", script=self.REMAKE)
+        self.assertEqual(code, 0, out)
+        r = json.loads(out)
+        self.assertEqual((r["frames_out"], r["dropped_tail"], r["retime_factor"], r["frozen_tail_out"]), (72, 10, 1.44, 0))
+
+    def test_keep_tail_source_frames_match_and_compare(self):
+        t = self.take()
+        src = self.tmp / "src.mp4"
+        self.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=320x180:r=24", "-vf", "eq=brightness=0.1:saturation=1.4", "-frames:v", "48", src)
+        code, out = run("fit", t, "--source", src, "--keep-tail", "--match", "auto", "--json", "--out", self.tmp / "f.mp4", script=self.REMAKE)
+        self.assertEqual(code, 0, out)
+        r = json.loads(out)
+        self.assertEqual((r["frames_out"], r["dropped_tail"]), (48, 0))
+        self.assertTrue(r["matched"])
+        self.assertLess(r["de_after"], r["de_before"])
+        code, out = run("fit", t, "--source", t, "--match", "auto", "--json", "--out", self.tmp / "g.mp4", script=self.REMAKE)
+        self.assertFalse(json.loads(out)["matched"])  # same clip: under 3 dE, left alone
+        code, out = run("compare", src, self.tmp / "f.mp4", "--out", self.tmp / "c.mp4", script=self.REMAKE)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(lib.probe(self.tmp / "c.mp4")["height"], 720)
+
+    def test_words_reads_voicewright_json(self):
+        fake = self.tmp / "vw.py"
+        fake.write_text("import json\nprint(json.dumps({'status': 'CHECK', 'wer': 0.4}))\n", encoding="utf-8")
+        clip = self.tmp / "a.mp4"
+        self.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-f", "lavfi", "-i", "sine=d=1", "-shortest", clip)
+        r = words.words_check(clip, ["a planned line"], vw=fake)
+        self.assertEqual((r["status"], r["voicewright"]["wer"]), ("FAIL", 0.4))

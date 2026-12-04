@@ -7,6 +7,10 @@ Entry shape: `### C-20261121-1 · 2026-11-21 · Suspense test, setup-payoff list
 - files: SKILL.md; references/beat-positions-and-tests.md, horror-brief.md (new)
 - Suspense needs care, likely and open (Iglesias 2005 p. 95); climax-solving elements listed with their plant cards; Snyder 2009's five-point finale for 3 min and up with FINALE-NO-NEED, midpoint includes the B character. horror-brief (Nash 2025): monster, house, sin, catalyst has the hero, shrinking house, dread score on cards checked by continuity diff DREAD. By-eye warnings except DREAD.
 
+### C-20261204-1 · 2026-12-04 · narration-writing: explainer-deck rules and per-segment visual menu
+- because: technique harvest 2026-12-04, ms-explain-video (no licence: ideas only) and ms-digital-human (MIT), limin112/min-skill
+- files: references/narration-writing.md (Rules, two lines)
+
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261121-2 · 2026-11-21 · emotion-words: six primaries, rung words, blends, muscle clauses, attitude before sync (0.6.31)
