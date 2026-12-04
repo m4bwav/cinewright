@@ -6,6 +6,10 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
 - files: vocab failures-framing Rules (one line)
 
+### C-20261203-2 · 2026-12-03 · Step 1: qc measure --format motion (stillness gate)
+- because: technique harvest of cinetic (MIT, https://github.com/Leonxlnx/cinetic); on a stop-start test clip the frozen rule passed (longest still 1.00s) while the still-share rule failed it (61.3 %, 4 dead holds); held-out real take passes both (0.3 %). harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03
+- files: SKILL.md Step 1 item 3, shared/lib/cine.py (MEASURE_STILL_SHARE, MEASURE_STILL_RUN_S), tests/test_cine.py
+
 ### C-20261203-1 · 2026-12-03 · Step 1: loop seam against the median step (pixelwright loopcheck)
 - because: technique harvest sg-loop-repair of aldegad/sprite-gen (Apache-2.0); on its demo GIFs a seam rule measured against the largest inner step passed two clips whose seams were 3.76x and 2.10x the median step; pixelwright 0.41.0 ships the check
 - files: SKILL.md Step 1 (new item 5)

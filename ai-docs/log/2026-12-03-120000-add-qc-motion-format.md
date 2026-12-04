@@ -1,0 +1,4 @@
+<!-- harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03 -->
+## [2026-12-03] add | qc measure --format motion: stillness gate (0.6.35)
+
+Harvest cinetic (Leonxlnx/cinetic, MIT). `cine.py qc measure CLIP --format motion` adds `still-share` (still frame steps before the last 1.5 s; FAIL over MEASURE_STILL_SHARE 0.15) and `dead-hold` (FAIL per still run over MEASURE_STILL_RUN_S 0.5 s there), from the existing per-frame luma differences and MEASURE_FREEZE. Default `--format take` unchanged. Stop-start testsrc2 clip: take passes (longest still 1.00s), motion fails (share 0.613, 4 holds). Held-out real take: share 0.003, passes. Local: unittest 174 OK (1 skipped), kb lint 0 errors, budget YELLOW (shared/lib 200 KB, at the cap: trimmed comments to fit; the next addition must move code out or cut first), plugin validate passed x4, scrub no new hits.
