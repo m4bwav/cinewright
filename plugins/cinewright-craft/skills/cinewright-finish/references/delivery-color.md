@@ -7,7 +7,7 @@ last_checked: 2026-10-04
 sources: ["https://www.itu.int/rec/R-REC-BT.1886", "https://www.itu.int/rec/R-REC-BT.2100", "https://ffmpeg.org/ffmpeg-filters.html", "ASC Manual, 11th ed., 2022"]
 ---
 
-<!-- harvestwright: ms-hdr-video https://github.com/limin112/min-skill tier - 2026-12-04 -->
+<!-- harvestwright: ms-hdr-video https://github.com/limin112/min-skill/tree/main/skills/hdr-video tier - 2026-12-04 -->
 
 # Delivery color
 

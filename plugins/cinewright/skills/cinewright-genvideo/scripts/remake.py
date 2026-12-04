@@ -16,8 +16,8 @@ CIE76 dE is 3 or more (real joins sit under 2, cinewright-qc seam research).
 Rules adapted, in fresh code, from the video-remake and copy-kakasi skills of
 limin112/min-skill (MIT, (c) 2026 limin112 and Berryxia). Full credit in the plugin CHANGELOG.
 """
-# harvestwright: ms-video-remake https://github.com/limin112/min-skill tier - 2026-12-04
-# harvestwright: ms-copy-kakasi https://github.com/limin112/min-skill tier - 2026-12-04
+# harvestwright: ms-video-remake https://github.com/limin112/min-skill/tree/main/skills/video-remake tier - 2026-12-04
+# harvestwright: ms-copy-kakasi https://github.com/limin112/min-skill/tree/main/skills/copy-kakasi tier - 2026-12-04
 import argparse
 import json
 import subprocess
