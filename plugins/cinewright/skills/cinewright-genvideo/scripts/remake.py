@@ -141,12 +141,22 @@ def fit_take(clip, out, n, fps=24.0, speed=None, keep_tail=False, thresh=FREEZE,
         if res["matched"]:
             vf.insert(0, match_filter(st, ss, strength))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    run_tool([need_tool("ffmpeg"), "-v", "error", "-y", "-i", str(clip), "-vf", ",".join(vf), "-frames:v", str(n),
-              "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
-    res["frames_out"] = frame_count(out)
-    res["frozen_tail_out"] = frozen_tail(tiny_frames(out), thresh)
+
+    def render(filters):
+        run_tool([need_tool("ffmpeg"), "-v", "error", "-y", "-i", str(clip), "-vf", ",".join(filters),
+                  "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(out)])
+
+    render(vf)
     if match != "off":
         res["de_after"] = round(delta_e(colour_stats(out), colour_stats(ref, ref_start, ref_end)), 2)
+        if res["matched"] and match == "auto" and res["de_after"] > res["de_before"]:
+            # The mean/std transfer can land further from the source than the raw take; keep the raw one.
+            render(vf[1:])
+            warn = list(warn) + ["match-worse: dE %.2f -> %.2f, colour match dropped" % (res["de_before"], res["de_after"])]
+            res["matched"] = False
+            res["de_after"] = res["de_before"]
+    res["frames_out"] = frame_count(out)
+    res["frozen_tail_out"] = frozen_tail(tiny_frames(out), thresh)
     res["warnings"] = warn
     return res
 
