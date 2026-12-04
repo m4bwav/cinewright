@@ -37,5 +37,6 @@ volatile_claims: ["sync metric reliability", "Audiobox PQ threshold"]
 ## Verify
 
 - Every hard effect lands on its frame of contact; the mix passes `qc loud`.
+- A file muxed outside ffmpeg (Remotion and other browser or Node muxers) can carry AAC encoder delay without an edit list, so the sound sits 1024-2048 samples late (1.3-2.6 frames at 60 fps). Cross-correlate the delivered audio with the source WAV at three or more points where the sound does not repeat, high-passed around 500 Hz; ffmpeg's own mp4 mux measured 0 samples late, and `-use_editlist 0` shows the hidden 1024. From the tastecode-v0.5-launch-film harvest (Leonxlnx, MIT).
 
 Related: builds on [generated-audio](generated-audio.md); see also [mix-and-loudness](mix-and-loudness.md).
