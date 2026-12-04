@@ -1,4 +1,5 @@
 """Tests for scripts/cine.py and shared/lib/cine.py. Run: python -m unittest discover -s tests"""
+# harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03 (qc measure --format motion tests)
 import importlib.util
 import json
 import re
@@ -1230,6 +1231,25 @@ class TestQc(Base):
         m = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual(m["cuts"], [])
         self.assertEqual(m["shots"][0]["card"], "whole")
+
+    def test_measure_motion_format_fails_stop_start(self):
+        ss, cont = self.tmp / "stopstart.mp4", self.tmp / "cont.mp4"
+        for out, vf in ((ss, ["-vf", "select='lt(mod(t,1.6),0.6)',fps=30"]), (cont, [])):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=30:duration=8"] + vf
+                               + ["-c:v", "mpeg4", "-q:v", "2", str(out)], capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+        code, text = run("qc", "measure", ss)
+        self.assertEqual(code, 0, text)
+        self.assertNotIn("still-share", text)
+        code, text = run("qc", "measure", ss, "--format", "motion", "--json")
+        self.assertEqual(code, 1, text)
+        m = json.loads(text)
+        self.assertGreater(m["still"]["share"], 0.5)
+        self.assertGreaterEqual(sum(1 for c in m["checks"] if c["code"] == "dead-hold"), 4)
+        code, text = run("qc", "measure", cont, "--format", "motion")
+        self.assertEqual(code, 0, text)
+        self.assertRegex(text, r"PASS +still-share")
+        self.assertNotIn("dead-hold", text)
 
     def test_measure_warns_on_flicker_only(self):
         code, text = run("qc", "measure", self.clip)

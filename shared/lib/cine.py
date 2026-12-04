@@ -23,6 +23,7 @@ scenes.json and cards/*.json (one shot card per file).
 """
 # harvestwright: mt-party https://github.com/MengTo/a-long-expected-party tier - 2026-11-29
 # harvestwright: d12-papermorph https://github.com/DozenTwelve/Papermorph tier - 2026-12-01
+# harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03
 import argparse
 import datetime
 import hashlib
@@ -126,7 +127,7 @@ SPACE_WORDS = {
     "limited": "Limited space: two or three flat planes one behind another, told apart by the size of the figures, no lines running into the distance",
     "ambiguous": "Ambiguous space: nothing of known size in frame, shadow and an unusual angle hide the size of the place and where the camera stands",
 }
-ATTENTION_CALM = 50  # below this intensity a cut keeps the eye in place; at or above it a jump is a planned contrast
+ATTENTION_CALM = 50  # below this a cut keeps the eye in place; above, a jump is a planned contrast
 SPACE_3D = ("dolly-in", "dolly-out", "push-in", "track", "crane-up", "crane-down", "arc-left", "arc-right", "dolly-zoom")  # relative movement adds depth (Block ch. 3)
 LINE_WORDS = {"horizontal": "Calm horizontal lines run across the frame", "vertical": "Strong vertical lines rise through the frame",
               "diagonal": "Strong diagonal lines cut across the frame", "curved": "Soft curving forms shape the frame"}
@@ -772,9 +773,9 @@ def continuity_diff(p):
     def add(level, card, code, msg):
         issues.append({"level": level, "card": card.get("id", "?"), "code": code, "message": msg})
 
-    prev_by_scene, blocks, seen, last, met, flat_deep = {}, {}, {}, {}, set(), {}  # met: people already on screen, film-wide
+    prev_by_scene, blocks, seen, last, met, flat_deep = {}, {}, {}, {}, set(), {}  # met: people seen
     ids = {c.get("id") for c in p.cards}
-    last_stage, shown = {}, set()  # last_stage: character id -> (card id, ref stage) on the last card that showed them
+    last_stage, shown = {}, set()  # character id -> (card id, ref stage) where last shown
     for card in p.cards:
         sc = p.scene_map.get(card.get("scene"))
         if not sc:
@@ -1732,7 +1733,7 @@ def cmd_compile(ctx, a):
 
 # Rubric checks: (check, what to look at, question).
 RUBRIC = [
-    # count, order: PhyRubric (arXiv 2611.13576): extras, vanishing and doubled people are the second-largest failure
+    # count, order: PhyRubric (arXiv 2611.13576): extra, vanishing, doubled people rank second
     ("count", "sheet", "Are exactly these people seen, nobody else, with nobody appearing, vanishing or doubling: {names}?"),
     ("identity", "sheet", "Does {name} match the identity string in every frame: {identity}?"),
     ("wardrobe", "sheet", "Is {name} wearing exactly: {wardrobe}? No added marks or badges?"),
@@ -1950,7 +1951,7 @@ def rubric_items(p, card):
             need = {"opening": "start_state", "end-state": "end_state", "audio": "audio", "seam": "prev", "set": "wall", "space": "space_words", "attention": "cell", "count": "names", "order": "clauses"}.get(check)
             if not need or base[need]:
                 rows.append((check, ask.format(**base)))
-        hidden = check == "identity" and light.get("tone") == "hide"  # a face kept in shadow cannot fail on its features
+        hidden = check == "identity" and light.get("tone") == "hide"  # a face in shadow cannot fail on features
         for rid, text in rows:
             items.append({"id": rid, "check": check, "look": look, "ask": text, "verdict": "na" if hidden else None, "code": None,
                           "note": "light.tone is hide: the face is hidden on purpose" if hidden else ""})
@@ -2095,8 +2096,7 @@ def agree_stats(pairs):
 MEASURE_CUT_SCENE = 0.30     # ffmpeg scene score that counts as a cut
 MEASURE_CUT_EARLY_S = 1.0    # H3 cuts 0.1-0.8 s before the stamped time (24 reviewed takes), so allow early
 MEASURE_CUT_LATE_S = 0.6     # ... and less late
-MEASURE_CUT_NEAR_S = 2.0     # a cut this close but outside the window is the planned cut, early or late (a long line
-                             # holds the shot: 1.2 s late on a 16-word line in 6 s, 2026-10-07)
+MEASURE_CUT_NEAR_S = 2.0     # a cut this close is the planned cut, early or late (a 16-word line held one 1.2 s late)
 MEASURE_FREEZE = 0.35        # mean luma difference (0-255, 160 px wide) below which the picture is frozen
 MEASURE_FREEZE_S = 1.5       # a frozen run longer than this inside one shot fails
 MEASURE_FLICKER = 2.0        # a frame's luma off its neighbours' mean (0-255)
@@ -2106,7 +2106,9 @@ MEASURE_DEAD_AIR_S = 2.0     # a silent run longer than this fails
 MEASURE_CLIP = 0.999         # sample magnitude that counts as clipped
 MEASURE_SPEECH_S = 0.6       # seconds of speech-band activity a shot with a planned line must have
 MEASURE_SEAM_JUMP_DB = 6.0   # level change across a seam (1 s each side) that fails
-MEASURE_WEIGHTS = {"cut-missing": 10, "cut-extra": 4, "cut-off": 12, "frozen": 10, "dead-air": 10, "clipping": 10,
+MEASURE_STILL_SHARE = 0.15   # --format motion (cinetic, MIT): still share before the last 1.5 s
+MEASURE_STILL_RUN_S = 0.5    # ... and longest still run there
+MEASURE_WEIGHTS = {"still-share": 10, "dead-hold": 5, "cut-missing": 10, "cut-extra": 4, "cut-off": 12, "frozen": 10, "dead-air": 10, "clipping": 10,
                    "speech-missing": 15, "seam-jump": 8}
 
 
@@ -2168,7 +2170,7 @@ def measure_stills(p, label):
     return {c["id"]: c.get("sound", "") for c in (card_by_id(p, cid) for cid in label.split("+")) if c["camera"].get("move") == "static"}
 
 
-def measure_take(clip, plan=None, seams=None, stills=None):
+def measure_take(clip, plan=None, seams=None, stills=None, fmt="take"):
     info = probe(clip)
     dur = info["duration"]
     planned_cuts = bool(plan)  # without a plan, cuts are listed, never counted as unplanned
@@ -2239,6 +2241,10 @@ def measure_take(clip, plan=None, seams=None, stills=None):
             bad = abs(ja - jb) > MEASURE_SEAM_JUMP_DB
             checks.append(("WARN" if bad else "PASS", "seam-jump" if bad else "seam-level",  # often scripted (a roar cut to silence)
                            "seam at %.2fs: level %.1f dB before, %.1f dB after" % (t, ja, jb)))
+    still = motion_stillness(motion, dur, info["fps"]) if fmt == "motion" else None
+    if still:
+        checks.append(("FAIL" if still["share"] > MEASURE_STILL_SHARE else "PASS", "still-share", "%.3f" % still["share"]))
+        checks += [("FAIL", "dead-hold", "still %.2f-%.2fs" % h) for h in still["holds"]]
     score = 100
     for st, code, _ in checks:
         if st == "FAIL":
@@ -2247,12 +2253,29 @@ def measure_take(clip, plan=None, seams=None, stills=None):
             score -= MEASURE_WEIGHTS.get(code, 5) // 3
     res = {"clip": str(clip), "duration": round(dur, 3), "cuts": cuts, "shots": shots,
            "checks": [{"status": s, "code": c, "text": t} for s, c, t in checks], "score": max(0, score)}
+    if still:
+        res["still"] = dict(still, holds=len(still["holds"]))
     if x:
         try:
             res["loudness"] = loudness(clip)
         except SystemExit:
             pass
     return res
+
+
+def motion_stillness(motion, dur, fps):
+    step = 1 / max(fps, 1)
+    body = [(t, d < MEASURE_FREEZE) for t, d in motion if t < dur - 1.5] or [(0, False)]
+    holds, run = [], []
+    for t, st in body + [(0, False)]:
+        if st:
+            run.append(t)
+        elif run:
+            if len(run) > MEASURE_STILL_RUN_S * fps:
+                holds.append((round(run[0] - step, 2), round(run[-1], 2)))
+            run = []
+    f = [st for _, st in body]
+    return {"share": round(sum(f) / len(f), 4), "holds": holds, "longest_s": longest_run(f, step)}
 
 
 def measure_lines(m):
@@ -2265,6 +2288,8 @@ def measure_lines(m):
         out.append("%-4s %-15s %s" % (c["status"], c["code"], c["text"]))
     if m.get("loudness"):
         out.append("loudness %.1f LUFS, true peak %s dBTP" % (m["loudness"]["integrated_lufs"], m["loudness"]["true_peak_dbtp"]))
+    if m.get("still"):
+        out.append("still  share %(share).3f  longest %(longest_s).2fs  holds %(holds)d" % m["still"])
     out.append("qc measure: score %d/100 (machine checks only; judge the picture with qc rubric)" % m["score"])
     return out
 
@@ -2316,7 +2341,7 @@ def cmd_qc(ctx, a):
         if a.every:
             info = probe(a.clip)
             seams = [a.every * k for k in range(1, int(info["duration"] / a.every + 0.999)) if a.every * k < info["duration"] - 0.5]
-        m = measure_take(a.clip, plan, seams, stills)
+        m = measure_take(a.clip, plan, seams, stills, a.format)
         if a.out:
             write_text(a.out, json.dumps(m, indent=2) + "\n")
         print(json.dumps(m, indent=2) if a.json else "\n".join(measure_lines(m)))
@@ -2517,7 +2542,7 @@ def cmd_takes(ctx, a):
 
 VOICE_RATE = 8000  # pitch is tracked at 8 kHz: enough for 60-400 Hz, fast in pure Python
 F0_LO, F0_HI = 60.0, 400.0
-REF_SECONDS = (3.0, 30.0)  # most cloning engines want a clip in this range (cinewright-voice, entry reference-clips)
+REF_SECONDS = (3.0, 30.0)  # cloning engines want this range (cinewright-voice, reference-clips)
 
 
 def voice_pcm(path, start=None, end=None):
@@ -2854,7 +2879,7 @@ def build_parser(prog="cine.py"):
     s.add_argument("--model", required=True)
     s.add_argument("--card", action="append", help="card id; repeat; default all")
     s.add_argument("--sequence", action="store_true", help="join consecutive cards of a scene into one timestamped generation")
-    s.add_argument("--join", action="store_true", help="with --sequence: keep cards of different scenes in one generation (an establishing exterior before the interior); the new place is described where it changes")
+    s.add_argument("--join", action="store_true", help="with --sequence: keep cards of different scenes in one generation (an exterior before the interior)")
     s.add_argument("--resolution", help="override the style bible's resolution, e.g. a cheap draft size")
     s.add_argument("--style", metavar="FILE", help="compile with this style bible in place of bibles/style.json")
     s.add_argument("--out")
@@ -2891,6 +2916,8 @@ def build_parser(prog="cine.py"):
     s.add_argument("--card", help="card id, or a generation label such as 1A+1B+1C (plans the cuts and the lines)")
     s.add_argument("--seams", help="comma list of seam times in a cut film, in seconds")
     s.add_argument("--every", type=float, help="seams every N seconds (a film cut from equal generations)")
+    s.add_argument("--format", choices=["take", "motion"], default="take",
+                   help="motion: also fail stillness")
     s.add_argument("--out", help="also write the result as JSON here")
     s.add_argument("--json", action="store_true")
     s = q.add_parser("rubric", help="write a take's checklist, or read its verdicts back as fixes")
