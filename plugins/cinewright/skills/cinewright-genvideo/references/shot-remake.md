@@ -7,8 +7,8 @@ last_checked: 2026-12-04
 sources: ["limin112/min-skill video-remake and copy-kakasi skills (MIT), author's practice, no published numbers", "own test 2026-12-04: remake.py fit on synthetic clips"]
 ---
 
-<!-- harvestwright: ms-video-remake https://github.com/limin112/min-skill tier - 2026-12-04 -->
-<!-- harvestwright: ms-copy-kakasi https://github.com/limin112/min-skill tier - 2026-12-04 -->
+<!-- harvestwright: ms-video-remake https://github.com/limin112/min-skill/tree/main/skills/video-remake tier - 2026-12-04 -->
+<!-- harvestwright: ms-copy-kakasi https://github.com/limin112/min-skill/tree/main/skills/copy-kakasi tier - 2026-12-04 -->
 
 # Remake a source clip shot by shot
 
@@ -33,7 +33,7 @@ Ideas from min-skill (MIT), reworded; scripts our own. Whole-clip v2v swap: `kb 
 
 - Fit speed (take frames per output frame): warn outside 0.5-2.5x, stop and regenerate above 3x.
 - Frozen tail: mean luma step under 0.5 (0-255) between frames.
-- Colour match: only at a mean dE of 3 or more between take and source shot; per-channel mean and spread moved at strength 0.7. Real joins sit under 2 dE (cinewright-qc seam research).
+- Colour match: only at a mean dE of 3 or more between take and source shot; per-channel mean and spread moved at strength 0.7; `--match auto` drops the match if it raises dE. Real joins sit under 2 dE (cinewright-qc seam research).
 - Own test 2026-12-04, 60-frame take with 10 frozen frames to a 72-frame shot: plain stretch left a 12-frame frozen tail; fit gave 72 frames, tail 0.
 
 ## Pitfalls

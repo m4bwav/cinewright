@@ -15,7 +15,7 @@ whose card plans dialogue.
 The listen-back gate follows the digital-human-koubo skill of limin112/min-skill (MIT, (c) 2026
 Berryxia and andyhuo520), written fresh; credit in the plugin CHANGELOG.
 """
-# harvestwright: ms-digital-human https://github.com/limin112/min-skill tier - 2026-12-04
+# harvestwright: ms-digital-human https://github.com/limin112/min-skill/tree/main/skills/digital-human-koubo tier - 2026-12-04
 import argparse
 import json
 import os

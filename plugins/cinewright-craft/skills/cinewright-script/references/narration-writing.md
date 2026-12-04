@@ -7,8 +7,8 @@ last_checked: 2026-11-13
 sources: ["Sheila Curran Bernard, Documentary Storytelling, 5th ed., ch. 14 (book rule, unverified)", "Robert McKee, Story, 1997"]
 ---
 
-<!-- harvestwright: ms-explain-video https://github.com/limin112/min-skill tier - 2026-12-04 -->
-<!-- harvestwright: ms-digital-human https://github.com/limin112/min-skill tier - 2026-12-04 -->
+<!-- harvestwright: ms-explain-video https://github.com/limin112/min-skill/tree/main/skills/explain-video tier - 2026-12-04 -->
+<!-- harvestwright: ms-digital-human https://github.com/limin112/min-skill/tree/main/skills/digital-human-koubo tier - 2026-12-04 -->
 
 # Narration writing
 
