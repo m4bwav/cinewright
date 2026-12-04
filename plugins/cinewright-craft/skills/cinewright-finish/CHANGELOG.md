@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261204-1 · 2026-12-04 · HDR10 code values and metadata check
+- because: technique harvest Leonxlnx/room-at-dawn (MIT, method only); numbers verified by an independent ffmpeg decode
+- files: references/delivery-color.md
+- One line with the PQ code values for 203/1000/10000 nits, the encode tags and the ffprobe check.
+
 ### C-20261120-1 · 2026-11-20 · Double exposure recipe for split character and environment motion
 - because: technique harvest of an r/aivideomaking thread on daily AI video cost (technique-harvest/ai-docs/notes/2026-11-20-reddit-aivideomaking-cost-thread.md)
 - files: references/compositing-and-cleanup.md
