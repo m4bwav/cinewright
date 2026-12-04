@@ -6,6 +6,10 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
 - files: vocab failures-framing Rules (one line)
 
+### C-20261204-1 · 2026-12-04 · words.py: listen-back of native-voice takes through voicewright
+- because: technique harvest 2026-12-04, ms-digital-human (limin112/min-skill digital-human-koubo, MIT, Berryxia and andyhuo520): under 85 % word accuracy re-renders; voicewright's default cap 0.15 matches. Written fresh.
+- files: scripts/words.py (new, skill-own; shared/lib is at its runtime budget, so not a `qc measure --words` flag), SKILL.md (Step 3 line). Tests: TestRemakeRules.test_words_skips_without_voicewright, TestRemakeFit.test_words_reads_voicewright_json.
+
 ### C-20261203-2 · 2026-12-03 · Step 1: qc measure --format motion (stillness gate)
 - because: technique harvest of cinetic (MIT, https://github.com/Leonxlnx/cinetic); on a stop-start test clip the frozen rule passed (longest still 1.00s) while the still-share rule failed it (61.3 %, 4 dead holds); held-out real take passes both (0.3 %). harvestwright: cinetic https://github.com/Leonxlnx/cinetic tier A 2026-12-03
 - files: SKILL.md Step 1 item 3, shared/lib/cine.py (MEASURE_STILL_SHARE, MEASURE_STILL_RUN_S), tests/test_cine.py
