@@ -15,6 +15,7 @@ sources: ["https://www.itu.int/rec/R-REC-BT.1886", "https://www.itu.int/rec/R-RE
 - Web players treat untagged files inconsistently; tag every delivery file, inside the picture (entry color-spaces).
 - Cinema (DCP): DCI-P3 primaries, gamma 2.6, XYZ encoding by the DCP tool; a projection reference of 48 cd/m² for SDR. Grade a separate P3 pass; do not just retag a Rec.709 file.
 - HDR (PQ per SMPTE ST 2084, or HLG; both in BT.2100): only from sources with more than 8-bit, wide-latitude data. An 8-bit generated clip pushed to HDR shows banding and noise; deliver SDR.
+- HDR10 numbers that check out: SDR reference white at 203 nits (BT.2408) lands on 10-bit limited code 573, 1000 nits on 723, 10000 on 940; encode HEVC yuv420p10le with bt2020 primaries, smpte2084 transfer, bt2020nc matrix, plus mastering display and max-CLL metadata, then confirm with `ffprobe -show_frames` side data. For CG film, threewright `tw video --hdr10` does this (method from Leonxlnx/room-at-dawn, MIT).
 - Encode once, last, after upscale and interpolation: H.264 (`libx264 -crf 16-18 -preset slow`) or H.265 for web, ProRes or DNxHR for a master. Sizes even; frame rate the film's.
 - Masters: keep a high-quality master (ProRes 422 HQ or x264 CRF 12, PCM audio) beside each lossy delivery.
 
