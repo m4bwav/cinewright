@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261204-1 · 2026-12-04 · AAC encoder delay check for muxes outside ffmpeg
+- because: technique harvest Leonxlnx/tastecode-v0.5-launch-film (MIT, method only); measured 0 samples late through ffmpeg, 1024 with the edit list off
+- files: references/audio-qc.md (Verify)
+
 ### C-20261201-1 · 2026-12-01 · voice captions: narration cues to a readable SRT (0.6.34)
 - because: harvest d12-papermorph (DozenTwelve/Papermorph, MIT, captions rule in its core/sound reference): a cue wider than 42 columns (about 3 s of speech) is cut at the clause mark nearest its middle, else at the nearest space when over by a fifth, and each piece starts at its share of the characters. Held-out 6-cue list: 5 cues wider than 42 before, 0 after. Written fresh from the harvest notes.
 - files: SKILL.md (Step 4), shared/lib/cine.py (`voice captions`), tests/test_cine.py, .gitattributes (LF for *.py so the shared/lib budget reads the same on Windows)
