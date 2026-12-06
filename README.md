@@ -20,6 +20,8 @@ A worked example lives in [examples/three-shot/](examples/three-shot/): a one-li
 
 ## Install
 
+New to this? Start with [Getting started](https://github.com/m4bwav/cinewright/wiki/Getting-Started).
+
 | Host | How |
 |---|---|
 | Claude Code | `/plugin marketplace add m4bwav/cinewright`, then `/plugin install cinewright@cinewright` (and `cinewright-craft@cinewright` for the craft skills) |
@@ -31,7 +33,7 @@ Install the core plugin first: the craft skills compile through `cinewright-genv
 
 ## What it runs and fetches
 
-Each skill ships `scripts/cine.py` (Python 3.9+, standard library only). It reads and writes JSON and Markdown in your project folder. It makes no network calls and never renders: writing a prompt never starts a paid render. The qc commands call ffmpeg and ffprobe on clips you already have.
+Each skill ships `scripts/cine.py` (Python 3.9+, standard library only; [how to install](https://github.com/m4bwav/cinewright/wiki/Install-Python)). It reads and writes JSON and Markdown in your project folder. It makes no network calls and never renders: writing a prompt never starts a paid render. The qc commands call ffmpeg and ffprobe on clips you already have ([how to install](https://github.com/m4bwav/cinewright/wiki/Install-Ffmpeg)). The optional `qc judge` asks a local Ollama vision model ([how to install](https://github.com/m4bwav/cinewright/wiki/Install-Ollama)).
 
 ## Developing
 
