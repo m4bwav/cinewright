@@ -93,6 +93,51 @@ class TestQcProfile(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("3 or more", out)
 
+    def _silent(self, name, seconds):
+        path = self.tmp / name
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(22050)
+            w.writeframes(bytes(4 * int(seconds * 22050)))
+        return path
+
+    def test_short_silent_file_fails_too_short(self):
+        code, out = run("score", self._silent("short.wav", 0.3), "--profile", self.prof)
+        self.assertEqual(code, 1, out)
+        self.assertIn("too short", out)
+        self.assertNotIn(" ok, ", out)
+
+    def test_silent_file_fails_silent(self):
+        code, out = run("score", self._silent("silent.wav", 3.0), "--profile", self.prof, "--json")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(json.loads(out[:out.index("}") + 1])["status"], "silent")
+
+    def test_dead_air_counts_trailing_silence(self):
+        mixed = self.tmp / "tail.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(self.clean), "-af", "volume=0:enable='gte(t,6)'", str(mixed)], check=True)
+        code, out = run("score", mixed, "--profile", self.prof, "--json")
+        rows = {r["metric"]: r for r in json.loads(out[:out.rindex("}") + 1])["rows"]}
+        self.assertGreaterEqual(rows["dead_air_s"]["value"], 3.5)
+        self.assertEqual(rows["dead_air_s"]["status"], "miss")
+
+    def test_missing_profile_is_clean_error(self):
+        code, out = run("score", self.clean, "--profile", self.tmp / "nope.json")
+        self.assertNotEqual(code, 0)
+        self.assertIn("profile not found", out)
+        self.assertNotIn("Traceback", out)
+
+    def test_missing_mix_names_the_file(self):
+        code, out = run("score", self.tmp / "nope.mp4", "--profile", self.prof)
+        self.assertEqual(code, 1, out)
+        self.assertIn("nope.mp4: missing", out)
+        self.assertNotIn("Traceback", out)
+
+    def test_loo_from_reference_list(self):
+        code, out = run("score", "--loo", *self.refs)
+        self.assertEqual(code, 0, out)
+        self.assertIn("5 references, 0 misses", out)
+
 
 if __name__ == "__main__":
     unittest.main()

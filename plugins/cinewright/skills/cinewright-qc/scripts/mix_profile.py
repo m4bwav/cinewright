@@ -6,14 +6,15 @@ Run it; do not read it. Python 3.9+, standard library only, needs ffmpeg.
 
   python scripts/mix_profile.py build REF1 REF2 REF3 ... --out profile.json
   python scripts/mix_profile.py score MIX [MIX ...] --profile profile.json [--json]
-  python scripts/mix_profile.py score --loo --profile profile.json
+  python scripts/mix_profile.py score --loo --profile profile.json   (or: score --loo REF1 REF2 REF3 ...)
   python scripts/mix_profile.py selftest MIX --profile profile.json [--work DIR]
 
 build measures each reference with model-free meters (EBU R128 loudness, true peak, loudness range,
 loudest 3 s over integrated, first sound, end level, fade tail, dead air, largest gap, onset rate,
 stereo width, high-band share) and stores per metric the median and a tolerance (twice the robust
 spread, never under a floor). score marks each metric ok, near (inside two tolerances) or miss;
-exit 1 on any miss. --loo scores every reference against a profile of the others. selftest renders
+exit 1 on any miss. A silent, near-silent or under 1 s input gets status "silent" or "too short" and
+exit 1. --loo scores every reference against a profile of the others. selftest renders
 seven planted faults of one clean mix (10 dB quiet, 8 dB hot, mono, 3 kHz low-pass, 1.5 s late
 start, 2 s hole, 4 s fade-out) and reports which rule each tripped; exit 1 when one slips through.
 
@@ -54,6 +55,9 @@ PROFILE_NEAR = 2.0         # past the tolerance but inside this many tolerances 
 PROFILE_BODY_DROP = 20.0   # a 100 ms window this far under the body level is not yet "sound"
 PROFILE_QUIET_DROP = 35.0  # ... and this far under is near-silence (dead air, gaps)
 PROFILE_ONSET_DB = 6.0
+PROFILE_MIN_S = 1.0         # shorter input is "too short" to profile
+PROFILE_SILENT_LUFS = -60.0  # integrated loudness at or under this is "silent"
+PROFILE_SILENT_ABS = -60.0   # a window under this level is near-silence whatever the body level
 # Planted faults for selftest: name -> (ffmpeg audio filter, metrics that should trip). {h} {h2} {f} come from the length.
 PROFILE_FAULTS = {
     "quiet": ("volume=-10dB", ["integrated_lufs"]),
@@ -87,19 +91,39 @@ def _energy_db(x):
     return 10 * math.log10(e) if e > 1e-12 else -120.0
 
 
+class BadInput(Exception):
+    """An input the profile cannot judge; .status is "missing", "silent" or "too short"."""
+
+    def __init__(self, path, status, why):
+        Exception.__init__(self, "%s: %s (%s)" % (path, status, why))
+        self.status = status
+
+
+def _need_file(path, what):
+    if not Path(path).is_file():
+        raise SystemExit("mix_profile: %s not found: %s" % (what, path))
+
+
 def mix_measure(path):
-    """Model-free mix metrics of one file (needs ffmpeg)."""
+    """Model-free mix metrics of one file (needs ffmpeg). Raises BadInput for missing, silent or too-short input."""
+    if not Path(path).is_file():
+        raise BadInput(path, "missing", "no such file")
     m = loudness(path)
     smax = _ebur_short_max(path)
     rate, win = 8000, 0.1
     w = window_db(pcm(path, rate), rate, win)
     if not w:
-        raise SystemExit("%s: no audio to measure" % path)
+        raise BadInput(path, "silent", "no audio to measure")
+    if len(w) * win < PROFILE_MIN_S:
+        raise BadInput(path, "too short", "%.2f s, needs %.1f s or more" % (len(w) * win, PROFILE_MIN_S))
     loud = [v for v in w if v > -70]
+    il = m.get("integrated_lufs")
+    if not loud or il is None or il <= PROFILE_SILENT_LUFS:
+        raise BadInput(path, "silent", "integrated loudness %s LUFS" % il)
     body = _median(loud) if loud else -120.0
     first = next((i for i, v in enumerate(w) if v >= body - PROFILE_BODY_DROP), len(w))
     last = max((i for i, v in enumerate(w) if v >= body - 6), default=0)
-    quiet = [v < body - PROFILE_QUIET_DROP for v in w]
+    quiet = [v < max(body - PROFILE_QUIET_DROP, PROFILE_SILENT_ABS) for v in w]
     end = w[-int(round(1 / win)):]
     onsets = sum(1 for i in range(1, len(w)) if w[i] - w[i - 1] >= PROFILE_ONSET_DB and w[i] >= body - PROFILE_BODY_DROP)
     dur = len(w) * win
@@ -174,16 +198,36 @@ def profile_selftest(mix, prof, work):
 
 def cmd_profile(a):
     if a.action == "build":
-        ms = [mix_measure(f) for f in a.files]
+        ms = []
+        for f in a.files:
+            try:
+                ms.append(mix_measure(f))
+            except BadInput as e:
+                raise SystemExit("mix_profile build: reference %s" % e)
         prof = profile_build(ms, [Path(f).name for f in a.files])
         prof["measures"] = {Path(f).name: m for f, m in zip(a.files, ms)}
         out = Path(a.out or "mix-profile.json")
         write_text(out, json.dumps(prof, indent=2) + "\n")
         print("wrote %s: %d references, %d metrics" % (out, len(ms), len(prof["metrics"])))
         return 0
-    prof = json.loads(read_text(a.profile)) if a.profile else None
-    if prof is None:
-        raise SystemExit("give --profile")
+    if a.action == "score" and a.loo and not a.profile:
+        if len(a.files) < 3:
+            raise SystemExit("--loo needs 3 or more reference mixes, or --profile built from them")
+        ms = {}
+        for f in a.files:
+            try:
+                ms[Path(f).name] = mix_measure(f)
+            except BadInput as e:
+                raise SystemExit("mix_profile loo: reference %s" % e)
+        prof = {"measures": ms}
+    elif a.profile:
+        _need_file(a.profile, "profile")
+        try:
+            prof = json.loads(read_text(a.profile))
+        except ValueError as e:
+            raise SystemExit("mix_profile: profile %s is not valid JSON: %s" % (a.profile, e))
+    else:
+        raise SystemExit("give --profile (score --loo can take the reference mixes instead)")
     if a.action == "score":
         if a.loo:
             ms = prof.get("measures") or {}
@@ -201,7 +245,16 @@ def cmd_profile(a):
             raise SystemExit("give a mix to score, or --loo")
         worst = 0
         for f in a.files:
-            rows = profile_score(prof, mix_measure(f))
+            try:
+                mm = mix_measure(f)
+            except BadInput as e:
+                if a.json:
+                    print(json.dumps({"file": str(f), "status": e.status, "error": str(e)}, indent=2))
+                print("== %s" % f)
+                print("mix_profile score: %s" % e)
+                worst = max(worst, 1)
+                continue
+            rows = profile_score(prof, mm)
             n = sum(1 for r in rows if r["status"] == "miss")
             if a.json:
                 print(json.dumps({"file": str(f), "rows": rows}, indent=2))
@@ -215,8 +268,11 @@ def cmd_profile(a):
         return 1 if worst else 0
     if len(a.files) != 1:
         raise SystemExit("selftest takes one clean mix")
-    with tempfile.TemporaryDirectory() as tmp:
-        res = profile_selftest(a.files[0], prof, a.work or tmp)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            res = profile_selftest(a.files[0], prof, a.work or tmp)
+    except BadInput as e:
+        raise SystemExit("mix_profile selftest: %s" % e)
     for r in res:
         print("%-10s %-6s tripped: %s" % (r["fault"], "CAUGHT" if r["caught"] else "MISSED", ", ".join(r["tripped"]) or "nothing"))
     missed = [r["fault"] for r in res if not r["caught"]]
@@ -230,11 +286,11 @@ def main(argv=None):
     ap.add_argument("action", choices=["build", "score", "selftest"])
     ap.add_argument("files", nargs="*", help="build: reference mixes; score: mixes; selftest: one clean mix")
     ap.add_argument("--out", help="build: profile JSON (default mix-profile.json)")
-    ap.add_argument("--profile", help="score/selftest: profile JSON")
+    ap.add_argument("--profile", help="score/selftest: profile JSON (score --loo can take reference mixes instead)")
     ap.add_argument("--loo", action="store_true", help="score: each reference against a profile of the others")
     ap.add_argument("--work", help="selftest: keep the faulted files here")
     ap.add_argument("--json", action="store_true")
-    a = ap.parse_args(argv)
+    a = ap.parse_intermixed_args(argv)  # 3.9 argparse drops positionals after a flag otherwise
     if a.action == "build" and len(a.files) < 2:
         ap.error("build needs two or more reference mixes")
     return cmd_profile(a)
