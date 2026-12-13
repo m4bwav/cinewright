@@ -290,7 +290,7 @@ def main(argv=None):
     ap.add_argument("--loo", action="store_true", help="score: each reference against a profile of the others")
     ap.add_argument("--work", help="selftest: keep the faulted files here")
     ap.add_argument("--json", action="store_true")
-    a = ap.parse_args(argv)
+    a = ap.parse_intermixed_args(argv)  # 3.9 argparse drops positionals after a flag otherwise
     if a.action == "build" and len(a.files) < 2:
         ap.error("build needs two or more reference mixes")
     return cmd_profile(a)
