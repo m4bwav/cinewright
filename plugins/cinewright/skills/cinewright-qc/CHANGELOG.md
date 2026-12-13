@@ -6,6 +6,10 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
 - files: vocab failures-framing Rules (one line)
 
+### C-20261213-2 · 2026-12-13 · mix_profile.py: silent and too-short input fail, clean errors, --loo from references (0.6.38)
+- because: independent verifier of the earshot-launch-profile harvest: a 0.3 s silent file scored 9 ok, 1 near, 1 miss and dead air read 0.0 on an all-silent file; a missing --profile gave a traceback; a missing mix gave only ffmpeg's error; score --loo demanded --profile. Now silent (integrated at or under -60 LUFS) and under 1 s input get status "silent" or "too short" and exit 1, dead air counts any window under -60 dB, missing files are named, and score --loo REF1 REF2 REF3 measures the references itself.
+- files: scripts/mix_profile.py; tests/test_qc_profile.py (6 new tests)
+
 ### C-20261213-1 · 2026-12-13 · Step 4: mix_profile.py (profile from your own films, leave-one-out, planted-fault self-test) (0.6.37)
 - because: technique harvest earshot-launch-profile (Leonxlnx/earshot, MIT, (c) 2026 Leon Lin; idea only, written fresh, music share left out because it needs a model). qc loud only knew fixed presets. Held-out finished 120 s film against a profile of three other finished films: before no profile score (qc loud web FAIL at -16.7 LUFS), after 10 ok, 1 near (high band 7.3 dB darker), 1 miss (7.9 s fade tail); selftest caught 7 of 7 planted faults. harvestwright: earshot-launch-profile https://github.com/Leonxlnx/earshot/blob/main/eval/launch/RESULTS.md tier - 2026-12-13
 - files: scripts/mix_profile.py (new, skill-own: shared/lib is at its runtime budget), SKILL.md Step 4, tests/test_qc_profile.py
