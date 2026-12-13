@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261213-1 · 2026-12-13 · mix-and-loudness: short promo and launch film norms (0.6.37)
+- because: technique harvest earshot-launch-norms (Leonxlnx/earshot docs/launch-video-sound.md, MIT; numbers in our words, an observation of seven films, not a standard). harvestwright: earshot-launch-norms https://github.com/Leonxlnx/earshot/blob/main/docs/launch-video-sound.md tier - 2026-12-13
+- files: references/mix-and-loudness.md (Notes bullet, source added)
+
 ### C-20261204-1 · 2026-12-04 · AAC encoder delay check for muxes outside ffmpeg
 - because: technique harvest Leonxlnx/tastecode-v0.5-launch-film (MIT, method only); measured 0 samples late through ffmpeg, 1024 with the edit list off
 - files: references/audio-qc.md (Verify)

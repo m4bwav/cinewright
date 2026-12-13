@@ -46,6 +46,8 @@ A hosted re-render costs money: show the prompt, settings and cost, and ask firs
 
 `CINE qc loud <mixed file> --preset <target>`: integrated loudness and true peak against a delivery preset (`web`, the default: -18 ± 2 LUFS, -2 dBTP; also `ebu-r128`, `atsc-a85`, `netflix`, `music-streaming`; `kb show loudness-targets`).
 
+To hold a mix to your own finished films: `python scripts/mix_profile.py build <3+ finished mixes> --out profile.json`, then `score <mix> --profile profile.json` (each metric ok, near or miss; `--loo` checks the references against each other) and `selftest <clean mix> --profile profile.json` (seven planted faults must each trip a rule).
+
 ## Output
 
 The sheet path, the rubric's last line, the take record path, and the one change for the next take (or "pass").
