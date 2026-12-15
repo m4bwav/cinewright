@@ -46,6 +46,13 @@ Best sources (primary first): LoBrutto, The Filmmaker's Guide to Production Desi
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261214-1 · 2026-12-14 · Ageing one character across a series (r/aifilmmaking thread)
+- Summary: makers keep one person across ages by designing one anchor age (usually the adult) and making the others from it, by fixed features and one permanent mark in every prompt, by approving all ages side by side in the same view and light, and by a habit matched across the time cut. The poster's chained route (each age from the nearest one) drifted until the teenager read as a sister; one reply named the chain as the cause. New entry age-stages. Practitioners' reports, unmeasured; no render run.
+- Track: practice
+- Sources: https://www.reddit.com/r/aifilmmaking/comments/1ygqe83/how_do_you_age_a_recurring_character_for_a_series/
+- Magnitude: minor
+- Applied: C-20261214-1
+
 ### R-20261114-1 · 2026-11-14 · Felleman, Art in the Cinematic Imagination (2006)
 - Summary: artwork props carry medium, colour, size, period, maker, and a portrait must match its sitter's identity string; an ageing artwork changes by stated stages; a one-time palette break marks a reveal. Noted, no change: show a fragment of a great in-story artwork and reactions, not the whole. Book rules, unverified.
 - Track: subject

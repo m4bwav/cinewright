@@ -17,6 +17,7 @@ sources: ["Pat P. Miller, Script Supervising and Film Continuity, 3rd ed., 1999"
 - Describe what is there, with absences written inside the description ("flat-topped towers and no domes"). Negative-only lines lose against what the scene suggests.
 - Two characters or groups in one shot: add a contrast sentence (who wears what) or their looks bleed into each other.
 - Recurring characters get reference images (a turnaround or a clean portrait) before the first render, when the model takes refs.
+- One character at several ages is one entry per age, each identity string opening with the same fixed-feature sentence (cinewright-design entry age-stages).
 
 ## Numbers
 
