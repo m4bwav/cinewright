@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Luma, Wan, LTX-2, MiniMax H3). Tier `fast`. Last refresh 2026-10-03; next due 2026-10-17.
+Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Luma, Wan, LTX-2, MiniMax H3, SANA-Video). Tier `fast`. Last refresh 2026-10-03; next due 2026-10-17.
 
 ## Current understanding
 
@@ -53,6 +53,12 @@ Best sources (primary first): Vendor docs and deprecation pages first (aistudio.
 ## Findings log
 
 Newest first. `Track` is subject, tooling, practice, or testing.
+
+### R-20261214-1 · 2026-12-14 · Subject: SANA-Video 2.5 model card (text-only H3-format model)
+- Summary: NVIDIA SANA-Video 2.5 (16.9B, released 2026-11-30, card updated 2026-12-15) generates 5, 10 or 15 s of 1344x768 video with stereo sound from text only. Its prompt is H3's three labelled fields with `[Shot N] At 00:05.000` cuts, so the H3 compile layout fits, minus reference tags and the frame grid. New card `sana-video-2-5` with durations snapped to 5/10/15 s. Upstream samples: subtitle-ban sentence in 4 of 4 with dialogue, H3's lips-closed clause in 0 of 7. Licence split: the HF card says Apache 2.0, NVIDIA's docs put the few-step model and audio VAE under the MiniMax H3 Community License (US, EU, UK, Korea excluded). Vendor memory: about 46 GB for 5 s; community block-swap nodes report 6.5 GB peak. No render here: weights not downloaded.
+- Track: subject
+- Sources: https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 ; https://github.com/NVlabs/Sana/blob/main/docs/sana_video25.md ; https://github.com/NVlabs/Sana/issues/619 (harvestwright: efficient-large-model-sana-video-2-5 https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 tier - 2026-12-14)
+- Magnitude: minor (a new local model card; no default changes)
 
 ### R-20261212-1 · 2026-12-12 · Watch: MPEG Diffusion (mixed-resolution tokens for video DiTs)
 - Summary: MPEG Diffusion (arXiv 2611.12069, Apache-2.0) lets a light head pick subject blocks to denoise at full resolution and the rest at half, saving tokens. Released for Wan2.1-T2V 14B (704x1280, low 352x640) and 1.3B (480x832, low 240x416) outside ComfyUI, with training scripts; an unofficial MiniMax H3 port exists (johndpope/MiniMax-H3-MPEG-Diffusion). Commenters hoped it fixes small faces on H3; one argues it cannot lift the model's own limits. Our route is H3 in ComfyUI, so nothing changes now. Watch for a ComfyUI node or an official H3 port; queue a 1.3B Wan test only if Wan becomes a route.

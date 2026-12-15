@@ -992,8 +992,8 @@ VENDOR = {
     "ltx": ("A wide shot frames a rainy city intersection at dusk, neon signs reflecting on wet asphalt. She speaks quietly to herself, \"He's late.\" "
             "A hard cut jumps to a low-angle shot of a man's scuffed boots stepping into a puddle at the curb; the music drops to a low drone."),
 }
-MODELS = ["veo", "omni", "kling", "seedance", "runway", "luma", "minimax-h3", "wan", "ltx2"]
-DRAFT_RES = {"minimax-h3": "480p"}  # the example's 720p is not on H3's size ladder
+MODELS = ["veo", "omni", "kling", "seedance", "runway", "luma", "minimax-h3", "wan", "ltx2", "sana-video-2-5"]
+DRAFT_RES = {"minimax-h3": "480p", "sana-video-2-5": "768p"}  # the example's 720p is not on these size ladders
 
 
 def model_project(tmp, refs=False):
@@ -1173,6 +1173,24 @@ class TestModelCards(Base):
         _, _, res = compile_one(EXAMPLE, "ltx2", sequence=True)
         self.assertNotIn("\n", res[0][1])
         self.both(r"A hard cut jumps to [a-z]", "ltx", res[0][1])
+
+    def test_sana_video_2_5(self):
+        proj = model_project(self.tmp, refs=True)
+        _, _, res = compile_one(proj, "sana-video-2-5", "1B")
+        text, params, warnings = res[0][1], res[0][2], res[0][3]
+        self.both(r"^integrated_multimodal_description: \[Shot 1\] ", "h3", text)
+        self.both(r"\n\noverall_soundscape: [A-Z].*\n\nnon_diegetic_music: ", "h3", text, re.S)
+        self.both(r"\(S1\)[^:<]* says[^:]*: <d>\[English\] [^<]+</d>", "h3", text)
+        self.assertNotIn("<Picture", text, "text only: no reference tags")
+        self.assertNotIn("refs", params)
+        self.assertTrue(any("takes 0" in w for w in warnings), "a card with refs is warned, not silently dropped")
+        self.assertEqual((params["duration"], params["width"], params["height"]), (5, 1344, 768), "4 s plans up to 5 s")
+        self.assertNotIn("length", params, "no frame grid: duration in seconds")
+        _, _, res = compile_one(EXAMPLE, "sana-video-2-5", sequence=True)
+        label, text, params, _, _ = res[0]
+        self.assertEqual((label, params["duration"]), ("1A+1B+1C", 15), "14 s plans up to 15 s")
+        self.both(r"\[Shot 2\] At 00:\d\d\.\d{3}, the camera cuts to [a-z]", "h3", text)
+        self.assertNotIn("remain completely closed", text)
 
     def test_status_and_claims_on_every_card(self):
         for model in MODELS:

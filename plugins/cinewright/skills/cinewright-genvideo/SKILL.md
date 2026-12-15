@@ -1,6 +1,6 @@
 ---
 name: cinewright-genvideo
-description: "Writes AI video prompts: compiles shot cards plus bibles into one model's prompt and settings (Veo, Gemini Omni, Kling, Seedance, Runway, Luma, MiniMax H3, Wan, LTX-2), with refs, seeds, takes and cost. Use when asked for a prompt for one of these models or to turn shots into video-model prompts. Also 'refresh cinewright-genvideo'."
+description: "Writes AI video prompts: compiles shot cards plus bibles into one model's prompt and settings (Veo, Gemini Omni, Kling, Seedance, Runway, Luma, MiniMax H3, Wan, LTX-2, SANA-Video), with refs, seeds, takes and cost. Use when asked for a prompt for one of these models or to turn shots into video-model prompts. Also 'refresh cinewright-genvideo'."
 license: MIT
 ---
 
@@ -20,7 +20,7 @@ Cards must pass `CINE continuity diff <project>` with 0 errors (cinewright-conti
 
 ## Step 2: compile
 
-1. Pick the model the user renders with. Keys and cards: `veo` (veo-3-1), `omni` (gemini-omni), `kling` (kling-3), `seedance` (seedance-2-5), `runway` (runway-gen-4-5), `luma` (luma-ray-3-2), `minimax-h3`, `wan` (wan-2-2), `ltx2` (ltx-2). Read its Rules and Numbers: `CINE kb show <card> --section Rules`.
+1. Pick the model the user renders with. Keys and cards: `veo` (veo-3-1), `omni` (gemini-omni), `kling` (kling-3), `seedance` (seedance-2-5), `runway` (runway-gen-4-5), `luma` (luma-ray-3-2), `minimax-h3`, `wan` (wan-2-2), `ltx2` (ltx-2), `sana-video-2-5`. Read its Rules and Numbers: `CINE kb show <card> --section Rules`.
 2. Run `CINE compile <project> --model <key> --out <project>/compiled/<key>`. A size the model lacks stops the compile: change the bible or pass `--resolution` (a cheap local draft). Evidence: the line `wrote N prompts to ...` and the files.
 3. Read each warning. A duration warning means trim in the edit; a word warning means shorten action or context, never the identity string.
 4. Several cards of one scene in one generation, when the model has multi-shot syntax: add `--sequence`. Prefer it: every seam between generations can read as a restart. An establishing exterior before an interior goes in the same generation with `--join` (its card in its own scene): the new place is then named at the cut, else the model furnishes the exterior from the interior's words. Score under a card goes in its `music` field.
