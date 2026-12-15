@@ -35,6 +35,7 @@ A screen, sign or interface in a shot: sort its text and plan it for post (`kb s
 2. Before any reference is used, list what to paint out and check marks at full size (`kb show clean-references`).
 3. Add the cropped views to the character's `refs`, prop sheets to the prop's or state's `refs`.
 4. A character or prop that recurs across many shots or films: weigh a trained LoRA (`kb show lora-or-references`).
+5. A character seen at more than one age: one bible entry per age from one anchor age, and one lineup sheet of all ages approved before any turnaround (`kb show age-stages`).
 
 ## Step 5: check
 
