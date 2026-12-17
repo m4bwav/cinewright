@@ -54,3 +54,24 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1, https://code.claude.com/docs/en/plugins/marketplace-reference
 - Magnitude: n/a (initial)
 - Applied: C-20261003-1
+
+### R-20261217-1 · 2026-12-17 · Direct, Parallel, or Sequential? Training-free multi-subject image-to-video
+- Summary: Systematic comparison of generating several subjects jointly vs decomposing them in parallel or in sequence with a pretrained I2V model. For multi-character shots: test decomposition when joint generation merges identities.
+- Track: subject
+- Sources: https://doi.org/10.1145/3841458.3841542
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261217-2 · 2026-12-17 · Clips2Story: training-free storyboarding from a pool of clips
+- Summary: Text descriptors per clip, retrieval by keyword, then an LLM orders the clips into a short story. Same shape as a rough-cut pass over a folder of takes.
+- Track: subject
+- Sources: https://arxiv.org/abs/2611.05992
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261217-3 · 2026-12-17 · CineRecon: agentic cinematic reconstruction benchmark
+- Summary: Agents rebuild reference film clips as editable dynamic 3D scenes with tools. Watch item for the blockout route.
+- Track: subject
+- Sources: https://arxiv.org/abs/2610.16577
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
