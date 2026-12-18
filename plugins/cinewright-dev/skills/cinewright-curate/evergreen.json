@@ -14,8 +14,8 @@
   "topic": "cinewright knowledge-base upkeep: reference entries and video model cards",
   "tier": "moderate",
   "interval_days": 20.0,
-  "last_checked": "2026-11-05",
-  "next_due": "2026-11-25",
+  "last_checked": "2026-12-18",
+  "next_due": "2027-01-07",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -38,12 +38,18 @@
       "m": 0.4,
       "interval_after": 20.0,
       "note": "split-surface row; genvideo cards flagged; cost: searches 12 · fetches 14 · tool calls 47"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.2,
+      "interval_after": 20.0,
+      "note": "Omni 1.1 shutdown 2026-12-10 vs card's 12-03 flagged for genvideo; Seedance 1.5 retirement unconfirmed; cost: searches 2 · fetches 1 · tool calls 6"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 0,
-    "research": 1,
+    "research": 2,
     "tests": 2
   },
   "consolidate_every": 25,
