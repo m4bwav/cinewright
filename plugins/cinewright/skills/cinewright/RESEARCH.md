@@ -75,3 +75,17 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://arxiv.org/abs/2610.16577
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261218-1 · 2026-12-18 · RigidBench: Evaluating Rigid-Body Physics in Video Generation Models
+- Summary: Comparing eight video models against simulator rollouts on ten separate measures, no model led on all, and higher SSIM went with larger 3D trajectory error (r=0.89); fine-tuning on simulator data cut trajectory error about 20% with no SSIM change. For cinewright: never pick takes for physical motion by frame-similarity scores; check object paths, contacts and identity separately.
+- Track: subject
+- Sources: https://arxiv.org/abs/2608.15555
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261218-2 · 2026-12-18 · Beyond Coherence: Benchmarking Professional Editing-Technique Execution in Multi-Shot Audio-Video Generation
+- Summary: CutCraft adds explicit editing specs (J-cuts, L-cuts, transition timing, montage) to multi-shot prompts and finds 13 current models produce coherent output without executing the requested techniques; an agentic baseline that plans, renders shot by shot and composes in post realizes them. For cinewright: do J/L cuts and transition timing in the edit, not in the generation prompt.
+- Track: subject
+- Sources: https://arxiv.org/abs/2609.08275
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
