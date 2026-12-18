@@ -23,7 +23,10 @@
     "gemini-omni-1.1-flash reroutes to 1.2 on 2026-12-03",
     "Seedance 2.0 discounts end 2026-10-07"
   ],
-  "contradiction": null,
+  "contradiction": {
+    "date": "2026-12-18",
+    "note": "gemini-omni.md says 1.1 reroutes 2026-12-03; aistudio deprecations page says shutdown 2026-12-10 (cinewright-curate R-20261218-1)"
+  },
   "events": [],
   "streak": {
     "quiet": 0,

@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Research refresh (no skill change)
+- because: R-20261218-1
+- files: RESEARCH.md (Open questions, Findings log)
+- Seedance open question updated; Omni 1.1 shutdown date passed to the genvideo card's next verify.
+
 ### C-20261105-1 · 2026-11-05 · Row for a model ended on one surface or rerouted by an alias
 - because: R-20261105-1
 - files: SKILL.md (Step 2 table), RESEARCH.md

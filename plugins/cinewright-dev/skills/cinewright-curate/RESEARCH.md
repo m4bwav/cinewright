@@ -14,7 +14,7 @@ Topic: cinewright knowledge-base upkeep: reference entries and video model cards
 
 ## Open questions
 
-- Is Seedance 1.5 Pro's 2026-11-11 retirement real? Secondary source only; the BytePlus page did not render.
+- Is Seedance 1.5 Pro's 2026-11-11 retirement real? Secondary source only. On 2026-12-18 the BytePlus deprecation notice (updated 2026-11-09) and migration guide (2026-11-24) showed no Seedance 1.5 Pro entry in search snippets, and its prompt guide is still listed; likely not retired, unconfirmed on the live page.
 - Should `kb verify` warn on a redirecting source, or store a per-source content hash so `kb due` flags changed pages (OpenWiki's idea)?
 - Owed eval: `command_not_ran` for hand edits or deleting a card.
 - Should `kb verify` refuse a source that is not already listed or that is not a primary page (vendor docs, standards body)? Today it accepts any URL the maintainer names.
@@ -45,6 +45,11 @@ Testing:
 Best sources (primary first): the evergreen protocol files, this repository's schemas and `scripts/cine.py`, vendor deprecation pages linked from each model card.
 
 ## Findings log
+
+### R-20261218-1 · 2026-12-18 · Google lists gemini-omni-1.1-flash shut down 2026-12-10; Seedance 1.5 Pro retirement unconfirmed; quiet elsewhere
+- track: subject, practice · magnitude 0.2 · applied: none here (flag for cinewright-genvideo)
+- Google's deprecations page now gives `gemini-omni-1.1-flash` a shutdown date of 2026-12-10 (removed from AI Studio, requests route to `gemini-omni-1.2-flash`); the genvideo card `references/gemini-omni.md` still states "reroutes from 2026-12-03". The card's volatile claim needs `kb verify` with the deprecations page as source; left to the genvideo refresh so the CLI writes the stamp. No new Veo or Omni release after 2026-11-05. BytePlus: no Seedance 1.5 Pro deprecation found (see Open questions). Practice: vendor shutdowns since 11-05 are old news (Sora API ended 2026-09-24, Adobe's retirement list); Runway keeps third-party models. Tooling and testing: nothing new.
+- https://aistudio.google.com/docs/deprecations · https://docs.byteplus.com/en/docs/ModelArk/model-deprecation-notice · https://help.runwayml.com/hc/en-us/articles/50313449637523-Sora-Deprecation
 
 ### R-20261105-2 · 2026-11-05 · Tooling, practice, testing: ideas, nothing adopted yet
 - tracks: tooling, practice, testing · magnitude 0.35 · applied: open questions
