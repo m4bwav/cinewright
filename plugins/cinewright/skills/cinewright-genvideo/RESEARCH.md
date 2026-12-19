@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Luma, Wan, LTX-2, MiniMax H3, SANA-Video). Tier `fast`. Last refresh 2026-10-03; next due 2026-10-17.
+Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Luma, Wan, LTX-2, MiniMax H3, SANA-Video). Tier `fast`. Last refresh 2026-12-18.
 
 ## Current understanding
 
@@ -11,6 +11,7 @@ Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Lum
 - Multi-shot syntax differs too: Veo `[00:00-00:02]`, Omni `[0-3s]`, Kling `Shot 1,` with lengths in the settings, Seedance `Shot 1:`, H3 `[Shot 2] At 00:05.000, the camera cuts to`, LTX "A hard cut jumps to", Runway `[00:00 through 00:02]`.
 - Local models add a frame grid and a size rule: H3 17k+5 (field notes), Wan 4n+1 at 16 fps with fixed sizes, LTX 8n+1 with multiples of 32.
 - Veo 3.1 (checked 2026-10-03): Vertex GA IDs `veo-3.1-generate-001` and `-fast-` since 2025-11-17, retirement 2027-05-04 or later (moved, R-20261105-2); Gemini API preview IDs listed with earliest shutdown 2026-10-22 and `gemini-omni-1.2-flash` named as replacement. No Veo 4 on any Google page.
+- Gemini Omni (checked 2026-12-18): `gemini-omni-1.2-flash` is the only current Omni; `gemini-omni-1.1-flash` shut down 2026-12-10 and its requests route to 1.2 (R-20261218-1). Never compile the 1.1 ID.
 - Veo 3.1 numbers: 4/6/8 s, 720p/1080p/4k (1080p, 4k and refs force 8 s), 16:9 or 9:16, 24 fps, 1,024-token prompt cap, up to 3 asset refs, no style refs, seed uint32.
 - Veo prompt form: cinematography, subject, action, context, style; audio in its own sentences; timestamp blocks `[00:00-00:02]` for several shots (blog only, not in the docs pages).
 - Contested: dialogue syntax. The blog uses quotes, the Gemini API page speaker labels, the prompt guide a colon with no quotes. cinewright uses the prompt-guide form (newest page, updated 2026-10-01).
@@ -21,6 +22,8 @@ Topic: AI video model prompting and compiling (Veo, Kling, Seedance, Runway, Lum
 - Which IDs offer 4k on Vertex (GA or preview)? Google's pages disagree.
 - Does `negativePrompt` still work on the Gemini API? It is missing from the current page.
 - Omni dialogue syntax and seed support are undocumented; the first paid Omni take should settle the dialogue form.
+- Kling 4.0 appears in a SourceForge listing with no date and no vendor page found (R-20261218-1); confirm on klingai.com before adding a card.
+- PixVerse V7 (announced 2026-12-14/15, up to 60 s, 40 shots, 2K, audio) has no card; add one if a user renders with it.
 - Seedance: the guide puts dialogue in braces, the API reference in quotes. Which one avoids burnt-in captions?
 
 ## Search plan
@@ -59,6 +62,13 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Track: subject
 - Sources: https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 ; https://github.com/NVlabs/Sana/blob/main/docs/sana_video25.md ; https://github.com/NVlabs/Sana/issues/619 (harvestwright: efficient-large-model-sana-video-2-5 https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 tier - 2026-12-14)
 - Magnitude: minor (a new local model card; no default changes)
+
+### R-20261218-1 · 2026-12-18 · Omni 1.1 shut down 2026-12-10 (not 12-03); other vendors quiet
+- Summary: Google's deprecations table lists `gemini-omni-1.1-flash` (released 2026-08-27) with shutdown 2026-12-10 and replacement `gemini-omni-1.2-flash`: "Effective December 10, 2026, API requests to `gemini-omni-1.1-flash` route to `gemini-omni-1.2-flash`." The card said 2026-12-03 (the date in the 2026-11-05 page). The model page lists 1.2 as the only stable Omni, 1.1 deprecated, the flash preview shut down; no newer version; prices and limits unchanged (3-15 s, 360p-4k, $12/1M video output tokens). Veo 3.1 Gemini API previews stay shut down since 2026-10-22, replacement 1.2. Other models: one search found no December release from Kling, Seedance, Runway, Luma, Wan or LTX; PixVerse V7 announced 2026-12-14/15 (lead, no card); a Kling 4.0 listing without a date or vendor page (open question). Flagged by cinewright-curate R-20261218-1.
+- Track: subject. Tooling, practice, testing: nothing new searched; this pass settled a flagged contradiction.
+- Sources: https://aistudio.google.com/docs/deprecations, https://aistudio.google.com/docs/models/gemini-omni-flash; leads: https://magichour.ai/blog/ai-video-model-release-tracker-2026, https://sourceforge.net/software/product/Kling-4.0/
+- Magnitude: 0.3 (a dated claim was wrong; the recommended model, 1.2, did not change)
+- Applied: C-20261218-1
 
 ### R-20261212-1 · 2026-12-12 · Watch: MPEG Diffusion (mixed-resolution tokens for video DiTs)
 - Summary: MPEG Diffusion (arXiv 2611.12069, Apache-2.0) lets a light head pick subject blocks to denoise at full resolution and the rest at half, saving tokens. Released for Wan2.1-T2V 14B (704x1280, low 352x640) and 1.3B (480x832, low 240x416) outside ComfyUI, with training scripts; an unofficial MiniMax H3 port exists (johndpope/MiniMax-H3-MPEG-Diffusion). Commenters hoped it fixes small faces on H3; one argues it cannot lift the model's own limits. Our route is H3 in ComfyUI, so nothing changes now. Watch for a ComfyUI node or an official H3 port; queue a 1.3B Wan test only if Wan becomes a route.

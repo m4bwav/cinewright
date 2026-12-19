@@ -14,23 +14,20 @@
   "topic": "AI video model prompting and compiling (Veo, Gemini Omni, Kling, Seedance, Runway, Luma, MiniMax H3, Wan, LTX-2)",
   "tier": "fast",
   "interval_days": 3,
-  "last_checked": "2026-11-05",
+  "last_checked": "2026-12-18",
   "next_due": null,
   "verify_at_use": true,
   "volatile_claims": [
     "each model card's volatile_claims (frontmatter); re-check the card in use",
     "Veo 3.1 Gemini API previews listed ended 2026-10-22; Vertex GA retires 2027-05-04 or later",
-    "gemini-omni-1.1-flash reroutes to 1.2 on 2026-12-03",
+    "gemini-omni-1.1-flash shut down 2026-12-10 (routes to 1.2); 1.2 has no shutdown date",
     "Seedance 2.0 discounts end 2026-10-07"
   ],
-  "contradiction": {
-    "date": "2026-12-18",
-    "note": "gemini-omni.md says 1.1 reroutes 2026-12-03; aistudio deprecations page says shutdown 2026-12-10 (cinewright-curate R-20261218-1)"
-  },
+  "contradiction": null,
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 1,
+    "pinned_min": 2,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -52,12 +49,18 @@
       "m": 0.6,
       "interval_after": null,
       "note": "flagged contradiction settled: Omni 1.2, Veo Vertex dates, docs moved; subject track only; cost: searches 1 · fetches 9 · tool calls 12"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": null,
+      "note": "flagged contradiction settled: Omni 1.1 shutdown 2026-12-10; vendors quiet; cost: searches 1 · fetches 2 · tool calls 14"
     }
   ],
   "counts": {
     "learnings": 5,
     "changes": 3,
-    "research": 3,
+    "research": 4,
     "tests": 3
   },
   "consolidate_every": 25,

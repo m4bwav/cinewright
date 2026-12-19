@@ -1,22 +1,22 @@
 ---
 title: Gemini Omni Flash model card
 slug: gemini-omni
-summary: Google gemini-omni-1.2-flash, the Gemini API's default video model since 2026-11: 3-15 s, 360p-4k, 16:9 or 9:16, 24 fps, audio, refs described in words, no seed; 1.1 reroutes to it 2026-12-03.
+summary: Google gemini-omni-1.2-flash, the Gemini API's default video model since 2026-11: 3-15 s, 360p-4k, 16:9 or 9:16, 24 fps, audio, refs described in words, no seed; 1.1 shut down 2026-12-10.
 tags: [model-card, gemini, omni, google, hosted, audio]
-last_checked: 2026-11-05
+last_checked: 2026-12-18
 sources: ["https://aistudio.google.com/docs/omni", "https://aistudio.google.com/docs/models/gemini-omni-flash", "https://aistudio.google.com/docs/deprecations", "https://aistudio.google.com/docs/pricing", "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"]
 model: omni
 vendor: Google
 version: "1.2 Flash"
 status: current
-volatile_claims: ["gemini-omni-1.2-flash stable since 2026-11-05; Vertex retirement 2027-11-05 or later", "gemini-omni-1.1-flash reroutes to 1.2 at 1.2 rates from 2026-12-03", "3-15 s through the duration parameter, default 10 s", "$12.00 per 1M video output tokens (about $0.07/s at 720p)", "control tags deprecated", "no seed, no negative prompt field"]
+volatile_claims: ["gemini-omni-1.2-flash stable since 2026-11-05; Vertex retirement 2027-11-05 or later", "gemini-omni-1.1-flash shut down 2026-12-10: requests route to 1.2; no newer Omni listed as of 2026-12-18", "3-15 s through the duration parameter, default 10 s", "$12.00 per 1M video output tokens (about $0.07/s at 720p)", "control tags deprecated", "no seed, no negative prompt field"]
 ---
 
 # Gemini Omni Flash model card
 
 ## Numbers
 
-- `gemini-omni-1.2-flash`, stable since 2026-11-05 on the Gemini API (Interactions API) and listed on Vertex. `gemini-omni-1.1-flash` routes to it from 2026-12-03, at 1.2 rates.
+- `gemini-omni-1.2-flash`, stable since 2026-11-05 on the Gemini API (Interactions API) and listed on Vertex. `gemini-omni-1.1-flash` was shut down on 2026-12-10: its requests now route to 1.2 at 1.2 rates. Never write the 1.1 ID; no newer Omni is listed (checked 2026-12-18).
 - 3-15 s: `duration` in `response_format`, `"3s"` to `"15s"`, default `"10s"`. First and last frame and each extend turn: 3-10 s. Extended total 30 s.
 - 360p, 720p (default), 1080p and 4k (upscaled). 16:9 or 9:16. 24 fps. Audio by default.
 - Up to 6 image refs, at most 3 per character for 2 characters. Video refs of 3 s: 3 for a clip up to 10 s, 1 for 11-15 s; new generations only. No audio refs, no seed, no negative prompt field.
@@ -42,6 +42,7 @@ volatile_claims: ["gemini-omni-1.2-flash stable since 2026-11-05; Vertex retirem
 
 ## Notes
 
+- 2026-12-18: verified against https://aistudio.google.com/docs/deprecations; 1.1 shutdown and reroute date is 2026-12-10, not 12-03
 - 2026-11-05: verified against https://aistudio.google.com/docs/omni; moved to 1.2 Flash
 - 2026-11-05: verified against https://aistudio.google.com/docs/omni; read the whole page: speech is documented only for multi-turn extends
 
