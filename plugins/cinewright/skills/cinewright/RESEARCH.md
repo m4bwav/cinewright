@@ -89,3 +89,17 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://arxiv.org/abs/2609.08275
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · Motion Without State: Probing Dynamical Consistency and Conditioning Bias in Video Models
+- Summary: Nine image-to-video models: generated motion follows local visual cues and boundary control, not propagated physical state; geometry, wording and clip length bias it. For cinewright: physics-heavy shots need short clips and blocking, not prompt wording.
+- Track: subject
+- Sources: https://arxiv.org/abs/2610.05135
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261219-2 · 2026-12-19 · Manga2Animate: An Agentic Framework for Faithful Manga Animation with Script and Storyboard Planning
+- Summary: Splits adaptation into a grounded script and a storyboard before video generation, keeping characters and style faithful to the source panels. For cinewright: confirms script then storyboard intermediates when adapting comics or boards.
+- Track: subject
+- Sources: https://arxiv.org/abs/2610.26851
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
