@@ -103,3 +103,10 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://arxiv.org/abs/2610.26851
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261220-1 · 2026-12-20 · ShotFix: Agentic Tree Search for Multi-Shot Video Generation
+- Summary: When a shot fails the script (missing objects, unfinished actions, character drift), searches over which input to revise (prompt, reference images or keyframe) instead of resampling. For cinewright: a per-shot diagnosis order for failed takes.
+- Track: subject
+- Sources: https://arxiv.org/abs/2612.16083
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
