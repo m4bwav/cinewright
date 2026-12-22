@@ -6,6 +6,14 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ## Active
 
+### L-006 · 2026-12-22 · `rgb-frames-are-bt601`: tagging an RGB-made clip as BT.709 without converting it bakes in a color shift
+- Trigger: harvest of a frame-by-frame upscaler (ishandutta2007/HDGenerator); eight flat patches encoded as its route and our animatic did came back up to 20 of 255 off at 1280x720, and L-001's `setparams` line alone kept the shift
+- Hypothesis: ffmpeg converts RGB to YUV with the BT.601 matrix and writes no tag; players assume BT.709 for untagged HD. Greys do not move, so nobody notices
+- Rule: convert with `scale=out_color_matrix=bt709` (from RGB) or `in_color_matrix=bt601:out_color_matrix=bt709` (from an untagged BT.601 clip), then tag; check with flat color patches
+- Evidence: C-20261222-6; tests/test_cine.py `test_animatic_keeps_the_stills_colors_in_hd`; 2 of 255 after the change
+- Scope: skill, tool (shared/lib/cine_post.py animatic)
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-22
+
 ### L-005 · 2026-10-22 · `colour-classes-miss-relative-light-faults`: absolute brightness thirds did not find the light faults a reviewer named
 - Trigger: books track 3, calibrating `grade measure --plan` on 354 shots of reviewed local takes, 10 of them faulted for light
 - Hypothesis: the reviewer's light notes are relative (lighter than the scene before, darker on the approach than in the close shots, golden where dusk was asked), so a fixed class per shot cannot see them
