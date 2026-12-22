@@ -80,6 +80,13 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Magnitude: 0.2
 - Applied: C-20261222-3
 
+### R-20261222-6 · 2026-12-22 · Check the delivered sound against the lines, not the plan
+- Summary: OrkasVideoStudio's delivery check looks for every declared narration line in the finished file: once, and to its end. Its makers added it after a recap film played one line, cut it off, then played it again in full, and every other check passed. Our loudness and picture checks pass such a film too. The new line check asks the same question with another method (matched filter, then the line's gain in the mix per 0.1 s), also finds lines that `voice fit` sped up, and says when the bed is too loud to tell. Found through the Awesome-Video-Gen list.
+- Track: practice
+- Sources: https://github.com/Orkas-AI/Orkas-VideoStudio (MIT, commit 3bedf93), https://ffmpeg.org/ffmpeg-filters.html#afir, https://github.com/ishandutta2007/Awesome-Video-Gen
+- Magnitude: 0.2
+- Applied: C-20261222-5
+
 ### R-20261222-5 · 2026-12-22 · A dialogue stem from a take whose sound is one track
 - Summary: Inworld Voice Isolator (open weights, Apache-2.0, November 2026) splits a 48 kHz recording into the voice and the rest, with levels kept; the two files add up to the mono input. Video models hand over one finished track, so this gives the dialogue stem that the 5 LU check of EBU R128 s4 needs. Its makers say it neither picks a speaker nor restores a voice, and that small GPUs are untested. Found through the list of most liked new audio models; not run here.
 - Track: tooling

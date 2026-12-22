@@ -13,6 +13,7 @@ volatile_claims: ["sync metric reliability", "SyncReward follows people better t
 ## Rules
 
 - Name faults with the MovieLabs words: POP-CLICK-TICK, CLIPPING, DROPOUTS, LEVEL-SHIFT, DOUBLED-AUDIO, ECHO-REVERB, HUMM-BUZZ, TRUNCATED, SYNC-OFFSET, SYNC-DRIFT, EXTRANEOUS-EFFECT.
+- TRUNCATED and DOUBLED-AUDIO on narration need no ear: `python scripts/line_check.py` in cinewright-sound checks every line of the cue list against the finished mix.
 - Every effect needs a visible cause on screen at its frame; a sound with no cause is a fault, and so is a visible impact with no sound.
 - Listen with eyes closed once, then with the picture; mark every place where sound covers a picture fault.
 - Score each music cue and effect stem for production quality (Audiobox Aesthetics PQ) and compare takes of one cue; flag a stem far below its siblings.
