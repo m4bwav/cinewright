@@ -735,7 +735,25 @@ class TestContinuity(Base):
             self.assertEqual(code, 1 if found else 0, words)
             if found:
                 self.assertIn("x: identity names %s;" % found, out)
-        for text in ("", "[]", '{"characters": [{"id": "x"}]}'):
+        spec = importlib.util.spec_from_file_location("bible_words", script)
+        words = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(words)
+        for clean in ("wearing a full beard", "wearing her hair in two braids", "wearing thin gold-rimmed round reading glasses",
+                      "a dog that wears a red collar", "a horse with black boots", "a cat with a white vest", "a hat-shaped birthmark",
+                      "a uniform tan", "ties back her hair", "scrubs floors"):
+            self.assertEqual(words.garments(clean), [], clean)
+        for worn in ("a peacoat", "a tuxedo", "a yellow sundress", "a polo shirt", "a flat cap", "a tweed vest", "teal hospital gown",
+                     "in scrubs", "a kimono", "a waistcoat", "a bow tie", "a sari", "a blue uniform", "a horse trainer in boots",
+                     "wearing a crown and glasses", "wearing a tall crown with grey hair"):
+            self.assertEqual(len(words.garments(worn)), 1, worn)
+        # an id outside the console code page, piped; a file saved with a byte order mark
+        f.write_bytes(b"\xef\xbb\xbf" + json.dumps({"characters": [{"id": "\u0141ukasz\u2192", "identity": "boots"}]},
+                                                  ensure_ascii=False).encode("utf-8"))
+        r = subprocess.run([sys.executable, str(script), str(f)], capture_output=True, env=dict(os.environ, PYTHONIOENCODING="cp1252"))
+        self.assertEqual((r.returncode, r.stderr), (1, b""))
+        self.assertIn("\u0141ukasz\u2192: identity names 'boots'", r.stdout.decode("utf-8"))
+        for text in ("", "[]", '{"characters": [{"id": "x"}]}', '{"characters": [{"id": "x", "identity": null}]}',
+                     '{"characters": [{"id": "x", "identity": 0}]}'):
             lib.write_text(f, text)
             code, out = run(f, script=script)
             self.assertEqual(code, 2, text)
