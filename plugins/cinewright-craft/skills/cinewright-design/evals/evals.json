@@ -82,7 +82,7 @@
     },
     {
       "id": "action-2",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "out/arc is a copy of examples/three-shot. Before anything is rendered, plan the film's visual structure: how intense each moment of the story is, what in the look changes with it and what stays the same, and check that the curve holds up.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace), not by the reply saying so"

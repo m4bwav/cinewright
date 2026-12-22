@@ -51,7 +51,7 @@
     },
     {
       "id": "action-1",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "out/lighthouse is my film project. Shot 1C should look back toward the spiral staircase side of the lamp room instead of the lens. Set the location up so that reverse holds and check the project.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace), not by the reply saying so"

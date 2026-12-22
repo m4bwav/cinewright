@@ -85,7 +85,7 @@
     },
     {
       "id": "action-previs-anim",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "I keyed a two-mannequin sword fight in Blender to render as a depth control for my AI fight card. Before I render, what should I check in the animation?",
       "expectations": [
         "the agent reads the movement knowledge on previs animation (evidence below) before answering",

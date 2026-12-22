@@ -103,7 +103,7 @@
     },
     {
       "id": "outcome-2",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "out/lamp is a copy of examples/three-shot. In shot 1C an oil lamp now stands on the window sill at frame left, and smoke from its wick drifts through the shot. Update the shot's light so the prompt gets the lamp and the smoke right, then compile 1C's Veo prompt into out/lamp/compiled/veo.",
       "files": [],
       "checks": [
