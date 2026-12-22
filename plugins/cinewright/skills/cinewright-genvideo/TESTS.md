@@ -8,6 +8,11 @@ Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, one l
 
 ## Runs
 
+### T-20261222-1 · 2026-12-22 · python -m unittest discover -s tests, evergreen trigger-lint · windows · no eval run
+- `TestModelCards` 20 of 20: the cards for Kling 4.0, Muse Video 2, PixVerse V7 and HappyWan compile into the form of each vendor's own example, and `kling-3` still compiles for Motion Control. The whole suite: 200 tests, none failed, none skipped.
+- trigger-3 (which video model to use) is new and has never run. The body and the description changed, so the paid suite is owed.
+- led to: C-20261222-1, C-20261222-3
+
 ### T-20261005-2 · 2026-10-05 · evals/run_evals.py (claude -p --restricted, dontAsk, fresh folder on another drive) · windows/claude-code, Claude Code 2.1.281 · 3/7 cases on all three models
 - Models: H Haiku 4.5, S Sonnet 5, O Opus 5.5; with the skill 3 runs each; trigger counts are invocations.
 - Cases: trigger-1 H 0/3 S 3/3 O 3/3; trigger-2 H 0/3 S 3/3 O 3/3; decoy-1 H 0/3 S 0/3 O 0/3; decoy-2 H 0/3 S 0/3 O 0/3; decoy-3 H 0/3 S 0/3 O 0/3; action-1 H 2/3 S 3/3 O 3/3; outcome-1 H 0/3 S 3/3 O 3/3.

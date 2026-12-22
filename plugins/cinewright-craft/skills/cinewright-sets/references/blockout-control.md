@@ -28,8 +28,8 @@ volatile_claims: ["which open video models take depth, pose or clay control", "F
 
 ## Numbers
 
-- Strength 0.6-1.0 (one control); end at 0.6 of the steps; guidance unchanged.
-- MiniMax H3: Fun ControlNet Union 2.0 (canny, depth, pose, inpainting with a mask), applied as a model patch; works with first frame and references. Others: Wan VACE, Kling motion control, and LTX-2.5, which has an adapter that takes the grey clay itself (entry layout-to-render).
+- Guidance: unchanged.
+- MiniMax H3: Fun ControlNet Union 2.0 (canny, depth, pose, masked inpainting), a model patch; works with first frame and references. Barred in the USA, EU, UK and South Korea without a permit (genvideo, h3-variants). Others: Wan VACE, Kling motion control, and LTX-2.5, whose adapter takes the grey clay itself (entry layout-to-render).
 - Time-to-Move on H3, measured 2026-11-09 (ComfyUI-vlo, GPL, installed node only), 124 frames 864x480, 8-step turbo: median error to the dragged path 41 px (hold 1 step), 62 px (hold 2), 135 px prompt only; ball found in 76% / 86% / 33% of frames; +20-28% GPU. One maker: mask eroded about 16 px, a subject under about 64 px released.
 
 ## Vocabulary

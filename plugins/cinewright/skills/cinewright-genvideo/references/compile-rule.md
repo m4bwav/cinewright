@@ -3,7 +3,7 @@ title: The compile rule
 slug: compile-rule
 summary: How a shot card and the bibles become one model's prompt: what goes in, in what order, what is pasted verbatim, and how durations and limits are handled.
 tags: [compile, prompts, shot-card, models]
-last_checked: 2026-10-22
+last_checked: 2026-12-22
 sources: ["https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1", "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide"]
 ---
 
@@ -30,4 +30,5 @@ sources: ["https://cloud.google.com/blog/products/ai-machine-learning/ultimate-p
 
 ## Notes
 
-- 2026-10-03: nine model cards. Models without sound drop dialogue and sound with a warning; local models get frame counts and sizes on their grid.
+- 2026-12-22: 14 model keys, listed in the skill's Step 2. Models without sound drop dialogue and sound with a warning; local models get frame counts and sizes on their grid.
+- Newer models add music, subtitles and cuts nobody asked for. So with Kling 4.0, Muse, PixVerse and HappyWan the compiler asks for one continuous shot when the generation holds one card. With those four and Seedance an empty `music` field is written as "no music". All but Muse also get a sentence against subtitles.

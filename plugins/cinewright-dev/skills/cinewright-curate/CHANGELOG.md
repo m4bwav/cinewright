@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261222-1 · 2026-12-22 · A licence comes from the model's own licence file (0.6.42)
+- because: L-002 `licence-from-the-models-own-file`
+- files: SKILL.md (Step 2 table, one row), LEARNINGS.md (L-002; the template's example, which carried a second L-001, is removed)
+- Five entries held a licence that was wrong or left out who may not use the model. The row says where to read it and what to write down.
+
 ### C-20261218-1 · 2026-12-18 · Research refresh (no skill change)
 - because: R-20261218-1
 - files: RESEARCH.md (Open questions, Findings log)

@@ -13,7 +13,7 @@ volatile_claims: ["TTS Audio Suite (6.3.1, 2026-12-18) is the maintained ComfyUI
 ## Rules
 
 - Core ComfyUI (0.49.3, 2026-12-18) has Load, Save, Trim, Concat, Merge and Record Audio but no local speech model. Its partner nodes reach hosted voices (ElevenLabs v4, Fish Audio, Gemini, Seed) and cost credits. Local speech needs a custom node pack.
-- Default pack: TTS Audio Suite (diodiogod), from ComfyUI Manager. One set of nodes runs Qwen3-TTS, IndexTTS-2/2.5, Chatterbox, F5, CosyVoice3, Higgs, VoxCPM2 and RVC, with SRT timing for whole scenes. Its code is MIT; each engine keeps its own licence, and the pack's LICENSE file lists which allow commercial use.
+- Default pack: TTS Audio Suite (diodiogod), from ComfyUI Manager. One set of nodes runs Qwen3-TTS, IndexTTS-2/2.5, Chatterbox, F5, CosyVoice3, Higgs, VoxCPM2 and RVC, with SRT timing for whole scenes. Its code is MIT; each engine keeps its own licence. Take that from the engine's own page: the list in the pack's LICENSE file still calls OmniVoice Apache-2.0, and its weights are CC BY-NC.
 - Its Voice Designer node makes a voice from a description (Qwen3, MOSS, OmniVoice, VoxCPM2). Its Save Character Voice node writes `models/voices/<name>.wav`, `<name>.reference.txt` (the transcript) and `<name>.txt`. Copy them into `voices/<id>/` and voices.json: the project is the record, not ComfyUI.
 - Before installing, ask the user and note how to roll back (a copy of the custom_nodes folder and `pip freeze`). The pack warns about s3tokenizer, NumPy and librosa conflicts; a working video setup matters more than a voice node.
 - Save the workflow JSON with its seed beside the clips (`voices/<id>/workflow.json`).

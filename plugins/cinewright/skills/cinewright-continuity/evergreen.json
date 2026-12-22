@@ -35,10 +35,10 @@
     }
   ],
   "counts": {
-    "learnings": 4,
-    "changes": 2,
-    "research": 1,
-    "tests": 3
+    "learnings": 10,
+    "changes": 19,
+    "research": 3,
+    "tests": 6
   },
   "consolidate_every": 25,
   "tests": {

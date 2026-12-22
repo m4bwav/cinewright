@@ -11,7 +11,7 @@ sources: ["https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA", "https
 
 ## Rules
 
-- Route: the same image as first and last frame, the 360 Orbit LoRA (pablodawson, H3 community licence) at 1.0 and the card's prompt verbatim; 768x768, 73 frames. Locally: `h3_video.py --first-frame X --last-frame X --lora2 <orbit lora>`.
+- Route: the same image as first and last frame, the 360 Orbit LoRA (pablodawson; H3 licence and its country limits, [h3-variants](h3-variants.md)) at 1.0 and the card's prompt verbatim; 768x768, 73 frames. Locally: `h3_video.py --first-frame X --last-frame X --lora2 <orbit lora>`.
 - Default 8 turbo steps; 28 steps without turbo for a hero shot.
 - People only. A prop or figure morphs mid-orbit: use a real 3D route (a splat or mesh turntable) for objects.
 - The loop closes on the input frame, so orbits chain or loop.

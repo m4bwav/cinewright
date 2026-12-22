@@ -2,10 +2,12 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Entry shape: `### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinematographer Manual)
-- because: book distillation (technique-harvest round 13), R-20261114-2
-- files: references/filtration.md (new), SKILL.md (Step 3 pointer)
-- Filter looks as visible traits, mist vs fog vs double fog, one grade per scene with neighbours matched, eyes sharp, no cancelling stacks, partial polarizing. Book rules, unverified.
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261222-1 · 2026-12-22 · camera-moves: one source replaced (0.6.42)
+- because: a check of every web address in the repository; Wikipedia has no page "Camera movement"
+- files: references/camera-moves.md (from shared/vocab; also in analyze, genvideo, qc and shots)
+- The article Cinematic techniques describes the same moves. The rules did not change.
 
 ### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
 - because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
@@ -17,10 +19,10 @@ Entry shape: `### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinem
 - files: references/light-sources.md (one rule)
 - One or two weak warm practicals with flicker, paper diffusion, gold or lacquer catching light in places. Book rule, unverified.
 
-### C-20261113-1 · 2026-11-13 · Test plate under each source colour
-- because: Bellantoni 2005, a cinematographer's practice quoted in the book; book rule, unverified here
-- files: references/color-temperature.md (Pitfalls)
-- A colour word is the colour under white light; test a two-light location once per source before locking colours.
+### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinematographer Manual)
+- because: book distillation (technique-harvest round 13), R-20261114-2
+- files: references/filtration.md (new), SKILL.md (Step 3 pointer)
+- Filter looks as visible traits, mist vs fog vs double fog, one grade per scene with neighbours matched, eyes sharp, no cancelling stacks, partial polarizing. Book rules, unverified.
 
 ### C-20261114-1 · 2026-11-14 · Barely noticeable slow motion (Sculpting in Time)
 - because: book distillation (technique-harvest), R-20261114-1
@@ -32,12 +34,10 @@ Entry shape: `### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinem
 - files: references/frame-rate-and-shutter.md
 - One line: slow motion by the square root of scale, deep focus, wear at the right grain size; else it reads as a toy. Book rule, unverified on our models.
 
-### C-20261101-1 · 2026-11-01 · Camera changes on stops, dominance picks the move, faked contact by lens (MS1)
-- because: book distillation (Kenworthy, *Master Shots* Vol. 1, 2009), pre-approved
-- files: shared/vocab/camera-moves.md (copied to references/camera-moves.md), references/move-grammar.md, references/lens-choice.md
-- Camera changes height only when movers stop and can take a blow; confrontation moves follow dominance; long lens fakes contact and gain without gain. All marked book rule, unverified.
-
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+### C-20261113-1 · 2026-11-13 · Test plate under each source colour
+- because: Bellantoni 2005, a cinematographer's practice quoted in the book; book rule, unverified here
+- files: references/color-temperature.md (Pitfalls)
+- A colour word is the colour under white light; test a two-light location once per source before locking colours.
 
 ### C-20261109-1 · 2026-11-09 · Move purposes (Katz, Cinematic Motion)
 - because: book distillation (round 5, books/plugin-learnings/round5), pre-approved
@@ -48,6 +48,11 @@ Entry shape: `### C-20261114-2 · 2026-11-14 · Filtration looks (American Cinem
 - because: book distillation (Pickard, *Artists' Master Series: Color & Light*, 3dtotal, 2021), pre-approved
 - files: references/exposure.md
 - Clipped lights bleach hues, crushed darks merge them; keep hue separation and pick which end carries the shot. Marked book rule, unverified.
+
+### C-20261101-1 · 2026-11-01 · Camera changes on stops, dominance picks the move, faked contact by lens (MS1)
+- because: book distillation (Kenworthy, *Master Shots* Vol. 1, 2009), pre-approved
+- files: shared/vocab/camera-moves.md (copied to references/camera-moves.md), references/move-grammar.md, references/lens-choice.md
+- Camera changes height only when movers stop and can take a blow; confrontation moves follow dominance; long lens fakes contact and gain without gain. All marked book rule, unverified.
 
 ### C-20261031-1 · 2026-10-31 · Who drives the camera, lens in motion, split heights, eye light (books round C)
 - because: books round C (Kenworthy, *Master Shots* 1-3; Bowen, *Grammar of the Shot*; notes in Ai/books/plugin-learnings/cinema-c-kenworthy-grammar.md section 3)

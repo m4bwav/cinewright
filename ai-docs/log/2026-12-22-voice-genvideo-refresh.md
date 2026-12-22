@@ -1,0 +1,33 @@
+# 2026-12-22 · full refresh of genvideo and voice; licence and length corrections in nine more skills
+
+- Version 0.6.42 in all ten places. Findings are in each unit's `RESEARCH.md` under R-20261222-n, changes in its `CHANGELOG.md`. Nothing was rendered: every new model is marked as untested in its entry.
+- cinewright-genvideo, m 0.6. Three hosted models without a card led one board: Muse Video 2, PixVerse V7 and HappyWan. They have cards now, and so has Kling 4.0. The key `kling` compiles for 4.0; `kling-3` keeps 3.0 for Motion Control. Seedance 2.6 and the five hosted ids of MiniMax H3 have ids and prices. New entries: `model-choice`, `long-generations`, `h3-variants`, `ltx-adapters`. The Wan, Veo, Omni, Runway and Luma cards were corrected.
+- cinewright-voice, m 0.6. New entry `picture-to-voice`: lock the line first, then make the picture to it, with LTX-2.5's audio-to-video as the default. Five video models take a voice sample, not only Kling. A voice is judged against the other characters, no longer by one fixed limit. Two engines added.
+- Licences, each read in the model's own licence file or on its own page:
+  - Qwen-Image-2.1 and its Turbo version are for research and evaluation only; `ai-continuity` had said Apache-2.0. For a film that will be sold, the new continuity entry `start-frame-repair` names Qwen-Image-Edit-2511 and FLUX.2 klein 4B, both Apache-2.0. Source: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE
+  - LTX-2.x is free below 10,000,000 USD of yearly revenue, companies under common control counted together; the card had said that commercial use is free. Source: https://raw.githubusercontent.com/Lightricks/LTX-2/main/LICENSE-2_x
+  - MiniMax H3 leaves out the USA, the EU, the UK and South Korea unless MiniMax gives a permit. That holds for the weights (clause I.5) and for the films made with them (V.4). R-20261222-2 in genvideo quotes the clauses. Every entry that sends a reader to H3 says so or points to `h3-variants`. Source: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+  - MiniMax H3 Image leaves out the same four markets and wants a permit above 1 million USD of yearly revenue. Named in genvideo, continuity and design; sets had it already. Curate got the rule for reading a licence instead. Source: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
+  - OmniVoice's weights are CC BY-NC. Version 0.6.41 had listed it as free for commercial use, after a node pack's list. Source: https://huggingface.co/k2-fsa/OmniVoice
+- Lengths: shots, edit and continuity now say that one generation lasts 30 s on Kling 4.0, Seedance and Muse, 45 s on HappyWan and 60 s on PixVerse. About 10 s is still the best length by Meta's own tests.
+- Movement: LTX-2.5's Layout-to-Render adapter is no longer called unverified; its maker documents it. Source: https://docs.ltx.io/open-source-model/integration-tools/ic-lo-ra-adapters
+- Sources: every web address outside this log folder was called once. Three were wrong: Wikipedia has no page "Shot list" or "Camera movement", and Depth Anything 3 lives in another repository. Frame.io's comment guide is gone. All four are replaced or marked (shots, `shared/vocab/camera-moves.md`, analyze, qc). Reddit, Runway's help centre and a few publishers refuse scripts, so their pages were not judged. Two addresses in dated research notes no longer answer either (HEOJUNFO/ai-film-crew, Meta's seal page); those notes stay as written.
+- Records repaired:
+  - the header line of six changelogs, into which older entries had been written
+  - ids used twice: design (R-20261113-1, C-20261113-1), genvideo (C-20261110-1), continuity (L-008), curate (L-001)
+  - two changelog entries that nobody wrote when the change merged: design `age-stages`, genvideo `sana-video-2-5`
+  - `counts` in all 17 `evergreen.json`, and the status lines of README, AGENTS.md and HANDOFF
+- Lessons: genvideo L-020 `find-each-number-on-its-page-again`, voice L-009 `pack-licence-lists-go-stale` and L-010 `table-groups-from-the-markup`, curate L-002 `licence-from-the-models-own-file`.
+- Not readable that day: the model cards of LTX-2.5 and FLUX.2 klein 9B ask for an account. Those statements rest on the maker's documentation, the licence file on GitHub and the licence field of the model page. The ACX requirements page came back empty twice and is no longer cited. Kling's documentation pages are empty shells without the `/api/` path or the `.md` ending.
+- Open, in the files: which model holds one cast over twenty shots; Veo 3.1 Fast at 4K; PixVerse's overview against its endpoint pages; what MiniMax asks for a permit; MuseTalk's page, which answers the commercial question both ways.
+- Owed: the paid eval suites for genvideo, voice and curate (their `SKILL.md` changed), beside the four of 0.6.41; trigger-3 in genvideo and in voice has never run. The GitHub wiki still says nine video models (pages Video-Models, The-Skills, FAQ).
+- Room left: the genvideo folder is at 290 of 300 KB (294 on a Windows checkout), and all descriptions together at 5461 of 5500 characters.
+- Checks, local on Windows:
+  - unittest `Ran 200 tests in 87.088s`, OK, none skipped (196 on main; four card tests are new)
+  - `kb lint`: 17 skills, 0 errors
+  - budget YELLOW, no red. Against main: all descriptions 5278 to 5461 characters, genvideo folder 231 to 290 KB, H3 card 1194 to 1200 tokens
+  - `cards validate` and `continuity diff` on the example: 3 cards, 0 errors, 0 warnings
+  - plugin validate passed x4
+  - scrub: 250 hits in 21 files, line for line those of main
+  - trigger lint passes for voice (0.56 against 0.50; it failed on main) and curate; genvideo fails as on main (0.22 against 0.29)
+  - prose check over all changed texts: 0 strong hits

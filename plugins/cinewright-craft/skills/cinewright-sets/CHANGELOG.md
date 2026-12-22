@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-6 · 2026-12-22 · Blockout control: H3's country limits (0.6.42)
+- because: cinewright-genvideo's reading of the MiniMax H3 licence (clauses quoted in its RESEARCH.md)
+- files: references/blockout-control.md (one line; a repeated strength number is removed)
+
 ### C-20261222-5 · 2026-12-22 · MiniMax H3 Image for painting the grey frame; two newer panorama LoRAs (0.6.41)
 - because: R-20261222-6
 - files: references/layout-to-render.md, references/panoramas.md, references/master-plates.md, evergreen.json (claim)

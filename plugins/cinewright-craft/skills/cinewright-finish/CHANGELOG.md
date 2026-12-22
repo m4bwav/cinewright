@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-5 · 2026-12-22 · The H3 add-ons: where they and their results may be used (0.6.42)
+- because: cinewright-genvideo's reading of the MiniMax H3 licence (clauses quoted in its RESEARCH.md)
+- files: references/mattes-and-removal.md, references/upscale-and-interpolation.md, RESEARCH.md (an address of Kling's guide that returned no text)
+- The entries said that the licence does not cover users in four markets. It also bars showing the result there, unless MiniMax gives a permit.
+
 ### C-20261222-4 · 2026-12-22 · New entry mattes-and-removal; three newer upscalers (0.6.41)
 - because: R-20261222-5
 - files: references/mattes-and-removal.md (new), references/upscale-and-interpolation.md, references/finishing-models.md, references/compositing-and-cleanup.md, SKILL.md (description names keying, Step 2), evergreen.json (claims)

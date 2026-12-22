@@ -3,13 +3,13 @@ title: Wan 2.2 model card
 slug: wan-2-2
 summary: Alibaba Wan 2.2 A14B open weights (local, Apache 2.0): 480p or 720p at fixed sizes, 16 fps, frames 4n+1 (81 = 5 s), silent, style first, Chinese default negative prompt.
 tags: [model-card, wan, alibaba, local, open-weights, silent]
-last_checked: 2026-10-03
-sources: ["https://github.com/Wan-Video/Wan2.2", "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/shared_config.py", "https://github.com/Wan-Video/Wan2.2/blob/main/generate.py", "https://github.com/Wan-Video/Wan2.2/blob/main/wan/utils/system_prompt.py"]
+last_checked: 2026-12-22
+sources: ["https://github.com/Wan-Video/Wan2.2", "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/shared_config.py", "https://github.com/Wan-Video/Wan2.2/blob/main/generate.py", "https://github.com/Wan-Video/Wan2.2/blob/main/wan/utils/system_prompt.py", "https://docs.comfy.org/tutorials/video/wan/wan2_2", "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B", "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B"]
 model: wan
 vendor: Alibaba
 version: "2.2"
 status: current
-volatile_claims: ["A14B: 16 fps, 81 frames default, sizes 1280x720 and 832x480", "no FLF2V or VACE for 2.2 (Wan 2.1 only)", "Wan 2.5 and later hosted only"]
+volatile_claims: ["A14B: 16 fps, 81 frames default, sizes 1280x720 and 832x480", "2.2 is the newest open Wan video base; 2.5, 3.0 and HappyWan are hosted only"]
 ---
 
 # Wan 2.2 model card
@@ -18,7 +18,8 @@ volatile_claims: ["A14B: 16 fps, 81 frames default, sizes 1280x720 and 832x480",
 
 - Apache 2.0, 2025-07-28. `Wan2.2-T2V-A14B`, `Wan2.2-I2V-A14B`: 1280x720, 720x1280, 832x480, 480x832; 16 fps; frames 4n+1, 81 by default (5.06 s).
 - `Wan2.2-TI2V-5B`: 1280x704 at 24 fps, 121 frames; sizes multiple of 32.
-- No audio. First-and-last-frame and VACE exist for Wan 2.1 only. Wan 2.5 and later: hosted, not open.
+- No audio. Still the newest open Wan base (2026-12-22): 2.5, 3.0 and [HappyWan](happywan.md) are hosted only.
+- First and last frame: the I2V pair does it in ComfyUI (template "Wan2.2 14B FLF2V", node `WanFirstLastFrameToVideo`). Depth, pose, edges or a subject picture: Alibaba PAI's `Wan2.2-VACE-Fun-A14B` (Apache 2.0, 81 frames at 16 fps). A performance from a driving clip: `Wan2.2-Animate-2-14B` (Apache 2.0, August 2026), which also takes the camera view from the prompt; its maker runs 480p on two datacentre cards. None of the three run here.
 - Default negative prompt: the Chinese `sample_neg_prompt` in the configs (copied below).
 - No cost per take (local).
 - A14B is two experts switched by denoising step: the high-noise expert lays out the scene first, then the low-noise expert refines detail (Wan-Video/Wan2.2 README; Enochs, *Video Generation with AI*, section 98). The 5B model is dense, one model.

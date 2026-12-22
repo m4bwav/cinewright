@@ -4,7 +4,7 @@ slug: room-scale
 summary: Measure a set's width, height, floor depth and camera height in character heights from one frame, with the measure-file fields and the traps that made a rebuilt room 2.5 times too wide.
 tags: [analysis, scale, sets, metrology, levels]
 last_checked: 2026-11-11
-sources: ["A. Criminisi, I. Reid, A. Zisserman, Single View Metrology, IJCV 40(2), 2000", "https://github.com/DepthAnything/Depth-Anything-3", "cinewright ai-docs/research/2026-11-11-room-scale-failure.md"]
+sources: ["A. Criminisi, I. Reid, A. Zisserman, Single View Metrology, IJCV 40(2), 2000", "https://github.com/ByteDance-Seed/Depth-Anything-3", "cinewright ai-docs/research/2026-11-11-room-scale-failure.md"]
 ---
 
 # Room scale from a frame

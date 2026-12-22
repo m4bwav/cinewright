@@ -1014,8 +1014,15 @@ VENDOR = {
     "veo-seq": "[00:00-00:02] Medium shot from behind a young female explorer",  # Cloud blog, Veo 3.1 guide
     "omni": "Continuous, unbroken handheld shot of a fluffy tabby cat sitting on a sunny windowsill. Sound design: Gentle breeze, distant bird chirps.",
     "omni-seq": "[0-3s] A person is walking",
-    "kling": "Mom (softly, in a surprised tone): Wow, I didn't expect this plot at all.",
+    "kling": "He gestures forward and shouts: \"Stay with it! Keep going!\"",  # Kling 4.0 prompt guide
+    "kling-seq": "0–3s: Low tracking view of militia boots crossing stone beneath a dark archway.",
+    "kling-3": "Mom (softly, in a surprised tone): Wow, I didn't expect this plot at all.",
     "seedance": "Shot 2: Girl @Image 1 pushes the door open and enters the dormitory. One of them smiles and asks {How did the exam go? Did you pass?}.",
+    "muse": "Maya from @Image1 speaks with the voice of @Audio1 and says, \"Welcome back.\"",  # Meta's Muse Video 2 guide
+    "muse-seq": "Shot by shot:\n1. Wide shot of a snowy miniature street at dawn",
+    "pixverse-seq": "0–3 s: Start low outside the doorway.",  # PixVerse V7 prompt guide
+    "happywan": "The girl says softly, \"Don't be afraid, come with me,\" {a low rumble of thunder in the distance}",  # HappyWan guide
+    "happywan-seq": "Shot 1 (0:00–0:10): The girl walks slowly down the alley",
     "runway": "Medium shot of a cowboy perched on a horse in a dusty environment. The horse rears violently, its body twisting, causing the cowboy to lose his seat and begin to fall off to the left.",
     "luma": "A golden retriever running through a wheat field, ears flapping in the wind, dust particles catching golden hour sunlight, camera tracking alongside.",
     "h3": ("integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot frames a baker opening the shutters of a small street bakery before sunrise. "
@@ -1027,7 +1034,8 @@ VENDOR = {
     "ltx": ("A wide shot frames a rainy city intersection at dusk, neon signs reflecting on wet asphalt. She speaks quietly to herself, \"He's late.\" "
             "A hard cut jumps to a low-angle shot of a man's scuffed boots stepping into a puddle at the curb; the music drops to a low drone."),
 }
-MODELS = ["veo", "omni", "kling", "seedance", "runway", "luma", "minimax-h3", "wan", "ltx2", "sana-video-2-5"]
+MODELS = ["veo", "omni", "kling", "kling-3", "seedance", "muse", "pixverse", "happywan", "runway", "luma",
+          "minimax-h3", "wan", "ltx2", "sana-video-2-5"]
 DRAFT_RES = {"minimax-h3": "480p", "sana-video-2-5": "768p"}  # the example's 720p is not on these size ladders
 
 
@@ -1096,13 +1104,26 @@ class TestModelCards(Base):
         self.assertEqual(res[0][0], "1A+1B+1C", "15 s cap: 1A, 1B and 1C share a generation")
         self.both(r"^\[[0-9]+-[0-9]+s\] [A-Za-z]", "omni-seq", res[0][1], re.M)
 
-    def test_kling(self):
-        _, _, res = compile_one(EXAMPLE, "kling", "1B")
+    def test_kling_4(self):
+        proj = model_project(self.tmp, refs=True)
+        _, _, res = compile_one(proj, "kling", "1B")
         text, params = res[0][1], res[0][2]
-        self.both(r"\b[A-Z][a-z]+ \([^)]+\): [A-Z][^\"]", "kling", text)
+        self.both(r"\b(says|shouts)[^:\"]*: \"[A-Z][^\"]+\"", "kling", text)
+        self.assertTrue(text.startswith("One continuous shot, no cuts."))
+        self.assertIn("Maren @Image1,", text)
+        self.assertEqual(text.count("Music: "), 1, "an empty music field is stated once, for the whole clip")
+        self.assertEqual((params["duration"], params["refer_image"]), (4, ["refs/maren-turnaround.png"]))
+        _, _, res = compile_one(EXAMPLE, "kling", sequence=True)
+        self.assertEqual(res[0][0], "1A+1B+1C")
+        self.both(r"^[0-9]+[-–][0-9]+s: [A-Z]", "kling-seq", res[0][1], re.M)
+
+    def test_kling_3(self):
+        _, _, res = compile_one(EXAMPLE, "kling-3", "1B")
+        text, params = res[0][1], res[0][2]
+        self.both(r"\b[A-Z][a-z]+ \([^)]+\): [A-Z][^\"]", "kling-3", text)
         self.assertTrue(text.startswith("The round lamp room"), "setting first, as in the guide's examples")
         self.assertEqual(params["duration"], 4)
-        _, _, res = compile_one(EXAMPLE, "kling", sequence=True)
+        _, _, res = compile_one(EXAMPLE, "kling-3", sequence=True)
         label, text, params, _, info = res[0]
         self.assertEqual(label, "1A+1B+1C")
         self.assertIn("Shot 2, ", text)
@@ -1113,12 +1134,49 @@ class TestModelCards(Base):
         _, _, res = compile_one(proj, "seedance", "1B")
         text, params = res[0][1], res[0][2]
         self.both(r"\b[A-Z][a-z]+ @Image \d", "seedance", text)
-        self.both(r"\b(says|asks)( \w+)? \{[^}]+\}", "seedance", text)
+        self.both(r"\b(says|asks)( \w+)* \{[^}]+\}", "seedance", text)
+        self.assertIn(" in English {", text, "the language of a line is named before it")
         self.assertEqual(params["reference_images"], ["refs/maren-turnaround.png"])
         self.assertNotIn("seed", params)
-        self.assertTrue(text.endswith("Avoid generating any text, subtitles or watermark."))
+        self.assertIn("Avoid generating any text, subtitles or watermark.", text)
+        self.assertTrue(text.endswith("Music (none, no BGM)"), "an empty music field is stated, in round brackets")
         _, _, res = compile_one(EXAMPLE, "seedance", sequence=True)
         self.both(r"^Shot \d: [A-Z]", "seedance", res[0][1], re.M)
+
+    def test_muse(self):
+        proj = model_project(self.tmp, refs=True)
+        _, _, res = compile_one(proj, "muse", "1B")
+        text, params = res[0][1], res[0][2]
+        self.both(r"\b[A-Z][a-z]+ from @Image\d", "muse", text)
+        self.both(r"\bsays[^\"]*, \"[A-Z][^\"]+\"", "muse", text)
+        self.assertEqual(params["reference_images"], ["refs/maren-turnaround.png"])
+        _, _, res = compile_one(EXAMPLE, "muse", sequence=True)
+        label, text, params = res[0][:3]
+        self.assertEqual((label, params["duration"]), ("1A+1B+1C", 14))
+        self.both(r"Shot by shot:\n1\. [A-Z]", "muse-seq", text)
+        self.assertRegex(text, re.compile(r"^3\. [A-Z]", re.M))
+
+    def test_pixverse(self):
+        proj = model_project(self.tmp, refs=True)
+        _, _, res = compile_one(proj, "pixverse", "1B")
+        text, params = res[0][1], res[0][2]
+        self.assertRegex(text, r"Maren @image1 [ ,]*", "a space after the tag, as the guide asks")
+        self.assertLessEqual(len(text), 2048)
+        self.assertEqual((params["quality"], params["image_references"]), ("720p", ["refs/maren-turnaround.png"]))
+        self.assertIn("seed", params)
+        _, _, res = compile_one(EXAMPLE, "pixverse", sequence=True)
+        self.both(r"^[0-9]+[-–][0-9]+ s: [A-Z]", "pixverse-seq", res[0][1], re.M)
+
+    def test_happywan(self):
+        proj = model_project(self.tmp, refs=True)
+        _, _, res = compile_one(proj, "happywan", "1B")
+        text, params = res[0][1], res[0][2]
+        self.both(r"\bsays[^\"]*, \"[A-Z][^\"]+\"", "happywan", text)
+        self.both(r"\{[^{}]+\}", "happywan", text)
+        self.assertIn("Maren @Image1,", text)
+        self.assertEqual(params["reference_image"], ["refs/maren-turnaround.png"])
+        _, _, res = compile_one(EXAMPLE, "happywan", sequence=True)
+        self.both(r"^Shot \d \(\d+:\d\d[-–]\d+:\d\d\): [A-Z]", "happywan-seq", res[0][1], re.M)
 
     def test_runway(self):
         _, _, res = compile_one(EXAMPLE, "runway", "1B")

@@ -22,7 +22,7 @@ volatile_claims: ["SeedVR2 is still maintained; newer open upscalers are Kandins
 - When SeedVR2 changes a face, try SparkVSR (untested here, Apache-2.0): upscale and correct a few keyframes with any image upscaler, and it carries them through the clip on the source's motion.
 - Straight to 4K without tiles on a 24 GB card: FlashVSR+ (untested here, Apache-2.0, Linux and CUDA, sides divisible by 128). Lower `--temporal-compression` from 4 to 2 or 1 for fast motion. LTX-2.5 Refine Details does the same job in tiles (entry finishing-models).
 - Free for any use and newer than SeedVR2: Kandinsky VSR 2.0 (untested here, MIT, November 2026), x2, x2.25 or x4 in tiles. Pass `num_inference_steps=2`: its default of 4 is wrong for this model. It drops the sound.
-- Clips made with MiniMax H3 (both untested here, H3's licence): Open-H3-Regenerate-2K redraws a 768p clip at 2560x1440 in three steps; TaoMate-RefVSR takes reference photos along, so labels and embroidery stay readable, though small letters can still change while they move.
+- Clips made with MiniMax H3 (both untested here; both under H3's licence, which bars use and showing in the USA, the EU, the UK and South Korea without a permit): Open-H3-Regenerate-2K redraws a 768p clip at 2560x1440 in three steps; TaoMate-RefVSR takes reference photos along, so labels and embroidery stay readable, though small letters can still change while they move.
 - Keep the source and a pre-upscale master; the upscale is a delivery step, not the archive.
 
 ## Numbers

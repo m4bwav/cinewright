@@ -2,20 +2,24 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Entry shape: `### C-20261121-1 · 2026-11-21 · Walk weight, timing ladder, hide contact in the cut (0.6.30)
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261222-1 · 2026-12-22 · Previs points to the clay adapter; H3's country limits in fight previs (0.6.42)
+- because: R-20261222-1; cinewright-genvideo's reading of the MiniMax H3 licence
+- files: references/previs-animation.md, references/fight-previs.md, RESEARCH.md (the unverified note of 2026-11-09 is settled)
+
+### C-20261121-1 · 2026-11-21 · Walk weight, timing ladder, hide contact in the cut (0.6.30)
 - because: book harvest round 7 (track 64)
 - files: references/weight-and-contact.md
 - Blair's back-foot speed read and heavy versus light cues; Thomas and Johnston's inbetween ladder mapped to speed words; cut over a melting contact (McCloud); face changes off the big move.
-
-### C-20261109-2 · 2026-11-09 · RESEARCH note: blockout as H3 reference video
-- because: technique harvest 2026-11 batch 2 (community posts reviewed in a separate harvest workspace), each item single-source and untested here unless stated
-- files: RESEARCH R-20261109-1 (untested)
 
 ### C-20261120-1 · 2026-11-20 · cine_fight.py lives in this skill's scripts, no longer in shared/lib
 - because: the runtime budget (shared/lib 200 KB red, measured with CRLF on Windows) had 132 bytes left; this skill was the only one shipping the file, as with cine_seam and cine_analyze
 - files: scripts/cine_fight.py (edit here now), needs.json; the command is unchanged
 
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+### C-20261109-2 · 2026-11-09 · RESEARCH note: blockout as H3 reference video
+- because: technique harvest 2026-11 batch 2 (community posts reviewed in a separate harvest workspace), each item single-source and untested here unless stated
+- files: RESEARCH R-20261109-1 (untested)
 
 ### C-20261109-1 · 2026-11-09 · Walk and talk, action coverage (Katz, Arijon)
 - because: book distillation (round 5, books/plugin-learnings/round5), pre-approved
