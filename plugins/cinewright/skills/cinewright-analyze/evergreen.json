@@ -13,15 +13,31 @@
   "source": null,
   "topic": "Taking existing video apart: film notation, shots, room scale in character heights, rebuild to shot cards or level briefs, AI-made video tells, Gemini video extraction",
   "tier": "fast",
-  "interval_days": 21,
-  "last_checked": "2026-11-11",
-  "next_due": "2026-12-02",
+  "interval_days": 14.0,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-04",
   "verify_at_use": false,
   "volatile_claims": [
-    "Gemini video tokens per second, default fps, YouTube URL limits, model ids and prices",
-    "PySceneDetect version and detectors",
-    "SynthID detector access",
-    "Veo clip lengths and fps"
+    {
+      "claim": "Gemini reads video static (1 fps, about 100 tokens a second, 300 at high resolution) or agentic; gemini-helium defaults to auto; 10 YouTube URLs a request; prices in extraction-routes",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "PySceneDetect 0.7.4 (2026-12-05) is the newest; 0.7.2 changed the histogram and hash defaults",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "SynthID Detector is open to anyone at synthid.com for image, video and audio; no API checks video",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "Veo 3.1 clips are 4, 6 or 8 s at 24 fps, 720p to 4K",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "Longest single generations on sale: 30 s Kling 4.0 and Seedance 2.6, 60 s PixVerse V7",
+      "checked": "2026-12-22"
+    }
   ],
   "contradiction": null,
   "events": [],
@@ -37,12 +53,18 @@
       "m": null,
       "interval_after": 21,
       "note": "created (video analysis track)"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.5,
+      "interval_after": 14.0,
+      "note": "R-20261222-1..4: Gemini reading modes and prices, SynthID open to everyone, take length is no AI tell, PySceneDetect defaults, a local video reader; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
     }
   ],
   "counts": {
     "learnings": 2,
     "changes": 1,
-    "research": 1,
+    "research": 2,
     "tests": 0
   },
   "consolidate_every": 25,

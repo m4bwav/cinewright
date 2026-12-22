@@ -204,6 +204,41 @@ class TestBuild(Base):
         self.assertEqual(code, 0, out)
 
 
+class TestManifestVersions(Base):
+    PLACES = [("plugins/%s/%s" % (p, f), None) for p in ("cinewright", "cinewright-craft", "cinewright-dev")
+              for f in ("plugin.json", ".claude-plugin/plugin.json")] + [(".claude-plugin/marketplace.json", i) for i in range(4)]
+
+    def test_every_manifest_states_the_same_version(self):
+        found = []
+        for path, _ in self.PLACES[:7]:
+            found += re.findall(r'"version": "([^"]*)"', lib.read_text(REPO / path))
+        self.assertEqual(len(found), 10, "three plugins with two manifests each, and four versions in the marketplace file")
+        self.assertEqual(len(set(found)), 1, found)
+
+    def test_lint_names_a_manifest_left_behind(self):
+        root = copy_repo(self.tmp)
+        code, out = run("--root", root, "kb", "lint")
+        self.assertEqual(code, 0, out)
+        for path, nth in self.PLACES:
+            with self.subTest(path=path, nth=nth):
+                text = lib.read_text(root / path)
+                hits = list(re.finditer(r'"version": "[^"]*"', text))
+                m = hits[nth or 0]
+                lib.write_text(root / path, text[:m.start()] + '"version": "0.0.1"' + text[m.end():])
+                errs = []
+                self.cli().lint_manifests(root, errs)
+                lib.write_text(root / path, text)
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("manifest versions differ", errs[0])
+                self.assertIn(" 0.0.1", errs[0])
+
+    def cli(self):
+        spec = importlib.util.spec_from_file_location("cine_cli", CLI)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
 class TestCards(Base):
     def test_validate_example(self):
         code, out = run("cards", "validate", EXAMPLE)

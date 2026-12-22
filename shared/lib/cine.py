@@ -1842,7 +1842,7 @@ def last_frame(clip, out):
 # Sources and dates: shared vocab loudness-targets (cinewright-sound).
 LOUD_PRESETS = {
     "web": (-18.0, 2.0, -2.0, "web video (EBU R128 s2 distribution range -20 to -16 LUFS; -2 dBTP before a lossy encoder)"),
-    "ebu-r128": (-23.0, 0.2, -1.0, "EBU R128 v4 broadcast: on target within the meter's 0.2 LU; +/-1 LU only where the target is not practical (live)"),
+    "ebu-r128": (-23.0, 0.2, -1.0, "EBU R128 v5 broadcast: on target within the meter's 0.2 LU; +/-1 LU only where the target is not practical (live)"),
     "atsc-a85": (-24.0, 2.0, -2.0, "ATSC A/85 US broadcast; it measures dialogue (the anchor) and this meter the whole programme, so the result is approximate"),
     "netflix": (-27.0, 2.0, -2.0, "Netflix measures dialogue-gated (BS.1770-1) and this meter the whole programme, so the result is approximate"),
     "music-streaming": (-14.0, 1.0, -1.0, "Spotify's normalisation level; its advice is -2 dBTP when louder than -14"),

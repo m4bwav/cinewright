@@ -2,9 +2,17 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a kept take (CrossView-Warp, az <= 30, 8 steps)
-- because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
-- files: vocab failures-framing Rules (one line)
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261222-2 · 2026-12-22 · Freeze the checklist first; what ready-made scorers can do (0.6.41)
+- because: R-20261222-2
+- files: references/judge-calibration.md
+- The rubric is written from the card before anyone sees the take, now with a measured reason. Judges that see the references beat open reward models, and none orders near ties.
+
+### C-20261222-1 · 2026-12-22 · New entry decision-models; probabilities from Ollama for every token (0.6.41)
+- because: R-20261222-1
+- files: references/decision-models.md (new), references/vision-judge.md, references/qc-loop.md, SKILL.md (Step 2), evergreen.json (claims)
+- The pitfall that only the first token carries a probability is no longer true and is gone. Models that return a probability per claim are described as a judge to try on labelled takes, not as a verdict.
 
 ### C-20261213-2 · 2026-12-13 · mix_profile.py: silent and too-short input fail, clean errors, --loo from references (0.6.38)
 - because: independent verifier of the earshot-launch-profile harvest: a 0.3 s silent file scored 9 ok, 1 near, 1 miss and dead air read 0.0 on an all-silent file; a missing --profile gave a traceback; a missing mix gave only ffmpeg's error; score --loo demanded --profile. Now silent (integrated at or under -60 LUFS) and under 1 s input get status "silent" or "too short" and exit 1, dead air counts any window under -60 dB, missing files are named, and score --loo REF1 REF2 REF3 measures the references itself.
@@ -44,7 +52,7 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - files: SKILL.md
 - Practitioner reports, unverified by a local test.
 
-### C-20261119-2 · 2026-11-19 · Williams lip and impact codes, McKee look item (0.6.23)
+### C-20261119-3 · 2026-11-19 · Williams lip and impact codes, McKee look item (0.6.23)
 - because: book distillation round 6 (Williams, Animator's Survival Kit pp. 86, 294, 309; McKee, Story ch. 14)
 - files: vocab failures-motion (bilabial-miss, impact-sync; rows tightened to stay under the entry budget), references/look-pass.md (pretty-no-turn, no-turn-blink, both warn)
 
@@ -81,11 +89,13 @@ Entry shape: `### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a ke
 - files: references/take-selection.md (Rules, Pitfalls)
 - Pairwise review asks card match and realism as separate questions with a pick per axis; frames for a VLM judge come from beat times, not even spacing.
 
+### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a kept take (CrossView-Warp, az <= 30, 8 steps)
+- because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
+- files: vocab failures-framing Rules (one line)
+
 ### C-20261109-1 · 2026-11-09 · Vocab failures-picture gains `face-mush`
 - because: technique harvest 2026-11 (community posts reviewed in a separate harvest workspace), each item single-source and untested here
 - files: references/failures-picture.md (copy of shared/vocab)
-
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261022-4 · 2026-10-22 · Framing failure codes and a framing rubric row (books track 4)
 - because: books track 4 (Mateu-Mestre, *Framed Ink* 1 and 2; Mascelli, *The Five C's*; Katz, *Shot by Shot*; Block, *The Visual Story*; Brown, *Cinematography*; Gurney), decision 2026-10-22-books-track4; L-008

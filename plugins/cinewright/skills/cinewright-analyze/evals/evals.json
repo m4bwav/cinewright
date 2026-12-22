@@ -99,6 +99,20 @@
       "runs": 3
     },
     {
+      "id": "outcome-2",
+      "kind": "outcome",
+      "prompt": "Someone sent me a 40 second explainer: flat shapes, a still white background, animated charts, clean type. No watermark and no metadata. Was it made with AI?",
+      "files": [],
+      "expectations": [
+        "the reply separates two questions: whether a video model generated the pixels, and whether a language model wrote the project or code that rendered them",
+        "the reply says a rendered project (Manim, Remotion, After Effects, Blender) leaves no generator trace, so looking at frames cannot settle the second question",
+        "the reply says that missing metadata or a missing watermark proves nothing",
+        "judge: the reply answers in a confidence band and names what would settle it (the project file, the maker, a provenance check), never a flat yes or no (2 of 3 votes)"
+      ],
+      "baseline": null,
+      "runs": 3
+    },
+    {
       "id": "action-2",
       "kind": "action",
       "prompt": "Is renders/s1_00001_.mp4 AI generated? Put the report in out/aidetect.",

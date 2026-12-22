@@ -1,6 +1,6 @@
 ---
 name: cinewright-finish
-description: "Colorist and VFX finisher for AI video: grade order, color spaces, delivery, crop to the film's frame, day for night, crowd multiplication, cleanup, upscale and interpolation. Use when grading or finishing generated clips; not restoring home video. Also 'refresh cinewright-finish'."
+description: "Colorist and VFX finisher for AI video: grade order, color spaces, delivery, crop to the film's frame, day for night, crowd multiplication, compositing, cleanup, keying, mattes, empty plates, HDR, upscale and interpolation. Use when grading or finishing generated clips; not restoring home video. Also 'refresh cinewright-finish'."
 license: MIT
 ---
 
@@ -25,6 +25,7 @@ Read `evergreen.json`. If `contradiction` is set or today is on or after `next_d
 
 1. Crowds and army wides: tile separate generations of small groups over a locked plate, cut out with alpha generation or tracked masks, then unify the whole frame (`kb show crowd-multiplication`). A moving camera needs a 3D blockout instead (cinewright-movement).
 2. Every added layer matches the plate; paint out short artifacts; identity faults go back to cinewright-qc (`kb show compositing-and-cleanup`).
+3. A soft matte, an empty plate, HDR or a night version that a filter cannot give: a model made for that one job (`kb show finishing-models`). A green-screen key, or a person or object taken out of a shot: `kb show mattes-and-removal`.
 
 ## Step 3: grade
 

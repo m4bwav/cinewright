@@ -1,7 +1,9 @@
 # cinewright-analyze tests
 
+Test runs for [SKILL.md](SKILL.md). Fixes they led to are in [CHANGELOG.md](CHANGELOG.md), lessons in [LEARNINGS.md](LEARNINGS.md), findings in [RESEARCH.md](RESEARCH.md).
+
 - Unit: `tests/test_cine.py` TestAnalyze (scale on the benchmark and synthetic cases, notate, rebuild cards checked against the shot-card schema, synthetic shots and pan; aidetect metadata signals, scoring bands, and a synthetic run that writes report.json and the contact sheet).
-- Evals: `evals/evals.json` (4 triggers, 3 decoys, 2 actions, 1 outcome).
+- Evals: `evals/evals.json` (4 triggers, 3 decoys, 2 actions, 2 outcomes; outcome-2 was added 2026-12-22 and has not been run).
 
 ## T-20261111-1 · 2026-11-11 · first run, 1 run per case
 

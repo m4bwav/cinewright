@@ -13,9 +13,9 @@
   "source": null,
   "topic": "AI filmmaking pipeline: directing, producing and routing an idea to a delivered AI-generated film",
   "tier": "moderate",
-  "interval_days": 30,
-  "last_checked": "2026-10-03",
-  "next_due": "2026-11-02",
+  "interval_days": 30.0,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-16",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -32,12 +32,18 @@
       "m": null,
       "interval_after": 30,
       "note": "created"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.25,
+      "interval_after": 30.0,
+      "note": "R-20261222-1..3: a person watches the cut, plan check before rendering, single takes up to 60 s; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 3,
-    "research": 1,
+    "research": 2,
     "tests": 3
   },
   "consolidate_every": 25,

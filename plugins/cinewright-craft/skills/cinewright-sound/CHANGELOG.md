@@ -4,6 +4,26 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-4 · 2026-12-22 · Where to get a dialogue stem from a one-track take (0.6.41)
+- because: R-20261222-5
+- files: references/generated-audio.md, references/mix-and-loudness.md
+- The loudness gap check needed a dialogue stem that generated clips do not come with. An open voice isolator is named, with what it cannot do.
+
+### C-20261222-3 · 2026-12-22 · A better sync score to sort takes with (0.6.41)
+- because: R-20261222-4
+- files: references/audio-qc.md
+- SyncReward is named beside Synchformer with both agreement figures. The rule stays: a sync score flags a take, it never rejects one.
+
+### C-20261222-2 · 2026-12-22 · Generated sound: separate stems, and which tools (0.6.41)
+- because: R-20261222-2
+- files: references/generated-audio.md, evergreen.json (claims, event)
+- Ask a video-to-audio model for ambience, effects and foley apart. Three tools are named with the limit that matters for each. The sample-rate rule says that the makers give no number.
+
+### C-20261222-1 · 2026-12-22 · Mix at most 5 LU above the dialogue; R128 version 5 (0.6.41)
+- because: R-20261222-1
+- files: shared/vocab/loudness-targets.md (copied to references/), references/mix-and-loudness.md, shared/lib/cine.py (preset text)
+- The targets did not move. New is a check for TV and streaming: measure the mix and the dialogue stem, and keep the gap within 5 LU by lowering the rest, not by raising the dialogue.
+
 ### C-20261213-1 · 2026-12-13 · mix-and-loudness: short promo and launch film norms (0.6.37)
 - because: technique harvest earshot-launch-norms (Leonxlnx/earshot docs/launch-video-sound.md, MIT; numbers in our words, an observation of seven films, not a standard). harvestwright: earshot-launch-norms https://github.com/Leonxlnx/earshot/blob/main/docs/launch-video-sound.md tier - 2026-12-13
 - files: references/mix-and-loudness.md (Notes bullet, source added)
@@ -36,7 +56,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 - files: references/sound-layers.md, references/mix-and-loudness.md
 - Layers followed per moment, group footsteps, reverb to push music back. Book rules, unverified on generated audio.
 
-### C-20261106-1 · 2026-11-06 · Sfxwright, when installed
+### C-20261106-2 · 2026-11-06 · Sfxwright, when installed
 - because: user request
 - files: SKILL.md (sfxwright note)
 - Hand sound effects to sfxwright when present and read its sounds.json; this plugin's own steps stay as the fallback.

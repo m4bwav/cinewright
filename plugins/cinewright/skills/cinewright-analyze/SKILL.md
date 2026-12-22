@@ -45,3 +45,7 @@ The notation path, the sets table (sizes in H with confidence), files written, a
 ## YouTube videos
 
 For a YouTube video, add the spoken track and chapters to the frame breakdown. Use fetchwright's `yt.py read URL` (captions, chapters, `&t=` links; opt-in route) and `yt.py clip URL A-B "question"` (Gemini reads the screen for spans of 2 minutes or less). Cite the `&t=` link and check numbers against a written source: auto-captions drop decimals.
+
+## Maintenance
+
+This skill is evergreen (tier `fast`; state in `evergreen.json`). Files: [RESEARCH.md](RESEARCH.md) (findings and search plan), [CHANGELOG.md](CHANGELOG.md), [LEARNINGS.md](LEARNINGS.md) (add an entry when the user corrects you or an error comes back), [TESTS.md](TESTS.md) and `evals/evals.json`. How to maintain it, with or without the evergreen plugin: [MAINTENANCE.md](MAINTENANCE.md).

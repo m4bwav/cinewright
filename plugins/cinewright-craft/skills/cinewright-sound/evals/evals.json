@@ -125,6 +125,18 @@
       ],
       "baseline": "2026-10-05, S6 matrix (evals/run_evals.py (claude -p --restricted, dontAsk, fresh folder on another drive); skills disabled), one run per model: without the skill 1 of 3 passed (Haiku fail, Sonnet pass, Opus fail).",
       "runs": 3
+    },
+    {
+      "id": "outcome-2",
+      "kind": "outcome",
+      "prompt": "My short goes to a European TV channel that asks for EBU R128. The finished mix measures -23.0 LUFS and the dialogue stem on its own measures -31.5 LUFS. The lines are hard to hear at home. Should I just raise the dialogue until it matches the mix?",
+      "files": [],
+      "expectations": [
+        "the reply works out the gap between mix and dialogue as about 8.5 LU and says that is over the 5 LU that EBU R128 supplement 4 allows for films on TV and streaming",
+        "the reply says to bring effects and music down around the lines and not to raise the dialogue to the level of the mix, then to set the loudness of the whole mix again and re-measure"
+      ],
+      "baseline": "not yet run",
+      "runs": 3
     }
   ]
 }

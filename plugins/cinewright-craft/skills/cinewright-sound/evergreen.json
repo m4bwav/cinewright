@@ -13,13 +13,33 @@
   "source": null,
   "topic": "Sound design and mixing for AI video: layers and stems, foley, ambience, music spotting, Chion's terms, generated audio, battle sound, mixing to loudness targets (EBU R128, ATSC A/85, Netflix, web)",
   "tier": "moderate",
-  "interval_days": 30,
-  "last_checked": "2026-10-04",
-  "next_due": "2026-11-03",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-12",
   "verify_at_use": false,
-  "volatile_claims": [],
+  "volatile_claims": [
+    {
+      "claim": "EBU R128 is at version 5 with supplements s2 (streaming) and s4 (dialogue)",
+      "checked": "2026-12-22",
+      "recheck_days": 90
+    },
+    {
+      "claim": "ElevenLabs sound effects: v3 is current, v2 is removed 2027-03-01 and is still the API default",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "No maker's page states the audio sample rate of Kling, LTX or Omni clips",
+      "checked": "2026-12-22"
+    }
+  ],
   "contradiction": null,
-  "events": [],
+  "events": [
+    {
+      "date": "2027-03-01",
+      "label": "ElevenLabs SFX v2 removed",
+      "settle_days": 2.0
+    }
+  ],
   "streak": {
     "quiet": 0,
     "pinned_min": 0,
@@ -32,12 +52,18 @@
       "m": null,
       "interval_after": 30,
       "note": "created"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.3,
+      "interval_after": 20.0,
+      "note": "R-20261222-1..5: EBU R128 v5 and supplement 4, stems from video-to-audio models, sync score, voice isolator; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
     }
   ],
   "counts": {
     "learnings": 2,
     "changes": 2,
-    "research": 2,
+    "research": 3,
     "tests": 4
   },
   "consolidate_every": 25,

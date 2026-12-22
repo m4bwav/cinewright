@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-1 · 2026-12-22 · Pipeline: check the plan before rendering, and a person watches the cut (0.6.41)
+- because: R-20261222-1, R-20261222-2
+- files: references/pipeline.md
+- Two rules with their measured support, a note that 3-8 s is a shot and not a generation, and evidence for planning from the observed end state.
+
 ### C-20261110-1 · 2026-11-10 · harvest.json: technique-harvest targets for this unit
 - because: user request 2026-11-10: plugins store their own technique-harvest targets (evergreen 1.1.0 harvest.json)
 - files: harvest.json (new)
