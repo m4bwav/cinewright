@@ -57,6 +57,14 @@ Best sources (primary first): Vendor docs and deprecation pages first (aistudio.
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · Practice: worked examples in the prompt of hosted video models
+- Summary: "Video models are in-context learners" (Google DeepMind, 2026-11-29) gives unmodified Omni 1.1 Flash and Seedance 2.5 finished examples beside a full text rule. On a colour change Omni cannot do from text, one example cut the error in 31 of 32 layouts on stills and, by our count of its Table 1, in 21 of 32 on one-second video: all 12 edit layouts gained, and 8 of the 9 that ended worse with four examples than with none asked the model to fill a blank region. Examples also made best-of-N sampling pay more, with the pick made against the true answer, so that is an upper bound.
+- Limits: written by the maker of one of the two models; we found no control with a wrong or unrelated example, so part of the gain may come from any extra picture; no intervals in Table 1; Omni 1.2 not tested.
+- Track: practice
+- Sources: https://arxiv.org/abs/2611.40122, https://video-in-context-learning.github.io/
+- Magnitude: minor
+- Applied: references/worked-examples.md, a pointer in the Omni and Seedance cards
+
 ### R-20261214-1 · 2026-12-14 · Subject: SANA-Video 2.5 model card (text-only H3-format model)
 - Summary: NVIDIA SANA-Video 2.5 (16.9B, released 2026-11-30, card updated 2026-12-15) generates 5, 10 or 15 s of 1344x768 video with stereo sound from text only. Its prompt is H3's three labelled fields with `[Shot N] At 00:05.000` cuts, so the H3 compile layout fits, minus reference tags and the frame grid. New card `sana-video-2-5` with durations snapped to 5/10/15 s. Upstream samples: subtitle-ban sentence in 4 of 4 with dialogue, H3's lips-closed clause in 0 of 7. Licence split: the HF card says Apache 2.0, NVIDIA's docs put the few-step model and audio VAE under the MiniMax H3 Community License (US, EU, UK, Korea excluded). Vendor memory: about 46 GB for 5 s; community block-swap nodes report 6.5 GB peak. No render here: weights not downloaded.
 - Track: subject

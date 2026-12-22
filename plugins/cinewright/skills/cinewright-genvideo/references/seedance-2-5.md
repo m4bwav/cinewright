@@ -29,6 +29,7 @@ volatile_claims: ["ID dreamina-seedance-2-5-260628; 2.0 is dreamina-seedance-2-0
 - Shots: `Shot 1:` lines, one camera move each. Precise timestamps are unstable.
 - Dialogue in braces, `asks {How did the exam go?}`; sound in angle brackets, `<rain on the glass>`.
 - Exclusions as the vendor's constraint sentence at the end.
+- An edit that keeps missing a look: `kb show worked-examples`.
 
 ## Pitfalls
 
