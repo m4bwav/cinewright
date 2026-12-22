@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-6 · 2026-12-22 · animatic keeps the stills' colors in HD; convert before you tag (0.6.43)
+- because: L-006
+- files: shared/lib/cine_post.py (`segment`), references/color-spaces.md, references/delivery-color.md, LEARNINGS.md, tests/test_cine.py
+- Stills are converted with the BT.709 matrix and tagged (worst patch 20 of 255 off before, 2 after). The color entries say when an untagged or RGB-made clip needs a conversion before `setparams`.
+
 ### C-20261222-5 · 2026-12-22 · The H3 add-ons: where they and their results may be used (0.6.42)
 - because: cinewright-genvideo's reading of the MiniMax H3 licence (clauses quoted in its RESEARCH.md)
 - files: references/mattes-and-removal.md, references/upscale-and-interpolation.md, RESEARCH.md (an address of Kling's guide that returned no text)

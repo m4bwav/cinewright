@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-9 · 2026-12-22 · worked-examples entry: a finished frame beside the words for an edit's look (0.6.43)
+- because: R-20261222-9 (arXiv 2611.40122, read, not rendered here)
+- files: references/worked-examples.md (new), references/gemini-omni.md, references/seedance-2-5.md, references/INDEX.md, RESEARCH.md
+
 ### C-20261222-8 · 2026-12-22 · Cards point to the voice skill for a finished voice track (0.6.42)
 - because: cinewright-voice's research of 2026-12-22 (LTX-2.5 and Muse Video 2 make a picture to a given track)
 - files: references/ltx-2.md, references/muse-video-2.md, references/model-choice.md
