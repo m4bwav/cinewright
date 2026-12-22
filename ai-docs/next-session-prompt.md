@@ -1,5 +1,7 @@
 # cinewright: session S7d (skills find their own folder on claude.ai, public CI, 0.1.1)
 
+State on 2026-12-22: the CI and version steps below were done long ago (hosted CI since PR #70). Only the folder fix is open. Take the version from `.claude-plugin/marketplace.json` and the log from `ai-docs/log/`, not from this text.
+
 You are finishing stage S7 of cinewright, a public plugin set for AI video (https://github.com/m4bwav/cinewright) maintained as evergreen units. S7c (2026-10-07) released v0.1.0 and ran the account routes. Every route installs and triggers, but on the claude.ai plugin route (Customize > Plugins > Add marketplace) the model guessed the skill folder as `/mnt/skills/plugins/cinewright:cinewright-continuity`, every `cine.py` call failed, and it answered from general knowledge. The uploaded-ZIP route did not hit this. This session fixes that, turns on CI now that the repo is public, and prepares 0.1.1.
 
 ## Read first (only these, in order)

@@ -2,20 +2,23 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Entry shape: `### C-20261121-1 · 2026-11-21 · Card field transition_in and TRANSITION check (0.6.30)
-- because: book harvest round 7 (track 64)
-- files: references/shot-list-order.md; shared/schemas/shot-card.schema.json; shared/lib/cine.py
-- McCloud's six transitions as an optional card field; continuity diff TRANSITION warns when one type passes 80% of five or more cuts. Test: test_dread_build_and_transition_mix.
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261222-1 · 2026-12-22 · Shot list: longest generation per model brought up to date (0.6.42)
+- because: R-20261222-1
+- files: references/shot-list-order.md, RESEARCH.md (Current understanding)
+- A generation may be 30 to 60 s long now, so a scene can fit into one. The entry adds when not to fill it.
+- One source of the entry was a Wikipedia page that does not exist ("Shot list"). The scene number plus letter now cites the article Clapperboard, which describes it.
 
 ### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
 - because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
 - files: references/held-stills.md (new, from shared/vocab), needs.json
 - Held, zoomed or looped stills show nothing mid-motion; a chain of stills widens or steps back through a centred opening about three fifths wide. Video prompts keep mid-action verbs. <!-- harvestwright: kevintngo-zoom1 https://github.com/kevintngo/zoom1 tier - 2026-11-28 -->
 
-### C-20261101-1 · 2026-11-01 · Scene setups for fights, chases, cars and arguments (MS1)
-- because: book distillation (Kenworthy, *Master Shots* Vol. 1, 2009), pre-approved
-- files: references/scene-setups.md (new), references/blocking.md, SKILL.md
-- A new entry gives book card recipes for fights, chases, car scenes and arguments; blocking gets circling, half-circle crossings and the look back on the camera side. All marked book rule, unverified.
+### C-20261121-1 · 2026-11-21 · Card field transition_in and TRANSITION check (0.6.30)
+- because: book harvest round 7 (track 64)
+- files: references/shot-list-order.md; shared/schemas/shot-card.schema.json; shared/lib/cine.py
+- McCloud's six transitions as an optional card field; continuity diff TRANSITION warns when one type passes 80% of five or more cuts. Test: test_dread_build_and_transition_mix.
 
 ### C-20261114-1 · 2026-11-14 · No theme staging, odd practical action, caused look-backs (Sculpting in Time)
 - because: book distillation (technique-harvest), R-20261114-1
@@ -26,8 +29,6 @@ Entry shape: `### C-20261121-1 · 2026-11-21 · Card field transition_in and TRA
 - because: technique harvest 2026-11-11 (post 1ul9iei, one maker, untested)
 - files: shared/schemas/shot-card.schema.json (`ref_type`: still, board, previs), references/coverage-plan.md (one rule)
 
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
-
 ### C-20261109-2 · 2026-11-09 · SETUP and GROUP-ORDER checks (books round 5, track 22)
 - because: book distillation (round 5), pre-approved
 - files: references/dialogue-triangle.md, references/group-order.md; shared/lib/cine.py, shared/schemas/shot-card.schema.json
@@ -37,6 +38,11 @@ Entry shape: `### C-20261121-1 · 2026-11-21 · Card field transition_in and TRA
 - because: book distillation (round 5, books/plugin-learnings/round5), pre-approved
 - files: references/dialogue-triangle.md, group-order.md, attention-staging.md, coverage-plan.md, staging-moves.md (new), frame-tension.md
 - Five new entries from Arijon, Bordwell, Katz (*Cinematic Motion*) and Rabiger: triangle setups and size pairs, legal group order changes and zones, steering attention inside one held shot, planning coverage by weight with rests and fallbacks, and reasons for moves. frame-tension gets aperture, intermittent visibility, withheld reaction, recessional and planimetric staging. Book rules, unverified on video models; checks come in a later track.
+
+### C-20261101-1 · 2026-11-01 · Scene setups for fights, chases, cars and arguments (MS1)
+- because: book distillation (Kenworthy, *Master Shots* Vol. 1, 2009), pre-approved
+- files: references/scene-setups.md (new), references/blocking.md, SKILL.md
+- A new entry gives book card recipes for fights, chases, car scenes and arguments; blocking gets circling, half-circle crossings and the look back on the camera side. All marked book rule, unverified.
 
 ### C-20261031-1 · 2026-10-31 · Cut lines, glances, power by position, pushes on the secret holder (books round C)
 - because: books round C (Kenworthy, *Master Shots* 1-3; Bowen, *Grammar of the Shot*; notes in Ai/books/plugin-learnings/cinema-c-kenworthy-grammar.md section 3)

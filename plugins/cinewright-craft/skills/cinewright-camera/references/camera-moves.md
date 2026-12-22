@@ -4,9 +4,9 @@ slug: camera-moves
 summary: The camera-move tokens a shot card allows (one per card), what each does physically, and the prompt words each compiles to.
 tags: [vocab, camera, movement, shots]
 last_checked: 2026-10-22
-sources: ["Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Steven D. Katz, Film Directing Shot by Shot, 1991", "Bruce Block, The Visual Story, 2nd ed., 2008", "https://en.wikipedia.org/wiki/Camera_movement"]
+sources: ["Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Steven D. Katz, Film Directing Shot by Shot, 1991", "Bruce Block, The Visual Story, 2nd ed., 2008", "https://en.wikipedia.org/wiki/Cinematic_techniques"]
 ---
-<!-- copied from shared/vocab/camera-moves.md sha256:7d9e6c191de061041409b61c9d24e5a4bb3a74e5d58795a39c54013a047718ed; edit the source -->
+<!-- copied from shared/vocab/camera-moves.md sha256:42ea9357a9ffae08a14c174fafaeb00b2cb881968521cc9744520bd321e676fc; edit the source -->
 
 # Camera moves
 

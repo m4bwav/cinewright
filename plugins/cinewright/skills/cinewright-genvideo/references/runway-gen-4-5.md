@@ -3,13 +3,13 @@ title: Runway Gen-4.5 model card
 slug: runway-gen-4-5
 summary: Runway gen4.5: 2-10 s, 720p, 1280:720 or 720:1280 (more ratios from an image), no audio, no refs, seed, 1,000-character prompt, $0.12/s; Aleph edits video.
 tags: [model-card, runway, hosted, silent]
-last_checked: 2026-10-03
-sources: ["https://docs.dev.runwayml.com/api/", "https://docs.dev.runwayml.com/guides/models/", "https://help.runwayml.com/hc/en-us/articles/46974685288467", "https://help.runwayml.com/hc/en-us/articles/47313737321107-Text-to-Video-Prompting-Guide", "https://help.runwayml.com/hc/en-us/articles/48324313115155"]
+last_checked: 2026-12-22
+sources: ["https://docs.dev.runwayml.com/api/", "https://docs.dev.runwayml.com/guides/models/", "https://docs.dev.runwayml.com/changelog", "https://help.runwayml.com/hc/en-us/articles/46974685288467", "https://help.runwayml.com/hc/en-us/articles/47313737321107-Text-to-Video-Prompting-Guide", "https://help.runwayml.com/hc/en-us/articles/48324313115155"]
 model: runway
 vendor: Runway
 version: "Gen-4.5"
 status: current
-volatile_claims: ["gen4.5 is the flagship (announced 2025-12-01)", "no audio field in the API schema", "1,000-character prompt", "12 credits/s = $0.12/s"]
+volatile_claims: ["gen4.5 is still Runway's own newest generation model (2026-12-22)", "no audio field in the API schema", "1,000-character prompt", "12 credits/s = $0.12/s"]
 ---
 
 # Runway Gen-4.5 model card
@@ -17,10 +17,12 @@ volatile_claims: ["gen4.5 is the flagship (announced 2025-12-01)", "no audio fie
 ## Numbers
 
 - API `gen4.5` on `/v1/text_to_video` and `/v1/image_to_video` (`promptImage` is the first frame).
-- 2-10 s, whole seconds. 720p. Text: `1280:720`, `720:1280`; from an image also `1104:832`, `960:960`, `832:1104`, `1584:672`.
+- 2-10 s, whole seconds. 720p. Text: `1280:720`, `720:1280`; from an image also `1104:832`, `960:960`, `832:1104`, `1584:672`, `672:1584`.
 - No audio (none in the schema), no reference images, no negative prompt. Seed 0-4294967295.
-- `promptText` at most 1,000 characters (UTF-16 units). $0.12/s; ProRes or PNG +$0.05/s.
-- Video-to-video edits: Aleph 2.0 (`aleph2`), its own guide.
+- `promptText` at most 1,000 characters (UTF-16 units). $0.12/s.
+- For grading, `outputFormat` returns 10-bit SDR, true HDR (`hdr10`, `hlg`), ProRes, PNG frames or EXR frames (also in ACEScg). Plain ProRes and PNG add $0.05/s, the 10-bit and HDR formats $0.20/s.
+- Video-to-video edits: Aleph 2.0 (`aleph2`), 2 to 30 s of input, $0.28/s.
+- Runway also sells other makers' models (Kling, Seedance, HappyWan). The card of that model holds, not this one.
 
 ## Rules
 

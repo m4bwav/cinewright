@@ -3,7 +3,7 @@ title: Gemini Omni Flash model card
 slug: gemini-omni
 summary: Google gemini-omni-1.2-flash, the Gemini API's default video model since 2026-11: 3-15 s, 360p-4k, 16:9 or 9:16, 24 fps, audio, refs described in words, no seed; 1.1 shut down 2026-12-10.
 tags: [model-card, gemini, omni, google, hosted, audio]
-last_checked: 2026-12-18
+last_checked: 2026-12-22
 sources: ["https://aistudio.google.com/docs/omni", "https://aistudio.google.com/docs/models/gemini-omni-flash", "https://aistudio.google.com/docs/deprecations", "https://aistudio.google.com/docs/pricing", "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions"]
 model: omni
 vendor: Google
@@ -45,6 +45,7 @@ volatile_claims: ["gemini-omni-1.2-flash stable since 2026-11-05; Vertex retirem
 - 2026-12-18: verified against https://aistudio.google.com/docs/deprecations; 1.1 shutdown and reroute date is 2026-12-10, not 12-03
 - 2026-11-05: verified against https://aistudio.google.com/docs/omni; moved to 1.2 Flash
 - 2026-11-05: verified against https://aistudio.google.com/docs/omni; read the whole page: speech is documented only for multi-turn extends
+- 2026-12-22: verified against https://aistudio.google.com/docs/omni; limits, prices and shutdown table read again; 1.2 Flash is still the newest Omni
 
 ## Compile
 

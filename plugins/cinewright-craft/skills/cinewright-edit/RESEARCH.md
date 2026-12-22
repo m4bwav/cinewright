@@ -46,6 +46,13 @@ Best sources (primary first): Murch, In the Blink of an Eye; Dancyger, The Techn
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · Generated takes of 30 to 60 s, and the cuts inside them
+- Summary: `time-pressure` said that generated clips run 5 to 15 s. Some models make 30 to 60 s at once, and they cut inside the take unless the prompt asks for one continuous shot. The book rules stand.
+- Track: subject
+- Sources: https://kling.ai/document-api/api/usage-guide/kling-4-0.md, https://dev.meta.ai/docs/skills/muse-video-2-guide.md
+- Magnitude: 0.2
+- Applied: C-20261222-1
+
 ### R-20261114-1 · 2026-11-14 · Time-pressure tags (Sculpting in Time)
 - Summary: New entry: still/flowing/rushing tag per shot, flag fast cuts of still frames, regenerate a shot that will not cut. Long takes marked partly applicable to 5-15 s clips. Motion-measure script skipped. Book rules, unverified.
 - Track: subject

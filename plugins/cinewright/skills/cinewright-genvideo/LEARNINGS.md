@@ -133,3 +133,11 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Evidence: the film's r5 G08 t12 and t14 sheets from 5.8 s at 6 fps; kept t12 cut at about 7.05 s (project README, Session 7).
 - Scope: skill (cards with a stuck prop; cinewright-edit's cut points)
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-24
+
+### L-020 · 2026-12-22 · `find-each-number-on-its-page-again`: a card's numbers are searched again on the page before it ships
+- Trigger: four new model cards were written from notes on the vendors' pages. A second pass looked up every number on its page and found four that did not hold: a prompt limit that belonged to another field of the same API, a release date that only a reseller gave, a silent default that no page states, and a price that was never read again.
+- Hypothesis: notes keep the number and lose the field, the page and who said it. Two endpoints of one vendor also use the same words for different limits.
+- Rule: after writing a card, search each price, length, size, limit and id on the page it came from. Name in brackets behind the source what it holds, `URL (prices)`. When a page is silent, or two pages disagree, write that on the card and do not leave the number bare.
+- Evidence: C-20261222-1; PixVerse's 2,048 characters (the sound-effect field), Muse Video 2's date (Runway's change log), both now marked on the cards.
+- Scope: skill (model cards); cinewright-curate L-002 is the same rule for licences
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-22

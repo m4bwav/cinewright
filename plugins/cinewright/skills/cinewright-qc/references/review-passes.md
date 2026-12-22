@@ -4,7 +4,7 @@ slug: review-passes
 summary: How film and VFX reviewers look at a take, in passes (real time, silent, per element, cut points, sound), and how each note is written as one record with time, region, code and one fix.
 tags: [qc, review, notes, dailies, passes, continuity]
 last_checked: 2026-10-22
-sources: ["SPOTLIGHT error annotation protocol, arXiv 2511.18102, 2025-11", "MovieLabs QC vocabulary (video, audio, production), https://www.movielabs.com/md/qcvocabulary/", "Walter Murch, In the Blink of an Eye, 2nd ed., 2001 (Rule of Six)", "Frame.io comment guide, https://help.frame.io/en/articles/5042472", "SyncSketch compare and ghosting guides, https://support.syncsketch.com/", "Netflix QC modes (spot QC sampling), backlothelp.netflix.com, read through search 2026-10-15"]
+sources: ["SPOTLIGHT error annotation protocol, arXiv 2511.18102, 2025-11", "MovieLabs QC vocabulary (video, audio, production), https://www.movielabs.com/md/qcvocabulary/", "Walter Murch, In the Blink of an Eye, 2nd ed., 2001 (Rule of Six)", "Frame.io comment guide (help.frame.io, read in October 2026; the page is gone)", "SyncSketch compare and ghosting guides, https://support.syncsketch.com/", "Netflix QC modes (spot QC sampling), backlothelp.netflix.com, read through search 2026-10-15"]
 ---
 
 # Review passes and note format

@@ -9,7 +9,7 @@ sources: ["r/StableDiffusion 1x6jui1, H3-LongTakeNoCuts (MIT) and a GPL last-fra
 
 # H3 long takes, long video-to-video and known misreads
 
-Single makers' reports, reworded, unless marked measured. GPL sources are ideas only.
+Makers' reports, reworded, unless marked measured. GPL: ideas only. Rights: [h3-variants](h3-variants.md).
 
 ## Rules
 

@@ -8,6 +8,7 @@ A video-to-video LoRA on MiniMax H3, successor to Viggle-Animate. It re-shoots a
 
 - `swap`: people and characters. `edit`: objects, background, weather, light, style.
 - Weights: MiniMax H3 Community License (show "MiniMax H3" in a commercial product's UI, pass on the licence and NOTICE, written authorization above US$20M a year). Code: Apache 2.0.
+- Added 2026-12-22: that licence also bars use, and showing the results, in the USA, the EU, the UK and South Korea without a permit (clauses I.5 and V.4). See [h3-variants](../../plugins/cinewright/skills/cinewright-genvideo/references/h3-variants.md).
 
 ## Live API check (2026-11-04)
 

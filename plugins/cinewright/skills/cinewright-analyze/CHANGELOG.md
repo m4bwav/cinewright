@@ -2,6 +2,10 @@
 
 Changes to [SKILL.md](SKILL.md) and its companions, newest first. `R-` findings are in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` test runs in [TESTS.md](TESTS.md).
 
+## 2026-12-22 (0.6.42)
+
+- room-scale: the address of Depth Anything 3 was wrong; its repository is ByteDance-Seed/Depth-Anything-3. The rules did not change.
+
 ## 2026-12-22 (0.6.41)
 
 - extraction-routes: which of Gemini's reading modes a shot list needs, current token costs and prices, two questions to tell camera motion from subject motion, PySceneDetect's changed defaults, and a warning that free-tier uploads are used by Google (R-20261222-1, R-20261222-3, R-20261221-1).

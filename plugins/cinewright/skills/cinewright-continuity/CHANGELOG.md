@@ -4,6 +4,15 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-2 · 2026-12-22 · Longest take in chain-models; two lessons no longer share an id (0.6.42)
+- because: R-20261222-1
+- files: references/chain-models.md (15 s on MiniMax H3, 30 to 60 s on some hosted models), LEARNINGS.md (`one-sun-per-exterior` is L-010; L-008 stays with the older lesson)
+
+### C-20261222-1 · 2026-12-22 · Repairing a start frame: the editor's licence comes first (0.6.42)
+- because: R-20261222-1
+- files: references/start-frame-repair.md (new), references/ai-continuity.md (its two repair rules and their numbers moved there), references/INDEX.md
+- Corrected: Qwen-Image-2.1 is not Apache-2.0. A frame that it repaired stays out of a film that is sold. The entry names two editors whose licence allows it.
+
 ### C-20261120-1 · 2026-11-20 · retrieved refs carry old looks across segments (0.6.27)
 - because: technique-harvest papers 2026-11, arXiv 2610.35001 (reference-memory benchmark)
 - files: references/identity-strings.md (one Pitfalls line)

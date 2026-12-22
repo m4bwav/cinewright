@@ -46,6 +46,13 @@ Best sources (primary first): LoBrutto, The Filmmaker's Guide to Production Desi
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · The image model's licence covers the sheet, and the film made from it
+- Summary: read on the models' own pages. Apache-2.0: Qwen-Image-2512, Qwen-Image-Edit-2511, FLUX.2 klein 4B. Research or non-commercial only: Qwen-Image-2.1, FLUX.2 klein 9B. MiniMax H3 Image (November 2026) takes up to 16 pictures in one call; its licence bars the USA, the EU, the UK and South Korea without a permit, results included. A LoRA trained on MiniMax H3 is a derivative under H3's licence and carries the same limits.
+- Track: subject
+- Sources: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE, https://huggingface.co/Qwen/Qwen-Image-2512, https://huggingface.co/Qwen/Qwen-Image-Edit-2511, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B, https://huggingface.co/black-forest-labs/FLUX.2-klein-9B (licence field), https://huggingface.co/MiniMaxAI/MiniMax-H3-Image, https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+- Magnitude: 0.3
+- Applied: C-20261222-1
+
 ### R-20261214-1 · 2026-12-14 · Ageing one character across a series (r/aifilmmaking thread)
 - Summary: makers keep one person across ages by designing one anchor age (usually the adult) and making the others from it, by fixed features and one permanent mark in every prompt, by approving all ages side by side in the same view and light, and by a habit matched across the time cut. The poster's chained route (each age from the nearest one) drifted until the teenager read as a sister; one reply named the chain as the cause. New entry age-stages. Practitioners' reports, unmeasured; no render run.
 - Track: practice
@@ -60,12 +67,12 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Magnitude: minor
 - Applied: C-20261114-1
 
-### R-20261113-1 · 2026-11-13 · Dated source per period prop; visual concept and cliche check (Art Direction Handbook)
+### R-20261113-2 · 2026-11-13 · Dated source per period prop; visual concept and cliche check (Art Direction Handbook)
 - Summary: prop-constants: each period prop names a dated source and year, no guessed details; visual-structure: one-line visual concept and a cliche check. Book rules, unverified.
 - Track: subject
 - Sources: The Art Direction Handbook for Film (paraphrased; no text copied)
 - Magnitude: 0.2
-- Applied: C-20261113-1
+- Applied: C-20261113-2
 
 ### R-20261113-1 · 2026-11-13 · Bellantoni, If It's Purple, Someone's Gonna Die (2005)
 - Summary: Default readings per hue variant and motif devices (character arc, faction colour, held-back colour, entering colour, show before remove). Every reading is the author's classroom observation and hindsight on Western films: book rule, unverified, culture-bound, no measurement or controls. It disagrees with Block's taught-meaning rule; reconciled as Block's rule stands and the table marks where a taught meaning starts uphill. The held-back check (cards graph RESERVED) was measured on one local film's bibles with five trial reserved hues: 12 hits, 12 right by eye (one an off-white). The gendered and pseudoscientific claims were left out.

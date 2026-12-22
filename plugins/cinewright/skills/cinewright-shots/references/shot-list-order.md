@@ -3,8 +3,8 @@ title: Shot list and order
 slug: shot-list-order
 summary: The shot list is the cards; slate letters, cut order versus writing order, how beats map to shots, grouping shots into generations, and which shot to render first.
 tags: [shots, shot-list, slate, order, generations]
-last_checked: 2026-11-21
-sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristiano, The Storyboard Design Course, 2007", "https://en.wikipedia.org/wiki/Shot_list", "Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Scott McCloud, Understanding Comics, 1993, pp. 70-76"]
+last_checked: 2026-12-22
+sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristiano, The Storyboard Design Course, 2007", "https://en.wikipedia.org/wiki/Clapperboard (scene number plus letter)", "Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Scott McCloud, Understanding Comics, 1993, pp. 70-76", "https://kling.ai/document-api/guides/capability-map/video.md", "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md", "https://www.alibabacloud.com/help/en/model-studio/happywan-guide", "https://dev.meta.ai/docs/muse-video.md"]
 ---
 
 # Shot list and order
@@ -17,7 +17,7 @@ sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristia
 - Write a scene's cards master first, then singles, then the insert; then set `order` for the cut.
 - Short form: one beat is one or two shots. A beat that needs three shots is two beats.
 - Durations add up to the brief's target length, within 10%.
-- Group into generations: consecutive cards of one scene, on one camera side, whose total fits the model's longest take, render as one generation (`compile --sequence`). Put a seam only where the place or the side changes.
+- Group into generations: consecutive cards of one scene, on one camera side, whose total fits the model's longest take, render as one generation (`compile --sequence`). Put a seam only where the place or the side changes. A model that can make 30 s or more follows about 10 s best: pack a generation full only for one steady action (cinewright-genvideo, entry long-generations).
 - Render first the shot others depend on: the one whose last frame starts a continuation, or the first shot of each recurring character, so identity is checked before the rest are spent.
 - Each `beat` names the question the shot raises or answers. Order cards by what the audience knows when: showing the danger before the person walks into it gives suspense. An establishing wide may come late, or give way to two or three telling details (after Katz, *Shot by Shot*).
 - Re-establish with a wide when a new person enters, someone crosses the room, after four to six close cards in a row in a group, or after a pivot to a new line. After a pivot, return to the old setups through that wide, not a new angle (after Mascelli, *The Five C's*).
@@ -26,7 +26,7 @@ sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristia
 ## Numbers
 
 - At about 4 s a shot, a minute holds about 15 shots.
-- Model longest takes (2026-10): 8 s (Veo 3.1) to 15 s (Kling 3.0, Seedance 2.5); the model card has the exact number.
+- Longest single generation (2026-12): 8 s Veo 3.1; 15 s Kling 3.0, Gemini Omni 1.2, MiniMax H3; 30 s Kling 4.0, Seedance 2.5 and 2.6, Muse Video 2; 45 s HappyWan, Kling 4.5 Preview; 60 s PixVerse V7. The model card has the exact number.
 
 ## Vocabulary
 
@@ -44,3 +44,7 @@ sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristia
 
 - `cards list` last line: shot count, scenes and total seconds match the brief.
 - `cards validate` shows 0 errors; every card has a `beat`.
+
+## Notes
+
+- 2026-12-22: verified against https://kling.ai/document-api/guides/capability-map/video.md, https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md, https://www.alibabacloud.com/help/en/model-studio/happywan-guide, https://dev.meta.ai/docs/muse-video.md; only the longest generation per model; the craft rules are unchanged

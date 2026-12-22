@@ -8,6 +8,11 @@ Entry shape: `### T-YYYYMMDD-n · date · harness · env · passed/total`, one l
 
 ## Runs
 
+### T-20261222-1 · 2026-12-22 · free checks only (evergreen trigger-lint, lint and links; cine.py kb lint) · windows · no eval run
+- trigger-lint: PASS, weakest trigger 0.56 against strongest decoy 0.50. Before the new description: FAIL, 0.47 against 0.50.
+- trigger-3 (lips must follow a finished recording) is new and has never run. The body and the description changed, so the paid suite is owed.
+- led to: C-20261222-2
+
 ### T-20261007-1 · 2026-10-07 · evals/run_evals.py (claude -p --restricted, dontAsk, fresh folder on another drive) · windows/claude-code · 7/7 cases on Sonnet
 - Models: S Sonnet 5 only (Haiku and Opus deferred for budget); with the skill 3 runs each; trigger counts are invocations.
 - Cases: trigger-1 S 3/3; trigger-2 S 3/3; decoy-1 S 0/3; decoy-2 S 0/3; decoy-3 S 0/3; action-1 S 3/3 (`cine.py voice ref` in every trace); outcome-1 S 3/3 (check_voices.py exit 0, judge 3/3).
