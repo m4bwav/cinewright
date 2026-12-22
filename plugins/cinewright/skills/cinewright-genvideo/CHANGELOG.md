@@ -2,6 +2,8 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
 ### C-20261221-1 · 2026-12-21 · Seedance card mentions 2.6 (0.6.40)
 - because: R-20261221-1
 - files: references/seedance-2-5.md. The compile target stays 2.5 until the ModelArk id is checked.
@@ -48,7 +50,7 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 - because: technique harvest GPU test 2026-11-10b (post 1wsknup; akatz v1.5 at 0.6 and 1.0 vs none, one seed, one clip)
 - files: references/recast.md (swap LoRA line, sources)
 
-### C-20261110-1 · 2026-11-10 · failures-framing: re-camera a kept take (CrossView-Warp, az <= 30, 8 steps)
+### C-20261110-5 · 2026-11-10 · failures-framing: re-camera a kept take (CrossView-Warp, az <= 30, 8 steps)
 - because: technique harvest GPU test 2026-11-10 (CrossView-Warp on MiniMax H3 REF2VA: az 20 measured 19/19/12 deg with the face held; az 40 short; 4-step turbo copied the source)
 - files: vocab failures-framing Rules (one line)
 
@@ -59,8 +61,6 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 ### C-20261110-1 · 2026-11-10 · Install-test numbers
 - because: install tests 2026-11-10 in the technique harvest
 - files: references/h3-long-takes.md (SyncTile open test closed)
-
-Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261109-5 · 2026-11-09 · face-refine measured
 - because: install tests 2026-11-09 in the technique harvest (post 1xhmt6x)

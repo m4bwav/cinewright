@@ -41,7 +41,7 @@ Measured 2026-11-04 on a 16 GB consumer GPU, ComfyUI 0.41.3, nvfp4 text encoder;
 - Source at 24 fps, frames 17n+5. A source with both sides multiples of 32 and short edge 480 runs as is (864x480 works); anything else is cover-cropped.
 - Prompt sections in order: subject_definitions, summary, retention_analysis, detailed_description, overall_soundscape, non_diegetic_music. Describe the target video, not the edit.
 - Paint at the source's size. With cuts, pin one frame per shot: only the shot with the fault needs a painted one.
-- A real person's likeness needs that person's consent, and the output is labelled as AI. Weights: MiniMax H3 Community License (name MiniMax H3 in a commercial product's UI, pass on the licence and NOTICE, written authorization above US$20M a year).
+- A real person's likeness needs that person's consent, and the output is labelled as AI. Weights: MiniMax H3 licence, so barred in the USA, the EU, the UK and South Korea without a permit; other terms in [h3-variants](h3-variants.md).
 
 ## Notes
 

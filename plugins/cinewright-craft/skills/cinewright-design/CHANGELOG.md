@@ -2,13 +2,15 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
 ### C-20261114-1 · 2026-11-14 · Artwork props, changing artworks, palette break (Felleman)
 - because: book distillation (technique-harvest), R-20261114-1
 - files: references/prop-constants.md, prop-sheets.md, color-script.md
 - Artwork prop fields and verbatim identity string for portraits; one state per stage for a changing artwork; a named palette-break reveal. Book rules, unverified. Lines trimmed to hold size.
 
-### C-20261113-1 · 2026-11-13 · Dated source per period prop; visual concept and cliche check (Art Direction Handbook)
-- because: book distillation (technique-harvest), R-20261113-1
+### C-20261113-2 · 2026-11-13 · Dated source per period prop; visual concept and cliche check (Art Direction Handbook)
+- because: book distillation (technique-harvest), R-20261113-2
 - files: references/prop-constants.md, visual-structure.md
 - prop-constants: each period prop names a dated source and year, no guessed details; visual-structure: one-line visual concept and a cliche check. Book rules, unverified.
 
@@ -24,8 +26,6 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 ### C-20261110-1 · 2026-11-10 · Install-test numbers
 - because: install tests 2026-11-10 in the technique harvest
 - files: references/lora-or-references.md (RefMods line)
-
-Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261109-1 · 2026-11-09 · lora-or-references: candid-light refs, judge checkpoints in the shot workflow
 - because: technique harvest 2026-11 (community posts reviewed in a separate harvest workspace), each item single-source and untested here

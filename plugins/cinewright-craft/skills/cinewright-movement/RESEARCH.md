@@ -47,7 +47,7 @@ Best sources (primary first): Thomas and Johnston, The Illusion of Life; William
 Newest first. `Track` is subject, tooling, practice, or testing.
 
 ### R-20261109-1 · 2026-11-09 · Subject: blockout as H3 reference video
-- Summary: H3 Ref2VA with a clay/RGB blockout as reference video (1xjr2ia studio, 1xkoos6 biplane) vs Fun Union control: untested, GPU test in technique-harvest posts/1xjr2ia.md. LTX-2.5 Layout-to-Render IC-LoRA: unverified, seen only in comfyui-motion-previs-studio (MIT).
+- Summary: H3 Ref2VA with a clay/RGB blockout as reference video (1xjr2ia studio, 1xkoos6 biplane) vs Fun Union control: untested, GPU test in technique-harvest posts/1xjr2ia.md. LTX-2.5 Layout-to-Render IC-LoRA: unverified on that day, seen only in comfyui-motion-previs-studio (MIT); its maker's page confirms it, see R-20261222-1.
 - Track: practice, tooling
 - Sources: r/StableDiffusion 1xjr2ia, 1xkoos6, comfyui-motion-previs-studio (MIT)
 - Magnitude: minor

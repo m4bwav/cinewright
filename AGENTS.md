@@ -4,7 +4,7 @@ Rules for any AI agent (Claude Code, Copilot, Cursor, Codex) working in this rep
 
 ## What this is
 
-cinewright: an evergreen plugin set that gives an agent the craft of every film role plus AI video generation, so generated video is coherent within and between shots. Status: S1 built (scaffold, three core skills, Veo 3.1 compile, worked example); where things live is in [CODEMAP.md](CODEMAP.md). The plan is [ai-docs/plans/PLAN.md](ai-docs/plans/PLAN.md); the next session's prompt is [ai-docs/next-session-prompt.md](ai-docs/next-session-prompt.md); start with [ai-docs/HANDOFF.md](ai-docs/HANDOFF.md).
+cinewright: an evergreen plugin set that gives an agent the craft of every film role plus AI video generation, so generated video is coherent within and between shots. Status: released and in upkeep, 17 skills in three plugins; the version is in `.claude-plugin/marketplace.json`. Where things live is in [CODEMAP.md](CODEMAP.md); start with [ai-docs/HANDOFF.md](ai-docs/HANDOFF.md). The build plan is [ai-docs/plans/PLAN.md](ai-docs/plans/PLAN.md).
 
 ## Rules
 
