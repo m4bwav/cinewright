@@ -60,19 +60,19 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 - because: install tests 2026-11-10 in the technique harvest
 - files: references/h3-long-takes.md (SyncTile open test closed)
 
-Entry shape: `### C-20261109-5 · 2026-11-09 · face-refine measured
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261109-5 · 2026-11-09 · face-refine measured
 - because: install tests 2026-11-09 in the technique harvest (post 1xhmt6x)
 - files: references/h3-long-takes.md (+21% sharpness, 311 s per 5.2 s), vocab failures-picture `face-mush` rung marked measured
-
-### C-20261109-3 · 2026-11-09 · H3 prompt lint in cine.py compile; new entries h3-prompt-lint and recast
-- because: technique harvest 2026-11 batch 2 (community posts reviewed in a separate harvest workspace), each item single-source and untested here unless stated
-- files: shared/lib/cine.py `h3_lint` (rules adapted from IV Studio lint.js, MIT) with tests, references/h3-prompt-lint.md, references/recast.md (H3 Recast rules, Bambushu MIT; Viggle vendor MCP note), references/h3-long-takes.md (SyncTile 4K two-stage, swap anti-revert, third test arm), minimax-h3.md pointer, vocab failures-motion `dialogue-wrong` cause, RESEARCH R-20261109-1
-
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261109-4 · 2026-11-09 · H3 windows and Motion Context chaining marked measured
 - because: install tests 2026-11-09 in the technique harvest (posts 1xgcfk3, 1x42kt9)
 - files: references/h3-long-takes.md (124/22 windows; motion-latent chain default, last-frame for hard cuts), references/minimax-h3.md, references/viggle-remake.md
+
+### C-20261109-3 · 2026-11-09 · H3 prompt lint in cine.py compile; new entries h3-prompt-lint and recast
+- because: technique harvest 2026-11 batch 2 (community posts reviewed in a separate harvest workspace), each item single-source and untested here unless stated
+- files: shared/lib/cine.py `h3_lint` (rules adapted from IV Studio lint.js, MIT) with tests, references/h3-prompt-lint.md, references/recast.md (H3 Recast rules, Bambushu MIT; Viggle vendor MCP note), references/h3-long-takes.md (SyncTile 4K two-stage, swap anti-revert, third test arm), minimax-h3.md pointer, vocab failures-motion `dialogue-wrong` cause, RESEARCH R-20261109-1
 
 ### C-20261109-2 · 2026-11-09 · New entry h3-long-takes; minimax-h3 and viggle-remake point to it
 - because: technique harvest 2026-11 (community posts reviewed in a separate harvest workspace), each item single-source and untested here
