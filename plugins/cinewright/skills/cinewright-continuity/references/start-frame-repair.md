@@ -4,7 +4,7 @@ slug: start-frame-repair
 summary: "Fix a face or a sun that drifted in a still before any motion: which image editor, which licence allows a film that will be sold, and what the repair measured."
 tags: [continuity, repair, identity, light, image-edit, licence]
 last_checked: 2026-12-22
-sources: ["https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-Edit-2511", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "r/comfyui 1rcemhe and 1ulomm5; maintainer GPU tests 2026-11-12"]
+sources: ["https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-Edit-2511", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B (licence field: flux-non-commercial-license)", "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "r/comfyui 1rcemhe and 1ulomm5; maintainer GPU tests 2026-11-12"]
 ---
 
 # Repairing a start frame before it moves

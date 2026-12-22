@@ -146,6 +146,7 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Track: subject
 - Sources: https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 ; https://github.com/NVlabs/Sana/blob/main/docs/sana_video25.md ; https://github.com/NVlabs/Sana/issues/619 (harvestwright: efficient-large-model-sana-video-2-5 https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5 tier - 2026-12-14)
 - Magnitude: minor (a new local model card; no default changes)
+- Applied: C-20261214-1
 
 ### R-20261212-1 · 2026-12-12 · Watch: MPEG Diffusion (mixed-resolution tokens for video DiTs)
 - Summary: MPEG Diffusion (arXiv 2611.12069, Apache-2.0) lets a light head pick subject blocks to denoise at full resolution and the rest at half, saving tokens. Released for Wan2.1-T2V 14B (704x1280, low 352x640) and 1.3B (480x832, low 240x416) outside ComfyUI, with training scripts; an unofficial MiniMax H3 port exists (johndpope/MiniMax-H3-MPEG-Diffusion). Commenters hoped it fixes small faces on H3; one argues it cannot lift the model's own limits. Our route is H3 in ComfyUI, so nothing changes now. Watch for a ComfyUI node or an official H3 port; queue a 1.3B Wan test only if Wan becomes a route.

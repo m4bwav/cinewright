@@ -8,6 +8,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 - because: R-20261222-1
 - files: references/turnaround-sheets.md (one rule), references/lora-or-references.md (a LoRA trained on H3 keeps H3's country limits), RESEARCH.md and CHANGELOG.md (the younger of two entries that shared an id is now R-20261113-2 and C-20261113-2)
 
+### C-20261214-1 · 2026-12-14 · New entry age-stages: one character at several ages
+- because: R-20261214-1
+- files: references/age-stages.md (new), references/INDEX.md, SKILL.md (Step 4), cinewright-continuity references/identity-strings.md (a pointer)
+- Added on 2026-12-22 from the commit (#173), which had left it out.
+
 ### C-20261114-1 · 2026-11-14 · Artwork props, changing artworks, palette break (Felleman)
 - because: book distillation (technique-harvest), R-20261114-1
 - files: references/prop-constants.md, prop-sheets.md, color-script.md

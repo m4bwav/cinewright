@@ -49,7 +49,7 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 ### R-20261222-1 · 2026-12-22 · The image model's licence covers the sheet, and the film made from it
 - Summary: read on the models' own pages. Apache-2.0: Qwen-Image-2512, Qwen-Image-Edit-2511, FLUX.2 klein 4B. Research or non-commercial only: Qwen-Image-2.1, FLUX.2 klein 9B. MiniMax H3 Image (November 2026) takes up to 16 pictures in one call; its licence bars the USA, the EU, the UK and South Korea without a permit, results included. A LoRA trained on MiniMax H3 is a derivative under H3's licence and carries the same limits.
 - Track: subject
-- Sources: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE, https://huggingface.co/Qwen/Qwen-Image-2512, https://huggingface.co/Qwen/Qwen-Image-Edit-2511, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B, https://huggingface.co/MiniMaxAI/MiniMax-H3-Image, https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+- Sources: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE, https://huggingface.co/Qwen/Qwen-Image-2512, https://huggingface.co/Qwen/Qwen-Image-Edit-2511, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B, https://huggingface.co/black-forest-labs/FLUX.2-klein-9B (licence field), https://huggingface.co/MiniMaxAI/MiniMax-H3-Image, https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
 - Magnitude: 0.3
 - Applied: C-20261222-1
 

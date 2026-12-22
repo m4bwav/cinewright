@@ -4,7 +4,7 @@ slug: turnaround-sheets
 summary: Make each recurring character one turnaround sheet in a single image (front, three-quarter, back), then crop the views into separate reference files.
 tags: [design, character, turnaround, references, identity]
 last_checked: 2026-12-22
-sources: ["Field lesson 017, 2026-09-29: turnaround sheets hold one identity across views; costume sheets invent symbols", "Tom Bancroft, Creating Characters with Personality, 2006", "https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-2512", "https://huggingface.co/Qwen/Qwen-Image-Edit-2511", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"]
+sources: ["Field lesson 017, 2026-09-29: turnaround sheets hold one identity across views; costume sheets invent symbols", "Tom Bancroft, Creating Characters with Personality, 2006", "https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE", "https://huggingface.co/Qwen/Qwen-Image-2512", "https://huggingface.co/Qwen/Qwen-Image-Edit-2511", "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B (licence field)", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"]
 ---
 
 # Turnaround sheets

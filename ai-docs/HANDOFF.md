@@ -3,8 +3,12 @@
 ## Current state
 - Released: v0.6.41 on main 34eca28 (2026-12-22), https://github.com/m4bwav/cinewright/releases/tag/v0.6.41. Release notes only: v0.5.0 was the last release with skill ZIPs attached (`python scripts/cine.py zip` builds one). 17 skills in three plugins; public since 2026-10-07.
 - 0.6.42 (2026-12-22): cinewright-genvideo and cinewright-voice refreshed on all four tracks, licence and length corrections in nine more skills. Record: [log/2026-12-22-voice-genvideo-refresh.md](log/2026-12-22-voice-genvideo-refresh.md). The tag and the release come after the merge.
-- Read before any H3 render that somebody will see: the licence of its open weights bars use, and showing the film, in the USA, the EU, the UK and South Korea without a permit. Entry [h3-variants](../plugins/cinewright/skills/cinewright-genvideo/references/h3-variants.md).
-- Nearly full, so an addition needs a cut first: all descriptions 5461 of 5500 characters; the genvideo folder 290 of 300 KB (294 on a Windows checkout), of which 77 KB are copies from `shared/`; the H3 card and `failures-picture` 1200 of 1200 tokens; `shared/lib` 200 of 200 KB.
+- Read before any H3 render that somebody will see: without a permit, the licence of its open weights bars use in the USA, the EU, the UK and South Korea. It bars showing the film there too. Entry [h3-variants](../plugins/cinewright/skills/cinewright-genvideo/references/h3-variants.md).
+- Nearly full, so an addition needs a cut first:
+  - all descriptions together: 5461 of 5500 characters
+  - the genvideo folder: 290 of 300 KB, 294 on a Windows checkout; 77 KB of it are copies from `shared/`
+  - the H3 card and `failures-picture`: 1200 of 1200 tokens
+  - `shared/lib`: 200 of 200 KB
 - Owed, paid: the eval suites of the skills whose text changed on 2026-12-22 (genvideo, voice, curate, sets, finish, qc, analyze). Cases without a recorded run: trigger-3 in genvideo, voice, sets and finish; action-1, outcome-1 and outcome-2 in sets; action-3 in qc; outcome-2 in sound and analyze.
 - Owed, GPU: the local judge once more over the labelled claims, with newer readers beside it; a first render with any of the models added on 2026-12-22.
 - Install routes (record: [notes/2026-10-06-s7-install-proof.md](notes/2026-10-06-s7-install-proof.md)): Claude Code, Copilot CLI, `gh skill`, claude.ai skill Upload and VS Code Copilot Chat all PASS. claude.ai Add marketplace: the skill triggers, but its `cine.py` calls fail because the model guesses the plugin skill folder (`/mnt/skills/plugins/cinewright:cinewright-continuity`). LEARNINGS L-006 `claude-ai-plugin-skill-folder-unknown` in cinewright-continuity.

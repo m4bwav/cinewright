@@ -9,7 +9,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 - files: references/ltx-2.md, references/muse-video-2.md, references/model-choice.md
 
 ### C-20261222-7 · 2026-12-22 · Research file rebuilt; entry ids and counts repaired (0.6.42)
-- because: the 2026-12-22 refresh; two entries carried C-20261110-2
+- because: the 2026-12-22 refresh; two entries carried C-20261110-1
 - files: RESEARCH.md (current understanding, open questions, search plan, eight findings, older entries sorted newest first), CHANGELOG.md (the CrossView-Warp entry is now C-20261110-5), references/compile-rule.md (14 keys; what the compiler says against unasked music, subtitles and cuts), evergreen.json (topic, dated claims, counts)
 
 ### C-20261222-6 · 2026-12-22 · Wan, Veo, Omni, Runway and Luma cards corrected (0.6.42)
@@ -46,6 +46,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 ### C-20261218-1 · 2026-12-18 · Omni 1.1 shutdown date corrected to 2026-12-10 (0.6.39)
 - because: R-20261218-1
 - files: references/gemini-omni.md (frontmatter, Numbers, Notes), references/INDEX.md, RESEARCH.md (Current understanding, Open questions), evergreen.json (volatile_claims, contradiction cleared)
+
+### C-20261214-1 · 2026-12-14 · SANA-Video 2.5: model card and compile target
+- because: R-20261214-1
+- files: references/sana-video-2-5.md (new), references/INDEX.md, SKILL.md, tests/test_cine.py
+- Added on 2026-12-22 from the commit (#174), which had left it out.
 
 ### C-20261212-1 · 2026-12-12 · MPEG Diffusion watch entry (0.6.36)
 - because: R-20261212-1 (technique harvest rd-mpeg-diffusion; verdict note)
