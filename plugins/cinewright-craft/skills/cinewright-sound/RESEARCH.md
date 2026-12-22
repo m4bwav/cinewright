@@ -81,7 +81,7 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Applied: C-20261222-3
 
 ### R-20261222-6 · 2026-12-22 · Check the delivered sound against the lines, not the plan
-- Summary: OrkasVideoStudio's delivery check looks for every declared narration line in the finished file: once, and to its end. Its makers added it after a recap film played one line, cut it off, then played it again in full, and every other check passed. Our loudness and picture checks pass such a film too. The new line check asks the same question with another method (matched filter, then the line's gain in the mix per 0.1 s), also finds lines that `voice fit` sped up, and says when the bed is too loud to tell. Found through the Awesome-Video-Gen list.
+- Summary: OrkasVideoStudio's delivery check looks for every declared narration line in the finished file: once, and to its end. Its makers added it after a recap film played one line, cut it off, then played it again in full, and every other check passed. Our loudness and picture checks pass such a film too. The new line check asks the same question with another method (matched filter, then the line's gain in the mix per 0.1 s; each line found is subtracted before the next is judged), also finds lines that `voice fit` sped up, and says when it cannot tell. Found through the Awesome-Video-Gen list.
 - Track: practice
 - Sources: https://github.com/Orkas-AI/Orkas-VideoStudio (MIT, commit 3bedf93), https://ffmpeg.org/ffmpeg-filters.html#afir, https://github.com/ishandutta2007/Awesome-Video-Gen
 - Magnitude: 0.2

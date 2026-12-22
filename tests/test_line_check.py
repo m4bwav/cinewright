@@ -18,14 +18,13 @@ RATE = 16000
 
 
 def syllables(seed, seconds):
-    """Speech-like sound: 0.2 s syllables, each its own pitch glide, overtones and hiss, with short gaps."""
+    """Speech-like sound: short syllables, each its own pitch glide, overtones and hiss, with gaps between them."""
     rnd, out = random.Random(seed), []
     while len(out) < seconds * RATE:
         n, f, bend = int(rnd.uniform(0.14, 0.24) * RATE), rnd.uniform(110, 240), rnd.uniform(-60, 60)
         tones = [rnd.uniform(0.1, 1) for _ in range(12)]
-        phase = 0.0
         for i in range(n):
-            phase += 2 * math.pi * (f + bend * i / n) / RATE
+            phase = 2 * math.pi * (f + bend * i / n / 2) * i / RATE
             v = sum(a * math.sin(phase * (h + 1)) for h, a in enumerate(tones)) / 12 + rnd.gauss(0, 0.05)
             out.append(0.5 * v * math.sin(math.pi * i / n) ** 0.5)
         out += [0.0] * int(0.03 * RATE)
@@ -47,73 +46,59 @@ class TestLineCheck(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.tmp = Path(tmp.name)
         cls.lines = [syllables(s, 2.4) for s in (1, 2, 3)]
-        cls.at = [0.5, 3.5, 6.5]
-        cls.cues = [{"start": t, "file": "l%d.wav" % i, "text": "line %d" % i} for i, t in enumerate(cls.at)]
-        for i, x in enumerate(cls.lines):
-            write(cls.tmp / ("l%d.wav" % i), x)
-        (cls.tmp / "cues.json").write_text(json.dumps(cls.cues), encoding="utf-8")
+        cls.files = [write(cls.tmp / ("l%d.wav" % i), x).name for i, x in enumerate(cls.lines)]
 
-    def mix(self, laid, bed=0.02, seconds=13.0):
-        rnd = random.Random(9)
-        out = [bed * (math.sin(2 * math.pi * 220 * i / RATE) + math.sin(2 * math.pi * 1320 * i / RATE)) + rnd.gauss(0, bed / 4)
-               for i in range(int(seconds * RATE))]
+    def check(self, laid, cues, bed=0.02, code=None, mix=None):
+        random.seed(9)  # laid: (samples, start) over a bed; cues: (start, file) or the text of the file
+        out = [bed * (math.sin(1382 * i / RATE) + math.sin(8294 * i / RATE)) + random.gauss(0, bed / 4) for i in range(13 * RATE)]
         for x, t in laid:
-            k = int(round(t * RATE))
-            for i, v in enumerate(x):
-                if k + i < len(out):
-                    out[k + i] += 0.7 * v
-        return write(self.tmp / "mix.wav", out)
-
-    def run_tool(self, *args, code):
-        r = subprocess.run([sys.executable, str(TOOL)] + [str(a) for a in args], capture_output=True, text=True, encoding="utf-8")
-        self.assertEqual(r.returncode, code, r.stdout + r.stderr)
-        return r
-
-    def verdicts(self, laid, code, bed=0.02):
-        rows = json.loads(self.run_tool(self.mix(laid, bed), self.tmp / "cues.json", "--json", code=code).stdout)
+            for i, v in enumerate(x[:len(out) - int(t * RATE)]):
+                out[int(t * RATE) + i] += 0.7 * v
+        text = cues if isinstance(cues, str) else json.dumps([{"start": t, "file": f} for t, f in cues])
+        (self.tmp / "cues.json").write_text(text, encoding="utf-8")
+        r = subprocess.run([sys.executable, str(TOOL), str(mix or write(self.tmp / "mix.wav", out)), str(self.tmp / "cues.json"), "--json"],
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertNotIn("Traceback", r.stderr)
+        rows = json.loads(r.stdout or "[]")
+        self.assertEqual(r.returncode, code if code is not None else int(any(x["verdict"] != "OK" for x in rows)), r.stdout + r.stderr)
         return [x["verdict"] for x in rows], rows
 
-    def test_whole_lines_pass_over_a_loud_bed(self):
-        self.assertEqual(self.verdicts(list(zip(self.lines, self.at)), 0, 0.08)[0], ["OK"] * 3)
-
-    def test_each_fault_is_named(self):
+    def test_whole_lines_pass_and_each_fault_is_named(self):
         a, b, c = self.lines
-        half = int(1.4 * RATE)
+        half, cues = int(1.4 * RATE), list(zip((0.5, 3.5, 6.5), self.files))
         gap = b[:int(0.8 * RATE)] + [0.0] * int(0.7 * RATE) + b[int(1.5 * RATE):]
-        for laid, want, note in (
-                ([(a, 0.5), (b[:half], 3.5), (c, 6.5)], ["OK", "CUT", "OK"], "tail"),
-                ([(a, 0.5), (gap, 3.5), (c, 6.5)], ["OK", "CUT", "OK"], "inside"),
-                ([(a, 0.5), (c, 6.5)], ["OK", "MISSING", "OK"], "not found"),
-                ([(a, 0.5), (b, 4.0), (c, 6.5)], ["OK", "MOVED", "OK"], "4.00 s"),
-                ([(a, 0.5), (b, 3.5), (c, 6.5), (b[:half], 9.5)], ["OK", "REPEATED", "OK"], "9.50 s")):
-            got, rows = self.verdicts(laid, 1)
-            self.assertEqual(got, want)
+        self.assertEqual(self.check([(a, 0.5), (b, 3.5), (c, 6.5)], cues, 0.08)[0], ["OK"] * 3)
+        self.assertEqual(self.check([(a, 0.5), ([-v for v in b], 3.5), (c, 6.5)], cues)[0], ["OK"] * 3)  # polarity is no fault
+        for laid, want, note in (([(b[:half], 3.5)], "CUT", "tail"), ([(gap, 3.5)], "CUT", "inside"), ([], "MISSING", "not found"),
+                                 ([(b, 4.0)], "MOVED", "4.00 s"), ([(b, 3.5), (b[:half], 9.5)], "REPEATED", "9.50 s")):
+            got, rows = self.check([(a, 0.5), (c, 6.5)] + laid, cues)
+            self.assertEqual(got, ["OK", want, "OK"])
             self.assertIn(note, rows[1]["note"])
 
-    def test_a_recording_two_cues_ask_for_is_no_repeat(self):
-        (self.tmp / "one.json").write_text(json.dumps([{"start": 0, "file": "l0.wav"}]), encoding="utf-8")
-        self.run_tool(self.tmp / "l0.wav", self.tmp / "one.json", code=0)  # alone, it is not its own repeat
-        cues = [{"start": 0.5, "file": "l0.wav"}, {"start": 6.5, "file": "l0.wav"}]
-        (self.tmp / "twice.json").write_text(json.dumps(cues), encoding="utf-8")
-        self.run_tool(self.mix([(self.lines[0], 0.5), (self.lines[0], 6.5)]), self.tmp / "twice.json", code=0)
-        r = self.run_tool(self.mix([(self.lines[0], 0.5)]), self.tmp / "twice.json", code=1)
-        self.assertIn("1 of 2 OK", r.stdout)
+    def test_listed_lines_that_share_sound_are_not_each_others_repeats(self):
+        a, b, c = self.lines
+        cut = int(1.2 * RATE)  # one recording under two names, two lines with the same first words, two similar sentences
+        for name, x in (("twin", a), ("opening", a[:cut] + c[:cut]), ("like", [0.5 * x + 0.85 * y for x, y in zip(a, c)])):
+            write(self.tmp / (name + ".wav"), x)
+            cues = [(0.5, "l0.wav"), (6.5, name + ".wav")]
+            self.assertEqual(self.check([(a, 0.5), (x, 6.5)], cues)[0], ["OK", "OK"], name)
+            self.assertEqual(self.check([(a, 0.5)], cues)[0], ["OK", "MISSING"], name)
+            self.assertEqual(self.check([(a, 0.5), (x[:cut], 6.5)], cues)[0], ["OK", "CUT"], name)
+        self.assertEqual(self.check([(a, 0.5), (a, 6.5)], [(0.5, "l0.wav"), (6.5, "l0.wav")])[0], ["OK", "OK"])
 
-    def test_a_line_sped_up_by_voice_fit_is_found(self):
-        cues = [{"start": 0.5, "file": "l0.wav"}, {"start": 2.6, "file": "l1.wav"}]
-        (self.tmp / "fit.json").write_text(json.dumps(cues), encoding="utf-8")
-        out = self.tmp / "fit.wav"
-        rate = 2.4 / (2.6 - 0.5 - 0.25)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(self.tmp / "l0.wav"), "-i", str(self.tmp / "l1.wav"), "-filter_complex",
-                        "[0:a]atempo=%.4f,adelay=500|500[a];[1:a]adelay=2600|2600[b];[a][b]amix=inputs=2:normalize=0" % round(rate, 3),
-                        str(out)], check=True)
-        rows = json.loads(self.run_tool(out, self.tmp / "fit.json", "--json", code=0).stdout)
-        self.assertGreater(rows[0]["rate"], 1.2)
+    def test_a_sped_up_line_is_found_and_never_called_a_fault_when_whole(self):
+        whole = ["OK", "LISTEN"]
+        for before, after, want in (("", "", ["OK"]), ("aresample=48000,", "", whole), ("atrim=start=0.01,", "", whole), ("", "atrim=end=0.9,", ["CUT"])):
+            chain = "[0:a]%satempo=1.297,%sadelay=500|500[a];[1:a]adelay=2600|2600[b];[a][b]amix=inputs=2:normalize=0" % (before, after)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "l0.wav", "-i", "l1.wav", "-filter_complex", chain, "fit.wav"], cwd=self.tmp, check=True)
+            got, rows = self.check([], [(0.5, "l0.wav"), (2.6, "l1.wav")], mix=self.tmp / "fit.wav")
+            self.assertIn(got[0], want, before + after)
+            self.assertEqual((got[1], rows[0]["rate"]), ("OK", 1.297))
 
-    def test_bad_input_is_refused(self):
-        mix = self.mix([(self.lines[0], 0.5)])
-        for text in ("[]", "{}", '[{"start": 0, "file": null}]', '[{"start": -1, "file": "l0.wav"}]',
+    def test_input_that_cannot_be_used_is_told_from_a_fault(self):
+        write(self.tmp / "empty.wav", [])
+        for text in ("", "[]", "{}", "not json", '[{"start": 0, "file": null}]', '[{"start": -1, "file": "l0.wav"}]', '[{"start": 0, "file": "empty.wav"}]',
                      '[{"start": "NaN", "file": "l0.wav"}]', '[{"start": 0, "file": "gone.wav"}]'):
-            (self.tmp / "bad.json").write_text(text, encoding="utf-8")
-            self.assertNotIn("Traceback", self.run_tool(mix, self.tmp / "bad.json", code=1).stderr, text)
-        self.run_tool(mix, self.tmp / "cues.json", "--late", "nan", code=2)
+            self.check([], text, mix=self.tmp / "l0.wav", code=2)
+        self.check([], [(0, "l0.wav")], mix=self.tmp / "gone.wav", code=2)
+        self.check([], "\ufeff" + '[{"start": 0, "file": "l0.wav"}]', mix=self.tmp / "l0.wav", code=0)
