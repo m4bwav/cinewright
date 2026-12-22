@@ -475,6 +475,23 @@ class TestPost(Base):
         sheet = out.with_suffix(".timing.md").read_text(encoding="utf-8")
         self.assertIn("| 1B | 00:06.000 | 00:10.000 | 4 |", sheet)
 
+    def test_animatic_keeps_the_stills_colors_in_hd(self):
+        # Read as a player reads HD (BT.709). Worst channel 2 with the conversion, 20 without it.
+        stills = self.tmp / "stills"
+        stills.mkdir()
+        self.ffmpeg("-f", "lavfi", "-i", "color=0xC82828:s=1280x720,format=rgb24", "-frames:v", "1", stills / "1B.png")
+        out = self.tmp / "anim.mp4"
+        code, text = run("animatic", EXAMPLE, "--stills", stills, "--out", out, "--size", "1280x720", script=self.POST)
+        self.assertEqual(code, 0, text)
+        tag = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_space",
+                              "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
+        self.assertEqual(tag, "bt709")  # the first part is a grey slate: it carries the tag for the joined file
+        for sec, want in ((3, (64, 64, 64)), (8, (200, 40, 40))):
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(sec), "-i", str(out), "-frames:v", "1", "-vf",
+                                  "setparams=colorspace=unknown,scale=in_color_matrix=bt709:in_range=tv,crop=2:2:600:300",
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+            self.assertLessEqual(max(abs(g - w) for g, w in zip(raw[:3], want)), 4, (sec, tuple(raw[:3])))
+
     def test_grade_match_moves_toward_the_ref_and_hits_a_luma_target(self):
         ref, dark = self.tmp / "ref.png", self.tmp / "dark.mp4"
         self.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=320x180", "-frames:v", "1", ref)

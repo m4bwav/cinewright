@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# copied from shared/lib/cine_post.py sha256:d3bb5c9bd9020217029a637ad9f505d971dcab8fc1d82a493c14e88b391f4d42; edit the source
+# copied from shared/lib/cine_post.py sha256:5d36c210e1c70af9d2a1211a1294ea5f425cab451b1ac2d68d03755e303c22e9; edit the source
 """cinewright post tools: animatic before any video spend, and one grade across every shot after.
 
 Run it; do not read it. Python 3.9+, standard library only, ffmpeg and ffprobe on PATH.
@@ -73,19 +73,19 @@ def find_still(stills, cid):
 
 
 def segment(ff, still, card, w, h, out):
-    dur = float(card["duration_s"])
-    n = max(1, int(round(dur * FPS)))
+    n = max(1, round(float(card["duration_s"]) * FPS))
     if still is None:
-        args = [ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x404040:s=%dx%d:r=%d:d=%.3f" % (w, h, FPS, dur)]
+        src, vf = ["-f", "lavfi", "-i", "color=0x404040:s=%dx%d:r=%d" % (w, h, FPS)], ""
     else:
         z0, z1, dx = MOVE_PAN.get(card["camera"].get("move"), (1.0, 1.0, 0))
-        # work at 2x so zoompan's integer crop steps do not judder
+        # 2x: zoompan's integer crop steps would judder
         zoom = "%.4f+(%.4f)*on/%d" % (z0, z1 - z0, n)
         x = "(iw-iw/zoom)/2+(%.4f)*iw*(on/%d-0.5)" % (dx, n)
         vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,"
-              "zoompan=z='%s':x='%s':y='(ih-ih/zoom)/2':d=%d:s=%dx%d:fps=%d") % (w * 2, h * 2, w * 2, h * 2, zoom, x, n, w, h, FPS)
-        args = [ff, "-y", "-loglevel", "error", "-loop", "1", "-i", str(still), "-vf", vf, "-frames:v", str(n)]
-    cine.run_tool(args + ["-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "20", "-r", str(FPS), str(out)])
+              "zoompan=z='%s':x='%s':y='(ih-ih/zoom)/2':d=%d:s=%dx%d:fps=%d,") % ((w * 2, h * 2) * 2 + (zoom, x, n, w, h, FPS))
+        src = ["-i", str(still)]
+    vf += "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709"
+    cine.run_tool([ff, "-y", "-v", "error"] + src + ["-vf", vf, "-frames:v", str(n), "-c:v", "libx264", "-crf", "20", str(out)])
 
 
 def cmd_animatic(a):
