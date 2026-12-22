@@ -21,6 +21,15 @@
       "runs": 3
     },
     {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "prompt": "I have the finished dialogue recording for one character in my AI film. How do I get a video where the lips follow that recording, without the model changing the voice?",
+      "expectations": [
+        "the cinewright-voice skill is invoked"
+      ],
+      "runs": 3
+    },
+    {
       "id": "decoy-1",
       "kind": "trigger",
       "decoy": true,

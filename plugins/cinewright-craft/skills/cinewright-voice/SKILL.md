@@ -1,6 +1,6 @@
 ---
 name: cinewright-voice
-description: "Voice director for AI video: a voice sheet and locked reference clips per character, designed new or cut from generated takes, so every line sounds like the same person in every shot; TTS cloning, ComfyUI and Ollama routes, drift checks. Use when a film's character voices must match; not podcasts or app TTS. Also 'refresh cinewright-voice'."
+description: "Voice director for AI video: a voice sheet and locked reference clips per character, designed new or cut from generated clips where the voice is right, so all lines sound like the same person in every shot; TTS cloning, lip sync, video made to a finished dialogue track, ComfyUI and Ollama routes, drift checks. Use when each character's voice must match across a film, or lips must follow dialogue you have; not podcasts or app TTS. Also 'refresh cinewright-voice'."
 license: MIT
 ---
 
@@ -25,7 +25,8 @@ If the voicewright plugin is present, design, lock, check and finish voices with
 3. Pick the route, one per film, and say it in one line (`kb show voice-engines`):
    - Default: design or clone with an open engine (Qwen3-TTS), in ComfyUI if the user runs it (`kb show comfyui-voice`).
    - Hosted: ElevenLabs when the user has an account.
-   - Video model speaks the lines: Kling voice binding, else the prompt's voice string plus a fix later (`kb show video-model-voices`).
+   - Video model speaks the lines: give it the locked clip as a voice sample (Kling, Muse, Seedance, HappyWan), else the prompt's voice string plus a fix later (`kb show video-model-voices`).
+4. Say how the voice meets the picture. Default for a line with visible lips: make the line first, then a picture to that finished track (`kb show picture-to-voice`).
 
 ## Step 2: the voice sheet
 
@@ -50,8 +51,8 @@ Pick the takes where the character sounds right, cut each line out where nothing
 
 1. Generate with the locked reference and settings only; one change per retry.
 2. `CINE voice check <project> --character <id> --clip <line.wav> --text "<line>"`. DRIFT: regenerate; still off, convert the take to the reference voice; still off, re-cast (`kb show voice-conversion`, `kb show voice-measure`).
-3. Pitch and pace are not identity: listen to each pass, or run a speaker-embedding check against the reference.
-4. Replacing a video's dialogue: lip-sync the picture to the new line, or convert the take's own audio to keep its timing (`kb show video-model-voices`).
+3. Pitch and pace are not identity: listen to each pass, or compare its speaker embedding with the whole cast; its own character must be nearest.
+4. Replacing a video's dialogue: lip-sync the picture to the new line (`kb show picture-to-voice`), or convert the take's own audio to keep its timing (`kb show voice-conversion`).
 
 ## Output
 
