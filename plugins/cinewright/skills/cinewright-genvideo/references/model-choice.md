@@ -28,6 +28,7 @@ If the user already renders with a model, stay with it. Use this entry when ther
 | the same result again from a seed | `pixverse`, `veo`, `runway`, or a local model |
 | pictures pinned in the middle of a take | `kling`, `luma` |
 | motion copied from a video | `kling-3` Motion Control; a reference video on `muse`, `seedance`, `happywan` |
+| lips and pace that follow a finished voice recording | `ltx2` audio-to-video, or `muse`; how: cinewright-voice, entry `picture-to-voice` |
 | a cheap draft, then the same take in full size | `seedance` 2.5 draft mode |
 
 5. Test before you commit. Take the two best candidates and one shot card of this film with its real references. Two takes each, judged with cinewright-qc. Ten seconds cost 0.80 USD on `muse` and 1.42 on `pixverse` at 1080p.

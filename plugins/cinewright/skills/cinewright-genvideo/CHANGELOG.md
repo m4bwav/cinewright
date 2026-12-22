@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-8 · 2026-12-22 · Cards point to the voice skill for a finished voice track (0.6.42)
+- because: cinewright-voice's research of 2026-12-22 (LTX-2.5 and Muse Video 2 make a picture to a given track)
+- files: references/ltx-2.md, references/muse-video-2.md, references/model-choice.md
+
 ### C-20261222-7 · 2026-12-22 · Research file rebuilt; entry ids and counts repaired (0.6.42)
 - because: the 2026-12-22 refresh; two entries carried C-20261110-2
 - files: RESEARCH.md (current understanding, open questions, search plan, eight findings, older entries sorted newest first), CHANGELOG.md (the CrossView-Warp entry is now C-20261110-5), references/compile-rule.md (14 keys; what the compiler says against unasked music, subtitles and cuts), evergreen.json (topic, dated claims, counts)

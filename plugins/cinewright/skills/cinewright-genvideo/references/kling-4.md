@@ -4,7 +4,7 @@ slug: kling-4
 summary: Kuaishou Kling 4.0: 3-30 s in one take or several shots, 720p to 4K and HDR, sound always on, 10 pictures, 5 videos, 7 elements, 3 voices; with 4.0 Flash and 4.5 Preview.
 tags: [model-card, kling, kuaishou, hosted, audio, multi-shot, references, hdr]
 last_checked: 2026-12-22
-sources: ["https://kling.ai/document-api/api/video/4-0/video-omni (length, sizes, HDR, prompt limit, references)", "https://kling.ai/document-api/guides/capability-map/video.md (ids; Flash and 4.5 Preview limits)", "https://kling.ai/document-api/pricing/base/video.md (prices)", "https://kling.ai/document-api/updates/api.md (dates)", "https://kling.ai/document-api/api/usage-guide/kling-4-0.md (stereo, shot-splitting)", "https://kling.ai/document-api/api/usage-guide/kling-4-0-prompt-guide.md (prompt rules)"]
+sources: ["https://kling.ai/document-api/api/video/4-0/video-omni.md (length, sizes, HDR, prompt limit, references)", "https://kling.ai/document-api/guides/capability-map/video.md (ids; Flash and 4.5 Preview limits)", "https://kling.ai/document-api/pricing/base/video.md (prices)", "https://kling.ai/document-api/updates/api.md (dates)", "https://kling.ai/document-api/api/usage-guide/kling-4-0.md (stereo, shot-splitting)", "https://kling.ai/document-api/api/usage-guide/kling-4-0-prompt-guide.md (prompt rules)"]
 model: kling
 vendor: Kuaishou
 version: "4.0"

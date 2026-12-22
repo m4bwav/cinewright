@@ -59,7 +59,7 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 ### R-20261222-1 · 2026-12-22 · A model for each finishing job: the LTX-2.5 adapters and their hosted versions
 - Summary: Since September 2026 Lightricks has published open adapters on LTX-2.5 for mattes, empty plates, SDR to HDR, day to night, detail at 4K, and a clay-to-render step (cinewright-sets). Most also run as hosted endpoints billed by the second. In November the hosted matte came out, and in December rough masks on up to 5 frames that choose its subject. Runway's Ruby converts SDR to HDR and states that it keeps the source's pixels; Kling 4.0 generates 10-bit HDR directly. The skill had no route for a soft matte without a green screen, an empty plate from a moving shot, or HDR from a generated clip. Nothing was run here.
 - Track: tooling
-- Sources: https://docs.ltx.io/open-source-model/vfx-post-production/overview, https://docs.ltx.io/pricing, https://docs.ltx.io/changelog/llms.txt, https://huggingface.co/Lightricks, https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x, https://docs.dev.runwayml.com/api, https://kling.ai/document-api/usage-guide/kling-4-0.md
+- Sources: https://docs.ltx.io/open-source-model/vfx-post-production/overview, https://docs.ltx.io/pricing, https://docs.ltx.io/changelog/llms.txt, https://huggingface.co/Lightricks, https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x, https://docs.dev.runwayml.com/api, https://kling.ai/document-api/api/usage-guide/kling-4-0.md
 - Magnitude: 0.45
 - Applied: C-20261222-1; event 2027-01-01 (the hosted HDR price doubles)
 

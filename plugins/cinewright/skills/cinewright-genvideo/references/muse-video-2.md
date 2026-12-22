@@ -30,7 +30,7 @@ volatile_claims: ["ID muse-video-2.0; 4-30 s; 720p only", "USD 0.08 per second o
 - A place picture needs its job said: `The whole scene takes place in @Image4`. Else it turns up as a poster on a wall.
 - About 10 s gives the best quality and follows the prompt best. For longer takes, repairs and extensions: entry `long-generations`.
 - Several shots: `Shot by shot:` and a numbered list. Name every held prop, and at each shot what has changed.
-- A voice: name speaker, sample and exact line together: `Maya from @Image1 speaks with the voice of @Audio1 and says, "Welcome back."` 10-12 s of one clean speaker, and no adjectives for the voice.
+- A voice: name speaker, sample and exact line together: `Maya from @Image1 speaks with the voice of @Audio1 and says, "Welcome back."` 10-12 s of one clean speaker, and no adjectives for the voice. To copy a finished line as it is: cinewright-voice, `picture-to-voice`.
 - Characters may talk unasked: in a card without dialogue put `no speech` in `sound`. The compiler writes `no music` for a card without `music`; it is sometimes ignored, so lay the real track in the mix.
 - A dark or high-contrast look gets extra fill light. Lock it with a key frame from an image model.
 - Editing: `restyle @Video1, do not continue it`, one plain change. Stacked "keep everything 100%" wording can return the clip unchanged.

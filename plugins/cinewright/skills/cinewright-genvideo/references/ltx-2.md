@@ -16,7 +16,7 @@ volatile_claims: ["LTX-2.5 (2026-07-23) is current", "paid licence from 10 milli
 
 ## Numbers
 
-- `Lightricks/LTX-2.5`, 2026-07-23, still the current version.
+- `Lightricks/LTX-2.5`, 2026-07-23, still current.
 - Licence (LTX-2.x Community License, amended 2026-11-11): commercial use is free while your whole group of companies earns under 10,000,000 USD a year; from there it needs a paid licence. Lightricks claims no rights in the films. You must say that the film is machine generated and leave the watermark and provenance functions on. A LoRA trained on it falls under the same licence, also for whoever you give it to.
 - Frames 8n+1 (97 = 4 s at 24 fps); width and height multiples of 32; 24 fps (25, 30 allowed). Base 768x512, upscaled 2x. Joint audio. The maker's minimum is 32 GB of VRAM; the `int8-convrot` files need less and run in ComfyUI only.
 - A start picture goes in at strength 0.7 in stage 1 and 1.0 in stage 2. The first-and-last-frame template has one stage: its clip stays at base size.
@@ -29,9 +29,9 @@ volatile_claims: ["LTX-2.5 (2026-07-23) is current", "paid licence from 10 milli
 - Camera relative to the subject: "pushes in", "circles around", "static frame".
 - Dialogue in quotes with the manner: `She speaks quietly to herself, "He's late."` Write each pause as an action ("she pauses", "a beat of silence"); the model adds none.
 - Several shots: one paragraph naming each cut ("A hard cut jumps to ..."), 2-4 shots. After a cut name people by the same visible marks and say what the sound does. From a start picture, ask for one unbroken take.
-- Never paste a prompt written for Kling or Seedance: tags and shot lists do not carry over.
+- Never paste a Kling or Seedance prompt: tags and shot lists do not carry over.
 - Judge stage 1 before paying for stage 2: blocking, cuts, motion and sound timing are fixed there, stage 2 only adds detail (after Enochs, *Video Generation with AI*). Decode the stage-1 latent, run `qc measure` and the sheet on it, reroll there. Judge faces and texture on the final only.
-- Depth, pose, drawn paths, a cast sheet, borrowed motion: [ltx-adapters](ltx-adapters.md).
+- Depth, pose, paths, cast sheet, motion: [ltx-adapters](ltx-adapters.md). Picture made to a voice track: cinewright-voice, `picture-to-voice`.
 
 ## Notes
 
@@ -43,7 +43,7 @@ volatile_claims: ["LTX-2.5 (2026-07-23) is current", "paid licence from 10 milli
 
 ## Verify
 
-- Re-check the version and the local length limit of the checkpoint you run.
+- Re-check the version and your checkpoint's length limit.
 
 ## Compile
 
