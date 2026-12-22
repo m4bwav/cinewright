@@ -22,7 +22,7 @@ volatile_claims: ["Google Cloud IDs retire 2027-05-04 or later", "no Veo in the 
 - Prompt cap 1,024 tokens; cinewright warns past 250 words (its own default).
 - Up to 3 `asset` refs (one person or product each); no `style` refs.
 - First and last frame: `image` plus `lastFrame`. Extend: +7 s per call.
-- `seed` uint32: repeatable, not deterministic. $0.40/s with audio ($0.60 at 4k), half of that or little more without; Fast $0.10, $0.12 and, though the model page lists no 4k for it, $0.30.
+- `seed` uint32: repeatable, not deterministic. $0.40/s with audio ($0.60 at 4k), $0.20 without ($0.40 at 4k). Fast with audio: $0.10 at 720p, $0.12 at 1080p and, though the model page lists no 4k for it, $0.30 at 4k.
 
 ## Rules
 

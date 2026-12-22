@@ -4,7 +4,7 @@ slug: model-choice
 summary: Choosing a video model when the user has none: rights and country first, then local or hosted, size, length, references and price; one default per case, with board scores of 2026-12-22.
 tags: [model-choice, comparison, licence, price, leaderboard, hosted, local]
 last_checked: 2026-12-22
-sources: ["https://artificialanalysis.ai/video/leaderboard/text-to-video", "https://artificialanalysis.ai/video/leaderboard/image-to-video", "https://artificialanalysis.ai/video/methodology", "https://arena.ai/leaderboard/text-to-video", "the model cards in this folder"]
+sources: ["https://artificialanalysis.ai/video/leaderboard/text-to-video", "https://artificialanalysis.ai/video/leaderboard/image-to-video", "https://artificialanalysis.ai/video/methodology", "https://arena.ai/leaderboard/text-to-video", "https://arxiv.org/abs/2612.24081 (HAVABench, speech and sound)", "the model cards in this folder"]
 ---
 
 # Which video model to use
@@ -53,6 +53,9 @@ Read on 2026-12-22, higher is better. Read the boards again before you quote the
 
 - The boards rate single clips of about 10 s made from text or one picture. They say nothing about a face over twenty shots, several references, your language or your style.
 - A price per second hides retries. Count the price of an accepted shot.
+- Two people talking in one clip: the wrong mouth often speaks. In a test of December 2026 with older versions, giving each voice to the right visible person scored 58 of 100 on Seedance 2.0, 25 on Veo 3.1 Fast and 9 on LTX-2.3. Plan one speaker per clip on every model.
+- Generated sounds seldom land on the action: no model passed 17 of 100 there. Put the effects that matter in the mix (cinewright-sound).
+- That test is a hint. The hosted models ran on small sets, and its automatic judge agreed with people on 43 of 80 items.
 
 ## Verify
 

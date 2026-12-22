@@ -11,23 +11,41 @@
   },
   "protocol": "plugin",
   "source": null,
-  "topic": "AI video model prompting and compiling (Veo, Gemini Omni, Kling, Seedance, Runway, Luma, MiniMax H3, Wan, LTX-2)",
+  "topic": "AI video model prompting, compiling and choosing (Veo, Gemini Omni, Kling, Seedance, Muse Video, PixVerse, HappyWan, Runway, Luma, MiniMax H3, Wan, LTX-2.5, SANA-Video)",
   "tier": "fast",
   "interval_days": 3,
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-22",
   "next_due": null,
   "verify_at_use": true,
   "volatile_claims": [
     "each model card's volatile_claims (frontmatter); re-check the card in use",
-    "Veo 3.1 Gemini API previews listed ended 2026-10-22; Vertex GA retires 2027-05-04 or later",
-    "gemini-omni-1.1-flash shut down 2026-12-10 (routes to 1.2); 1.2 has no shutdown date",
-    "Seedance 2.0 discounts end 2026-10-07"
+    {
+      "claim": "board leaders from text and from a picture: Muse Video 2, PixVerse V7, HappyWan (entry model-choice)",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "Kling 4.0 is current, 4.5 is a beta; no newer id than the ones on the cards at Seedance, Muse, PixVerse, HappyWan, Runway, Luma, LTX, Wan",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "MiniMax H3's licence excludes the USA, the EU, the UK and South Korea, for the weights and their output, without a permit",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "LTX-2.x needs a paid licence from 10 million USD of yearly revenue",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    },
+    {
+      "claim": "Veo 3.1 only on Google Cloud, retired 2027-05-04 or later; gemini-omni-1.2-flash is the only current Omni",
+      "checked": "2026-12-22"
+    }
   ],
   "contradiction": null,
   "events": [],
   "streak": {
     "quiet": 0,
-    "pinned_min": 2,
+    "pinned_min": 0,
     "pinned_max": 0,
     "vau_quiet": 0
   },
@@ -55,12 +73,18 @@
       "m": 0.3,
       "interval_after": null,
       "note": "flagged contradiction settled: Omni 1.1 shutdown 2026-12-10; vendors quiet; cost: searches 1 · fetches 2 · tool calls 14"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.6,
+      "interval_after": null,
+      "note": "full refresh on four tracks: four new hosted cards (Kling 4.0, Muse Video 2, PixVerse V7, HappyWan), Seedance 2.6, H3 and LTX licences read in their files, model-choice and long-generations; cost: searches 6 · fetches 235 · tool calls 370"
     }
   ],
   "counts": {
     "learnings": 5,
     "changes": 3,
-    "research": 4,
+    "research": 5,
     "tests": 3
   },
   "consolidate_every": 25,

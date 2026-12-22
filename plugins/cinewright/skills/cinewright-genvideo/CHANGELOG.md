@@ -4,6 +4,37 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-7 · 2026-12-22 · Research file rebuilt; entry ids and counts repaired (0.6.42)
+- because: the 2026-12-22 refresh; two entries carried C-20261110-2
+- files: RESEARCH.md (current understanding, open questions, search plan, eight findings, older entries sorted newest first), CHANGELOG.md (the CrossView-Warp entry is now C-20261110-5), references/compile-rule.md (14 keys; what the compiler says against unasked music, subtitles and cuts), evergreen.json (topic, dated claims, counts)
+
+### C-20261222-6 · 2026-12-22 · Wan, Veo, Omni, Runway and Luma cards corrected (0.6.42)
+- because: R-20261222-5
+- files: references/wan-2-2.md (first and last frame, VACE-Fun and Animate-2 exist for 2.2), references/veo-3-1.md (Google Cloud only, prices for silent and Fast), references/gemini-omni.md (speech only in extension turns, no voice editing), references/runway-gen-4-5.md (output formats, Aleph 2.0), references/luma-ray-3-2.md (keyframes, prices in credits)
+
+### C-20261222-5 · 2026-12-22 · MiniMax H3: the licence bars four markets, for the films too (0.6.42)
+- because: R-20261222-2, which quotes the clauses
+- files: references/h3-variants.md (new: rights, permit, hosted ids and prices, builds, H3 Image), references/minimax-h3.md, references/model-choice.md, references/recast.md, references/shot-remake.md, references/h3-long-takes.md, references/viggle-remake.md, references/bullet-time.md, references/failures-framing.md (from shared/vocab), SKILL.md (Step 2)
+- Every entry that sends a reader to H3 now names the limit or points to `h3-variants`. The entries of finish, sets, design and movement do the same.
+
+### C-20261222-4 · 2026-12-22 · LTX-2.5: free only below 10 million USD of yearly revenue; adapters (0.6.42)
+- because: R-20261222-3
+- files: references/ltx-2.md (licence, hosted lengths and prices, memory, stages, prompt rules), references/ltx-adapters.md (new)
+- The card had said that commercial use is free.
+
+### C-20261222-3 · 2026-12-22 · New entries model-choice and long-generations; the skill answers "which model" (0.6.42)
+- because: R-20261222-1, R-20261222-4, R-20261222-7, R-20261222-8
+- files: references/model-choice.md, references/long-generations.md, SKILL.md (Step 2: keys, choice, licences, long takes; description names the new models and the question), evals/evals.json (trigger-3, not run yet)
+
+### C-20261222-2 · 2026-12-22 · Kling 3.0 and Seedance cards rewritten from the vendors' pages (0.6.42)
+- because: R-20261222-1
+- files: references/kling-3.md (key `kling-3`; kept for Motion Control), references/seedance-2-5.md (2.5, 2.6, flash and 2.0 in one table; draft mode; face rule; dialogue language)
+
+### C-20261222-1 · 2026-12-22 · Four new model cards; key `kling` now compiles for Kling 4.0 (0.6.42)
+- because: R-20261222-1, R-20261222-7
+- files: references/kling-4.md, references/muse-video-2.md, references/pixverse-v7.md, references/happywan.md, references/INDEX.md, tests/test_cine.py (each vendor's own example matches the compiled form)
+- A project that must stay on Kling 3.0 uses `--model kling-3`. Behind each source a card says which numbers it holds.
+
 ### C-20261221-1 · 2026-12-21 · Seedance card mentions 2.6 (0.6.40)
 - because: R-20261221-1
 - files: references/seedance-2-5.md. The compile target stays 2.5 until the ModelArk id is checked.
