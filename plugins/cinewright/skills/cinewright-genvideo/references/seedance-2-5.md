@@ -20,6 +20,7 @@ volatile_claims: ["ID dreamina-seedance-2-5-260628; 2.0 is dreamina-seedance-2-0
 - 4-30 s, or -1 for auto. 480p, 720p, 1080p. 16:9, 4:3, 1:1, 3:4, 9:16, 21:9, `adaptive`. 24 fps. `generate_audio` on by default.
 - Up to 50 assets: 30 images, 10 videos, 10 audio (30 s of each). 4-5 advised. No real human faces as uploads.
 - First and last frame by `role`; cannot mix with reference roles. No seed on 2.x; no negative field. Prompt up to about 1,000 English words.
+- Seedance 2.6 (announced 2026-12-16): 4-30 s, 720p, 1080p or native 4K, 24 fps, audio on by default, the same 30 image, 10 video and 10 audio references, plus editing and extending a clip forward or backward. Read from ComfyUI's Partner Node page (https://docs.comfy.org/tutorials/partner-nodes/overview.md lists it); the ModelArk id and price are not checked, so `compile` still targets 2.5.
 
 ## Rules
 

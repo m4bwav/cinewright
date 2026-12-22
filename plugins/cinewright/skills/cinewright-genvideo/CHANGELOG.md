@@ -2,6 +2,10 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261221-1 · 2026-12-21 · Seedance card mentions 2.6 (0.6.40)
+- because: R-20261221-1
+- files: references/seedance-2-5.md. The compile target stays 2.5 until the ModelArk id is checked.
+
 ### C-20261218-1 · 2026-12-18 · Omni 1.1 shutdown date corrected to 2026-12-10 (0.6.39)
 - because: R-20261218-1
 - files: references/gemini-omni.md (frontmatter, Numbers, Notes), references/INDEX.md, RESEARCH.md (Current understanding, Open questions), evergreen.json (volatile_claims, contradiction cleared)

@@ -117,3 +117,10 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://ai.google.dev/gemini-api/docs/veo, https://ai.google.dev/gemini-api/docs/deprecations, https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate, https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1
 - Magnitude: n/a (initial)
 - Applied: C-20261003-1
+
+### R-20261221-1 · 2026-12-21 · Seedance 2.6: native 4K, same reference limits as 2.5
+- Summary: Announced 2026-12-16. 4 to 30 s, 720p, 1080p or native 4K at 24 fps, synchronized audio, up to 30 images, 10 videos and 10 audio clips per request, editing and extension by prompt. The gains over 2.5 in fast action and prompt following are the vendor's words. Open: ModelArk id, price, and whether the 2.5 prompt format carries over.
+- Track: subject
+- Sources: https://github.com/Comfy-Org/docs/commit/ef590450a24b82bfb8179684eb1cb1b75a69dde4
+- Magnitude: minor
+- Applied: seedance-2-5 card, Numbers
