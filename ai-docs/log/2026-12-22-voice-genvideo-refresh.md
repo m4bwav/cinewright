@@ -11,6 +11,7 @@
   - OmniVoice's weights are CC BY-NC. Version 0.6.41 had listed it as free for commercial use, after a node pack's list. Source: https://huggingface.co/k2-fsa/OmniVoice
 - Lengths: shots, edit and continuity now say that one generation lasts 30 s on Kling 4.0, Seedance and Muse, 45 s on HappyWan and 60 s on PixVerse. About 10 s is still the best length by Meta's own tests.
 - Movement: LTX-2.5's Layout-to-Render adapter is no longer called unverified; its maker documents it. Source: https://docs.ltx.io/open-source-model/integration-tools/ic-lo-ra-adapters
+- Sources: every web address outside this log folder was called once. Three were wrong: Wikipedia has no page "Shot list" or "Camera movement", and Depth Anything 3 lives in another repository. Frame.io's comment guide is gone. All four are replaced or marked (shots, `shared/vocab/camera-moves.md`, analyze, qc). Reddit, Runway's help centre and a few publishers refuse scripts, so their pages were not judged. Two addresses in dated research notes no longer answer either (HEOJUNFO/ai-film-crew, Meta's seal page); those notes stay as written.
 - Records repaired:
   - the header line of six changelogs, into which older entries had been written
   - ids used twice: design (R-20261113-1, C-20261113-1), genvideo (C-20261110-1), continuity (L-008), curate (L-001)
@@ -21,3 +22,12 @@
 - Open, in the files: which model holds one cast over twenty shots; Veo 3.1 Fast at 4K; PixVerse's overview against its endpoint pages; what MiniMax asks for a permit; MuseTalk's page, which answers the commercial question both ways.
 - Owed: the paid eval suites for genvideo, voice and curate (their `SKILL.md` changed), beside the four of 0.6.41; trigger-3 in genvideo and in voice has never run. The GitHub wiki still says nine video models (pages Video-Models, The-Skills, FAQ).
 - Room left: the genvideo folder is at 290 of 300 KB (294 on a Windows checkout), and all descriptions together at 5461 of 5500 characters.
+- Checks, local on Windows:
+  - unittest `Ran 200 tests in 87.088s`, OK, none skipped (196 on main; four card tests are new)
+  - `kb lint`: 17 skills, 0 errors
+  - budget YELLOW, no red. Against main: all descriptions 5278 to 5461 characters, genvideo folder 231 to 290 KB, H3 card 1194 to 1200 tokens
+  - `cards validate` and `continuity diff` on the example: 3 cards, 0 errors, 0 warnings
+  - plugin validate passed x4
+  - scrub: 250 hits in 21 files, line for line those of main
+  - trigger lint passes for voice (0.56 against 0.50; it failed on main) and curate; genvideo fails as on main (0.22 against 0.29)
+  - prose check over all changed texts: 0 strong hits
