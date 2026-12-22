@@ -48,6 +48,14 @@ Best sources (primary first): Miller, Script Supervising and Film Continuity; Ar
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-2 · 2026-12-22 · What carries state between shots: words or reference pictures
+- Summary: Agentic LongLive keeps a text state and pictures for each person, object and place of a long story and feeds both to the video model. On its benchmark (25 stories, 857 shots, a VLM judge), with the 5B LongLive-2.0 generator: text alone scored persistent state 59.1, identity 86.5, revisited place 19.9; pictures alone 47.0, 62.7, 41.1; both 63.4, 85.3, 45.1. MiniMax-H3 holds more from pictures: pictures alone 59.7, 94.6, 41.4. Text for every person in memory cost 22.4 framing points alone and 11.9 with pictures; text only for those that the prompt names cost none. Pictures of whole people also pull planned close-ups wider (75.5% to 63.7% right). Its planner keeps clothes, dirt and damage out of the identity text, as our bibles do. The authors' own numbers, not measured here.
+- Track: subject, testing
+- Sources: https://arxiv.org/abs/2611.34907 (Tables 3 and C1, Appendices C and H), https://github.com/NVlabs/LongLive (Agentic-LongLive, Apache-2.0; read at 9fe46db)
+- Tested: `bible_words.py` on that benchmark's character sheets. The word list was written on the first 8 LongStory stories. On the other 8 it flagged 0 of 29 clean identity strings and found the garment in 23 of 25 outfit strings; "trench coat" and "tracksuit" were added after that count. It flags 23 of the 25 stories' cast cards, which mix clothes into the description; the other two name only a dog's collar and a robot's satchel.
+- Magnitude: 0.3 (a rule that had no check now has one)
+- Applied: C-20261222-3
+
 ### R-20261222-1 · 2026-12-22 · Which image editor may repair a frame of a film for sale
 - Summary: `ai-continuity` said that Qwen-Image-2.1 is Apache-2.0. Its licence file is the "Qwen RESEARCH LICENSE AGREEMENT": research and evaluation only, commercial use after a separate agreement with Qwen. The Turbo version carries the same file. FLUX.2 klein 9B is non-commercial as well. Editors whose own page says Apache-2.0: Qwen-Image-Edit-2511 and FLUX.2 klein 4B; the BFS head LoRAs for both are MIT. That pair is not measured here. MiniMax H3 Image takes up to 16 pictures, but its licence bars the USA, the EU, the UK and South Korea, results included. Longest single take, read on the vendors' pages: 30 to 60 s on some hosted models.
 - Track: subject, tooling

@@ -722,6 +722,25 @@ class TestContinuity(Base):
         p.cards[2]["time_of_day"] = "day"
         self.assertEqual(self.codes(p), [("1B", "PROP"), ("1B", "WARDROBE"), ("1C", "IDENTITY"), ("1C", "TIME")])
 
+    def test_garment_in_identity_string(self):
+        script = SKILLS / "cinewright-continuity" / "scripts" / "bible_words.py"
+        code, out = run(EXAMPLE, script=script)
+        self.assertEqual((code, out.strip()), (0, "bible words: 2 characters, 0 with clothes in the identity string"))
+        f = self.tmp / "characters.json"
+        for words, found in (("in a grey raincoat and boots", "'raincoat', 'boots'"), ("wearing a dark cloak", "'wearing'"),
+                             ("who wears glasses and a red scarf", "'scarf'"), ("wearing round glasses", None),
+                             ("with a glossy black coat", None), ("with a white cap of feathers and black socks", None)):
+            lib.write_text(f, json.dumps({"characters": [{"id": "x", "identity": "a lean old woman " + words}]}))
+            code, out = run(f, script=script)
+            self.assertEqual(code, 1 if found else 0, words)
+            if found:
+                self.assertIn("x: identity names %s;" % found, out)
+        for text in ("", "[]", '{"characters": [{"id": "x"}]}'):
+            lib.write_text(f, text)
+            code, out = run(f, script=script)
+            self.assertEqual(code, 2, text)
+            self.assertNotIn("Traceback", out)
+
     def test_thirty_degree_rule(self):
         p = self.project()
         twin = json.loads(json.dumps(p.cards[1]))
