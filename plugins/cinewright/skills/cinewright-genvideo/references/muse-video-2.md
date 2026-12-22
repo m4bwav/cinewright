@@ -4,7 +4,7 @@ slug: muse-video-2
 summary: Meta Muse Video 2.0: 4-30 s at 720p with sound always, 20 pictures, 5 videos and 5 voice clips as references, continues a clip; first on two video boards in December 2026.
 tags: [model-card, muse, meta, hosted, audio, multi-shot, references, extend]
 last_checked: 2026-12-22
-sources: ["https://dev.meta.ai/docs/muse-video.md", "https://dev.meta.ai/docs/skills/muse-video-2-guide.md", "https://dev.meta.ai/docs/api-reference/videos/schemas.md", "https://dev.meta.ai/docs/pricing-rate-limits.md", "https://dev.meta.ai/docs/cookbook/keep-characters-on-model.md"]
+sources: ["https://dev.meta.ai/docs/muse-video.md (id, length, sizes, references, refusals)", "https://dev.meta.ai/docs/api-reference/videos/schemas.md (prompt limit)", "https://dev.meta.ai/docs/pricing-rate-limits.md (price)", "https://dev.meta.ai/docs/skills/muse-video-2-guide.md (practice)", "https://dev.meta.ai/docs/cookbook/keep-characters-on-model.md (sheets)", "https://docs.dev.runwayml.com/changelog.md (date)"]
 model: muse
 vendor: Meta
 version: "2.0"
@@ -16,7 +16,7 @@ volatile_claims: ["ID muse-video-2.0; 4-30 s; 720p only", "USD 0.08 per second o
 
 ## Numbers
 
-- Released 2026-12-16. `muse-video-2.0`, `POST /v1/videos` at `https://api.meta.ai/v1`.
+- On sale since 2026-12-16 (Runway's change log; Meta's pages give no date). `muse-video-2.0`, `POST /v1/videos` at `https://api.meta.ai/v1`.
 - 4-30 s, whole seconds, 10 by default, or `auto`. 720p only. 16:9, 9:16, 1:1, 4:3, 3:4, 21:9. 24 fps. Sound is always made.
 - References: 20 pictures, 5 videos (4 s or more each, 30 s together, exact output size, 24 fps), 5 audio clips. `previous_video` continues a clip.
 - No seed, no negative field. Prompt up to 32,000 characters.

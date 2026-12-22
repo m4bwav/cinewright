@@ -4,7 +4,7 @@ slug: h3-variants
 summary: Which MiniMax H3 to run and whether you may: countries and income limits of the licence, hosted versions with prices, speed LoRAs, merged builds, Pika H3 Flex, and H3 Image for start frames.
 tags: [minimax, h3, licence, hosted, lora, image, price]
 last_checked: 2026-12-22
-sources: ["https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "https://platform.minimax.io/docs/guides/pricing-paygo.md", "https://huggingface.co/Pika-Labs/Pika-H3-Flex", "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora", "https://huggingface.co/CCP6/DopeRef"]
+sources: ["https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE (licence of 2026-08-02)", "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md (permit, hosted API)", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image (card and licence of 2026-11-10)", "https://platform.minimax.io/docs/guides/pricing-paygo.md (prices)", "https://platform.minimax.io/docs/api-reference/video-generation-v2-create (hosted limits)", "https://platform.minimax.io/docs/guides/local-deploy-h3.md (local set-up)", "https://huggingface.co/Pika-Labs/Pika-H3-Flex", "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora", "https://huggingface.co/CCP6/DopeRef"]
 ---
 
 # MiniMax H3 versions and rights
@@ -13,9 +13,9 @@ A reading of the licence, not legal advice. For a film that earns money let a la
 
 ## Rules
 
-- Where: the open weights may not be used in the USA, the EU, the UK or South Korea, and the ban covers the output: a film made with them may not be shown there either. LoRAs, merges and distilled models built on H3 fall under the same licence, whatever tag their page carries.
-- In those countries: ask MiniMax for a permit (https://platform.minimax.io/h3-license), use the hosted API, which MiniMax offers worldwide, or run another model.
-- Elsewhere: written permission from 20 million USD of yearly revenue; "MiniMax H3" shown in the interface of a commercial product; no training of other models on the output.
+- Where: the open weights may not be used in the USA, the EU, the UK or South Korea (clause I.5), and the ban covers the output: a film made with them may not be distributed or shown there either (V.4). LoRAs, merges and distilled models built on H3 fall under the same licence (I.11), whatever tag their page carries.
+- In those countries: ask MiniMax for a permit (https://platform.minimax.io/h3-license), use MiniMax's own hosted API, which its licence page calls globally available, or run another model. Other companies that host the open weights fall under the licence too (I.8, I.12): ask them for their permit.
+- Elsewhere: written permission above 20 million USD of yearly revenue (IV.1); "MiniMax H3" shown in the interface of a commercial product (IV.2); no training of other models on the output (V.3). A published film must say clearly that it is machine-generated (Exhibit A, 12). MiniMax claims no rights in it (VI.4).
 - MiniMax H3 Image has its own licence with the same four markets, a limit of 1 million USD, and a permit for anyone who hosts it for others.
 - Which build:
 
@@ -41,7 +41,7 @@ Hosted, USD per second of output; seconds of input video are billed too.
 | `MiniMax-H3-Max` | 0.05 | 0.08 | 0.16 | |
 | `MiniMax-H3-Max-Turbo` | 0.025 | 0.04 | 0.08 | |
 
-- With references `-Max-Turbo` costs 0.05 at 480p and 0.08 at 768p.
+- With references `-Max-Turbo` costs 0.05 at 480p and 0.08 at 768p. On Max and Max-Turbo a second of input video costs more than a second of output: 0.143 and 0.12 at 768p.
 - Hosted: 4-15 s (Max and Max-Turbo 5-15 s). First or last frame and references exclude each other.
 - The open files lack the prompt rewriter and the 2K pass, so a local take does not match the hosted one.
 - MiniMax's local setup: ComfyUI 0.30.0 or later, 1344x768 (the 0.98 megapixel step, not 1.0), 20 steps.

@@ -4,7 +4,7 @@ slug: seedance-2-5
 summary: ByteDance Seedance 2.5 and 2.6 on BytePlus ModelArk: 4-30 s, up to 4K, audio, 30 pictures, 10 videos and 10 audio clips as @Image 1, edits and extends, 480p drafts on 2.5, no seed.
 tags: [model-card, seedance, bytedance, hosted, audio, multi-shot, references, extend]
 last_checked: 2026-12-22
-sources: ["https://docs.byteplus.com/en/docs/modelark/seedance-2-6", "https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide", "https://docs.byteplus.com/en/docs/ModelArk/1544106", "https://docs.byteplus.com/en/docs/ModelArk/1330310"]
+sources: ["https://docs.byteplus.com/en/docs/modelark/seedance-2-6 (references, drafts, faces, edits)", "https://docs.byteplus.com/en/docs/ModelArk/1330310 (ids, length, sizes)", "https://docs.byteplus.com/en/docs/ModelArk/1544106 (prices)", "https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide (prompt rules)"]
 model: seedance
 vendor: ByteDance
 version: "2.5 and 2.6"

@@ -4,7 +4,7 @@ slug: happywan
 summary: Alibaba HappyWan: 2-45 s, 480p to 1080p from $0.05 a second, 50 pictures, 10 videos and 10 audio clips as references, extends both ways; the prime version adds 4K and HDR.
 tags: [model-card, happywan, wan, alibaba, hosted, audio, multi-shot, references, extend]
 last_checked: 2026-12-22
-sources: ["https://www.alibabacloud.com/help/en/model-studio/happywan-guide", "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference", "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide", "https://www.alibabacloud.com/help/en/model-studio/model-pricing"]
+sources: ["https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference (ids, length, sizes, references, prompt limit)", "https://www.alibabacloud.com/help/en/model-studio/happywan-guide (HDR, extension)", "https://www.alibabacloud.com/help/en/model-studio/model-pricing (prices)", "https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide (prompt rules)"]
 model: happywan
 vendor: Alibaba
 version: "unnumbered, December 2026"
@@ -20,7 +20,7 @@ volatile_claims: ["IDs happywan, happywan-prime, happywan-prime-us", "2-45 s; 48
 - 2-45 s, whole seconds; -1, the default, lets the model choose. 480P, 720P, 1080P (default). 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 or `adaptive` (default). 24 fps.
 - Sound on by default (`audio`), same price without it. No seed, no negative field. 25,000 characters.
 - References: 50 pictures, 10 videos, 10 audio clips (45 s together per type), 70 in all. First and last frame cannot be mixed with references.
-- USD per second in Singapore: 0.05, 0.10, 0.20 at 480P, 720P, 1080P. Prime 0.068, 0.14, 0.28, and 0.51 at 4K. Input video is billed too.
+- USD per second in Singapore: 0.05, 0.10, 0.20 at 480P, 720P, 1080P. Prime 0.068, 0.14, 0.28, 0.51 at 4K, 0.59 in 4K HDR. Input video is billed too.
 - Calls go to your workspace's own address; a result link lives 24 hours. `return_last_frame` gives a clean last picture for the next clip.
 
 ## Rules

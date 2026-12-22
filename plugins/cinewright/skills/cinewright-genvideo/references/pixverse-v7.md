@@ -4,12 +4,12 @@ slug: pixverse-v7
 summary: PixVerse V7: 3-60 s in one generation, 480p to 2K, eight aspects, a seed, sound behind a switch, 30 pictures, 5 videos and 5 audio clips as references; 1080p at $0.142 a second.
 tags: [model-card, pixverse, hosted, audio, multi-shot, references, seed]
 last_checked: 2026-12-22
-sources: ["https://pixverse.ai/en/blog/pixverse-v7-prompt-guide", "https://docs.platform.pixverse.ai/text-to-video-13016634e0.md", "https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md", "https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md", "https://runware.ai/docs/models/pixverse-v7/guides/dialogue-and-audio"]
+sources: ["https://docs.platform.pixverse.ai/text-to-video-13016634e0.md (length, sizes, seed, sound)", "https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md (references)", "https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md (prices)", "https://docs.platform.pixverse.ai/first-and-last-frame-video-43051213e0.md (V7 not listed)", "https://docs.dev.runwayml.com/guides/models.md (2,048 bytes)", "https://pixverse.ai/en/blog/pixverse-v7-prompt-guide (date, prompt rules)", "https://runware.ai/docs/models/pixverse-v7/guides/dialogue-and-audio (dialogue)"]
 model: pixverse
 vendor: PixVerse
 version: "7"
 status: current
-volatile_claims: ["ID v7; 3-60 s; 480p, 720p, 1080p, 2k", "USD 0.036, 0.071, 0.142, 0.267 per second", "no last frame on V7"]
+volatile_claims: ["ID v7; 3-60 s; 480p, 720p, 1080p, 2k", "USD 0.036, 0.071, 0.142, 0.267 per second", "no last frame and no extension on V7"]
 ---
 
 # PixVerse V7 model card
@@ -18,10 +18,11 @@ volatile_claims: ["ID v7; 3-60 s; 480p, 720p, 1080p, 2k", "USD 0.036, 0.071, 0.1
 
 - Guide dated 2026-12-13. API `model: v7`. 3-60 s, whole seconds.
 - 480p, 720p, 1080p, `2k` (write it lower case). 16:9, 9:16, 4:3, 3:4, 1:1, 2:3, 3:2, 21:9. Seed 0 to 2147483647.
-- Sound only with `generate_audio_switch: true`, at the same price. The settings file cannot carry it: set it by hand, or the clip comes back silent.
-- Start frame, but no end frame. References: 30 pictures, 5 videos, 5 audio clips (3-30 s each, 30 s together per type); audio alone is allowed.
+- Sound: set `generate_audio_switch: true`, at the same price. PixVerse promises sound only with it, and the settings file cannot carry it: add it by hand.
+- Start frame, but no end frame and no extension. References: 30 pictures, 5 videos, 5 audio clips (3-30 s each, 30 s together per type); audio alone is allowed.
 - USD per second: 0.036 at 480p, 0.071 at 720p, 0.142 at 1080p, 0.267 at 2K. Seconds of input video are billed too.
-- Prompt limit not stated for V7. Older models take 2,048 characters, and Runway, which resells V7, allows 2,048 bytes: stay under that.
+- Prompt limit: PixVerse states none for V7. Runway, which resells it, allows 2,048 bytes, and the compiler warns there.
+- PixVerse's overview page says 1-60 s and no request from audio alone. The endpoint pages, followed here, say otherwise.
 
 ## Rules
 

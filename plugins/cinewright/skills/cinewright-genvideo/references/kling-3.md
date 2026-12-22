@@ -4,7 +4,7 @@ slug: kling-3
 summary: Kuaishou Kling 3.0 (kling-v3), the generation before 4.0: 3-15 s, 720p-4k, three aspects, sound on request, up to 6 shots, 3 elements, Name (tone): line; has Motion Control.
 tags: [model-card, kling, kuaishou, hosted, audio, multi-shot, motion-control]
 last_checked: 2026-12-22
-sources: ["https://kling.ai/document-api/guides/capability-map/video.md", "https://kling.ai/document-api/api/video/3-0-omni/text-to-video.md", "https://kling.ai/document-api/api/video/3-0-omni/image-to-video.md", "https://kling.ai/document-api/pricing/base/video.md", "https://kling.ai/quickstart/klingai-video-3-model-user-guide"]
+sources: ["https://kling.ai/document-api/guides/capability-map/video.md (ids, length, sizes)", "https://kling.ai/document-api/pricing/base/video.md (prices)", "https://kling.ai/document-api/api/video/3-0-omni/text-to-video.md (sound, shots, prompt limit)", "https://kling.ai/document-api/api/video/3-0-omni/image-to-video.md (frames, elements)", "https://kling.ai/quickstart/klingai-video-3-model-user-guide (dialogue form)"]
 model: kling-3
 vendor: Kuaishou
 version: "3.0"

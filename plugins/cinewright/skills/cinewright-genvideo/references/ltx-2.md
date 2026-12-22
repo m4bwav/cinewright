@@ -4,7 +4,7 @@ slug: ltx-2
 summary: Lightricks LTX-2.5, open weights, free below 10 million USD of yearly revenue: joint audio, frames 8n+1, sizes multiple of 32, 24 fps, one flowing paragraph, cuts named in prose; hosted prices.
 tags: [model-card, ltx, lightricks, local, open-weights, audio]
 last_checked: 2026-12-22
-sources: ["https://huggingface.co/Lightricks/LTX-2.5", "https://raw.githubusercontent.com/Lightricks/LTX-2/main/LICENSE-2_x", "https://docs.ltx.io/open-source-model/usage-guides/prompting-guide", "https://docs.ltx.io/open-source-model/usage-guides/text-to-video", "https://docs.ltx.io/models/ltx-2-5", "https://docs.ltx.io/pricing"]
+sources: ["https://huggingface.co/Lightricks/LTX-2.5 (files)", "https://raw.githubusercontent.com/Lightricks/LTX-2/main/LICENSE-2_x (licence)", "https://docs.ltx.io/open-source-model/getting-started/system-requirements (VRAM)", "https://docs.ltx.io/open-source-model/usage-guides/prompting-guide (prompt rules)", "https://docs.ltx.io/open-source-model/usage-guides/text-to-video (stages)", "https://docs.ltx.io/models/ltx-2-5 (hosted length)", "https://docs.ltx.io/pricing (prices)"]
 model: ltx2
 vendor: Lightricks
 version: "2.5"
@@ -17,7 +17,7 @@ volatile_claims: ["LTX-2.5 (2026-07-23) is current", "paid licence from 10 milli
 ## Numbers
 
 - `Lightricks/LTX-2.5`, 2026-07-23, still the current version.
-- Licence (LTX-2.x Community License, amended 2026-11-11): commercial use is free while your whole group of companies earns under 10,000,000 USD a year; from there it needs a paid licence. Lightricks claims no rights in the films. You must say that the film is machine generated and leave the watermark and provenance functions on. A LoRA trained on it falls under the same licence.
+- Licence (LTX-2.x Community License, amended 2026-11-11): commercial use is free while your whole group of companies earns under 10,000,000 USD a year; from there it needs a paid licence. Lightricks claims no rights in the films. You must say that the film is machine generated and leave the watermark and provenance functions on. A LoRA trained on it falls under the same licence, also for whoever you give it to.
 - Frames 8n+1 (97 = 4 s at 24 fps); width and height multiples of 32; 24 fps (25, 30 allowed). Base 768x512, upscaled 2x. Joint audio. The maker's minimum is 32 GB of VRAM; the `int8-convrot` files need less and run in ComfyUI only.
 - A start picture goes in at strength 0.7 in stage 1 and 1.0 in stage 2. The first-and-last-frame template has one stage: its clip stays at base size.
 - Hosted: `ltx-2-5-fast` 6 to 20 s at 720p and 1080p, 6 to 10 s above; `ltx-2-5-pro` 6 to 10 s. USD per second at 720p, 1080p, 1440p, 4K: fast 0.09, 0.13, 0.19, 0.30; pro 0.12, 0.17, 0.25, 0.39. The local ceiling is unverified, so cards stop at 20 s.
