@@ -69,3 +69,19 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Evidence: 9 takes, 7 heard by Whisper; the chorus of 19 throats plus sub alone transcribed "What. Am. I."; in the mix "What. You. I." at +7 dB, nothing at +2 dB (field lesson: the final mix of a 45 s battle short), 2026-10-13
 - Scope: skill
 - Status: new · helpful 1 · harmful 0 · last_confirmed 2026-10-13
+
+### L-009 · 2026-12-22 · `pack-licence-lists-go-stale`: take a licence from the model's own page, never from a tool's list
+- Trigger: 2026-12-22, a refresh: version 0.6.41 had named OmniVoice as free for commercial use, from the per-engine list in a ComfyUI pack's LICENSE file. The model's card says that the weights are CC BY-NC; they had been Apache-2.0 until 2026-07-03, and the pack never noticed
+- Hypothesis: a pack writes its list once, when it adds an engine; makers change licences later, and the code's licence is mistaken for that of the weights
+- Rule: open the model's own card and licence file, read the line about the weights and not the one about the code, and write down the date. A pack's list only says where to look
+- Evidence: R-20261222-5, C-20261222-5 (references/voice-engines.md, references/comfyui-voice.md)
+- Scope: skill
+- Status: new · helpful 1 · harmful 0 · last_confirmed 2026-12-22
+
+### L-010 · 2026-12-22 · `table-groups-from-the-markup`: a paper's table groups are in its colours, not in the order of its rows
+- Trigger: 2026-12-22, reading a benchmark as plain text: MiniMax-H3 stood below two systems that generate a whole scene, so a draft said that its voices drift "inside one scene". The row colours in the HTML put it with the systems that make every line on its own from a description
+- Hypothesis: text extraction drops the colours that the caption explains, and the order of the rows looks like an answer
+- Rule: when a caption or the text explains colours, marks or groups, read them from the page's markup (or a picture of the table) before writing what a number means
+- Evidence: R-20261222-4 (row colours of tables 2 and 3 in arXiv 2610.31796)
+- Scope: skill
+- Status: new · helpful 1 · harmful 0 · last_confirmed 2026-12-22

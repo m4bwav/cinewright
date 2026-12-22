@@ -12,16 +12,33 @@
   },
   "protocol": "plugin",
   "source": null,
-  "topic": "Consistent character voices for AI video: voice sheets, voice design and cloning (open and hosted TTS), reference clips from generated takes, voice conversion, video-model voices and lip-sync, measuring drift, rights and consent; local routes through ComfyUI and Ollama",
+  "topic": "Consistent character voices for AI video: voice sheets, voice design and cloning (open and hosted TTS), reference clips from generated takes, voice conversion, voice samples for video models, video made to a finished voice track, lip-sync, measuring drift, rights and consent; local routes through ComfyUI and Ollama",
   "tier": "fast",
-  "interval_days": 14,
+  "interval_days": 7.0,
   "last_checked": "2026-12-22",
-  "next_due": "2026-10-21",
+  "next_due": null,
   "verify_at_use": true,
   "volatile_claims": [
     {
       "claim": "each reference entry's volatile_claims (frontmatter); re-check the entry in use",
       "checked": "2026-12-22"
+    },
+    {
+      "claim": "LTX-2.5, Muse Video 2 and HappyWan make a picture to a finished voice track (entry picture-to-voice)",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "a voice sample is taken by Kling 3.0 and 4.0, Muse Video 2, Seedance 2.5 and 2.6, HappyWan, MiniMax H3; not by Veo 3.1 and Gemini Omni",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "Eleven v4 is ElevenLabs' newest model; Qwen3-TTS (Apache-2.0) is the open default",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "licence per speech engine, read on the model's own page (entry voice-engines)",
+      "checked": "2026-12-22",
+      "recheck_days": 30
     }
   ],
   "contradiction": null,
@@ -44,12 +61,18 @@
       "m": 0.6,
       "interval_after": null,
       "note": "R-20261222-1: volatile claims of every entry re-checked before use, no full refresh; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.6,
+      "interval_after": null,
+      "note": "R-20261222-2..6: full refresh, all four tracks; picture made to a finished voice track (LTX-2.5, Muse Video 2), five video models take a voice sample, identity by comparison, OmniVoice corrected to CC BY-NC; built on the claims check of the same day (R-20261222-1); cost: searches 3 · fetches about 185 · tool calls about 105"
     }
   ],
   "counts": {
     "learnings": 3,
     "changes": 1,
-    "research": 1,
+    "research": 2,
     "tests": 1
   },
   "consolidate_every": 25,
