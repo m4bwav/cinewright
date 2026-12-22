@@ -39,6 +39,7 @@ volatile_claims: ["IDs dreamina-seedance-2-5-260628 and dreamina-seedance-2-6-26
 - A first or last frame set by `role` locks the aspect ratio and excludes other references. Named in the prompt (`Image 1 is the first frame`) it goes with other references but is matched loosely.
 - Editing: `ratio` adaptive, `duration` -1, a source of 4-30 s, and a plain verb (add, remove, replace). Extending: `ratio` adaptive, mov in and out.
 - A clay-model video works as a motion and camera reference.
+- An edit that keeps missing a look: `kb show worked-examples`.
 
 ## Pitfalls
 

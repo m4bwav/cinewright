@@ -64,6 +64,14 @@ Best sources: makers' model, price and deprecation pages, then their prompt guid
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-9 · 2026-12-22 · Practice: worked examples in the prompt of hosted video models
+- Summary: "Video models are in-context learners" (Google DeepMind, 2026-11-29) gives unmodified Omni 1.1 Flash and Seedance 2.5 finished examples beside a full text rule. On a colour change Omni cannot do from text, one example cut the error in 31 of 32 layouts on stills and, by our count of its Table 1, in 21 of 32 on one-second video: all 12 edit layouts gained, and 8 of the 9 that ended worse with four examples than with none asked the model to fill a blank region. Examples also made best-of-N sampling pay more, with the pick made against the true answer, so that is an upper bound.
+- Limits: written by the maker of one of the two models; we found no control with a wrong or unrelated example, so part of the gain may come from any extra picture; no intervals in Table 1; Omni 1.2 not tested.
+- Track: practice
+- Sources: https://arxiv.org/abs/2611.40122, https://video-in-context-learning.github.io/
+- Magnitude: minor
+- Applied: references/worked-examples.md, a pointer in the Omni and Seedance cards
+
 ### R-20261222-8 · 2026-12-22 · Testing: the wrong mouth speaks, and sounds miss the action
 - Summary: HAVABench (2026-12-15; 20 measures, 1,328 prompts, older versions) scores each voice belonging to the right visible person at best 58.3 of 100 (Seedance 2.0), then Wan 2.7 41.7, Veo 3.1 Fast 25.0, LTX-2.3 9.4. Sounds that match the action reach 16.7 at best. All measures together: Seedance 2.0 79.2, Veo 3.1 Fast 73.3, Wan 2.7 60.4, LTX-2.3 40.5. The hosted models ran on small sets, and the automatic judge agreed with people on 43 of 80 items, so only the direction counts. To watch: CineDive (arXiv 2612.23824), several shots from references.
 - Track: testing

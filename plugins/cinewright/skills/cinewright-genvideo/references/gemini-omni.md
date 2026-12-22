@@ -27,7 +27,7 @@ volatile_claims: ["gemini-omni-1.2-flash stable since 2026-11-05; Vertex retirem
 - It cuts between shots by default: one shot starts `In a single continuous shot.` (compiler does it).
 - Several shots: unpadded timecodes `[0-3s] ...` (`compile --sequence`).
 - Sound: `Sound design: ...`. Exclusions as plain sentences, never a field.
-- Edits: short prompt plus `Keep everything else the same.`
+- Edits: short prompt plus `Keep everything else the same.` A look words miss: `kb show worked-examples`.
 - Refs: `<IMAGE_REF_0>`, `<FIRST_FRAME>` and the other control tags are deprecated; say in words what each input is. The compiler writes `(shown in reference image N)`, its own wording after Google's "the character shown in the reference image".
 
 ## Pitfalls
