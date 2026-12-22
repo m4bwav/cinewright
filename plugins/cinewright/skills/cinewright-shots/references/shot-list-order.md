@@ -4,7 +4,7 @@ slug: shot-list-order
 summary: The shot list is the cards; slate letters, cut order versus writing order, how beats map to shots, grouping shots into generations, and which shot to render first.
 tags: [shots, shot-list, slate, order, generations]
 last_checked: 2026-12-22
-sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristiano, The Storyboard Design Course, 2007", "https://en.wikipedia.org/wiki/Shot_list", "Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Scott McCloud, Understanding Comics, 1993, pp. 70-76", "https://kling.ai/document-api/guides/capability-map/video.md", "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md", "https://www.alibabacloud.com/help/en/model-studio/happywan-guide", "https://dev.meta.ai/docs/muse-video.md"]
+sources: ["Steven D. Katz, Film Directing Shot by Shot, 1991", "Giuseppe Cristiano, The Storyboard Design Course, 2007", "https://en.wikipedia.org/wiki/Clapperboard (scene number plus letter)", "Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Scott McCloud, Understanding Comics, 1993, pp. 70-76", "https://kling.ai/document-api/guides/capability-map/video.md", "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md", "https://www.alibabacloud.com/help/en/model-studio/happywan-guide", "https://dev.meta.ai/docs/muse-video.md"]
 ---
 
 # Shot list and order

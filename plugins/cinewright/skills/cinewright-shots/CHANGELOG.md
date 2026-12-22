@@ -8,6 +8,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 - because: R-20261222-1
 - files: references/shot-list-order.md, RESEARCH.md (Current understanding)
 - A generation may be 30 to 60 s long now, so a scene can fit into one. The entry adds when not to fill it.
+- One source of the entry was a Wikipedia page that does not exist ("Shot list"). The scene number plus letter now cites the article Clapperboard, which describes it.
 
 ### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
 - because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)

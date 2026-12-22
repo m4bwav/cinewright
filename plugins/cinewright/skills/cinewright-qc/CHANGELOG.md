@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-4 · 2026-12-22 · review-passes: a source that is gone is marked (0.6.42)
+- because: a check of every web address in the repository; Frame.io's comment guide no longer answers
+- files: references/review-passes.md (sources)
+
 ### C-20261222-3 · 2026-12-22 · Failure row on wrong angles names H3's country limits (0.6.42)
 - because: cinewright-genvideo's reading of the MiniMax H3 licence (clauses quoted in its RESEARCH.md)
 - files: references/failures-framing.md (from shared/vocab)

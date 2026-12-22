@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-1 · 2026-12-22 · camera-moves: one source replaced (0.6.42)
+- because: a check of every web address in the repository; Wikipedia has no page "Camera movement"
+- files: references/camera-moves.md (from shared/vocab; also in analyze, genvideo, qc and shots)
+- The article Cinematic techniques describes the same moves. The rules did not change.
+
 ### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
 - because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
 - files: references/held-stills.md (new, from shared/vocab), needs.json
