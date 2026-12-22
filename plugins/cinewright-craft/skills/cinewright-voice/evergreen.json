@@ -70,10 +70,10 @@
     }
   ],
   "counts": {
-    "learnings": 3,
-    "changes": 1,
-    "research": 2,
-    "tests": 1
+    "learnings": 10,
+    "changes": 12,
+    "research": 8,
+    "tests": 2
   },
   "consolidate_every": 25,
   "tests": {

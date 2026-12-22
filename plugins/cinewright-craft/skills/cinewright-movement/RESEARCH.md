@@ -46,6 +46,13 @@ Best sources (primary first): Thomas and Johnston, The Illusion of Life; William
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · Tooling: the clay-to-render adapter is real
+- Summary: LTX-2.5's Layout-to-Render adapter, unverified here since 2026-11-09, is in the maker's documentation and has had a page on Hugging Face since 2026-09-22 (the files open once you accept the terms). It turns clay renders and playblasts into a finished look and copies the motion it is given. Its use is described in cinewright-sets, entry `layout-to-render`. Not run here.
+- Track: tooling
+- Sources: https://docs.ltx.io/open-source-model/integration-tools/ic-lo-ra-adapters, https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render
+- Magnitude: 0.2
+- Applied: C-20261222-1
+
 ### R-20261109-1 · 2026-11-09 · Subject: blockout as H3 reference video
 - Summary: H3 Ref2VA with a clay/RGB blockout as reference video (1xjr2ia studio, 1xkoos6 biplane) vs Fun Union control: untested, GPU test in technique-harvest posts/1xjr2ia.md. LTX-2.5 Layout-to-Render IC-LoRA: unverified on that day, seen only in comfyui-motion-previs-studio (MIT); its maker's page confirms it, see R-20261222-1.
 - Track: practice, tooling

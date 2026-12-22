@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-1 · 2026-12-22 · Long takes: generated clips can last 30 to 60 s (0.6.42)
+- because: R-20261222-1
+- files: references/time-pressure.md
+
 ### C-20261121-1 · 2026-11-21 · Dread line, long-beat holds, seconds after the action (0.6.30)
 - because: book harvest round 7 (track 64)
 - files: references/reaction-timing.md (pacing.md is at its token budget)

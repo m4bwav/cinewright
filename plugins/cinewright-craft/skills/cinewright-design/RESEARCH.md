@@ -46,6 +46,13 @@ Best sources (primary first): LoBrutto, The Filmmaker's Guide to Production Desi
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261222-1 · 2026-12-22 · The image model's licence covers the sheet, and the film made from it
+- Summary: read on the models' own pages. Apache-2.0: Qwen-Image-2512, Qwen-Image-Edit-2511, FLUX.2 klein 4B. Research or non-commercial only: Qwen-Image-2.1, FLUX.2 klein 9B. MiniMax H3 Image (November 2026) takes up to 16 pictures in one call; its licence bars the USA, the EU, the UK and South Korea without a permit, results included. A LoRA trained on MiniMax H3 is a derivative under H3's licence and carries the same limits.
+- Track: subject
+- Sources: https://huggingface.co/Qwen/Qwen-Image-2.1/raw/main/LICENSE, https://huggingface.co/Qwen/Qwen-Image-2512, https://huggingface.co/Qwen/Qwen-Image-Edit-2511, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B, https://huggingface.co/MiniMaxAI/MiniMax-H3-Image, https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+- Magnitude: 0.3
+- Applied: C-20261222-1
+
 ### R-20261214-1 · 2026-12-14 · Ageing one character across a series (r/aifilmmaking thread)
 - Summary: makers keep one person across ages by designing one anchor age (usually the adult) and making the others from it, by fixed features and one permanent mark in every prompt, by approving all ages side by side in the same view and light, and by a habit matched across the time cut. The poster's chained route (each age from the nearest one) drifted until the teenager read as a sister; one reply named the chain as the cause. New entry age-stages. Practitioners' reports, unmeasured; no render run.
 - Track: practice

@@ -8,7 +8,7 @@ Topic: Shot design for AI video: blocking, coverage, shot lists, framing and gro
 
 - Settled (craft): coverage, blocking, the 30-degree rule and framing conventions (Arijon 1976; Katz 1991; Block 2008; Mascelli 1965).
 - Settled (AI-specific): each take costs a generation, so coverage is a cut plan with one escape shot per scene, not every angle; seams belong at changes of place or camera side (field lesson 011).
-- Moving: multi-shot generation (Kling 3.0, Seedance 2.5, Veo timestamps) lets one generation hold a shot and its reverse; the longest take per model is on its card.
+- Moving: multi-shot generation (Kling, Seedance, Muse Video 2, HappyWan, PixVerse V7, Veo timestamps) lets one generation hold a shot and its reverse. The longest take grew from 15 s to 30, 45 or 60 s during 2026 (R-20261222-1); the model card has the number.
 - Unverified: platform button areas on 9:16 frames vary by app; the OTS drift claim comes from general reports, not a test here.
 
 ## Open questions
@@ -45,6 +45,13 @@ Best sources (primary first): Arijon, Grammar of the Film Language; Katz, Film D
 ## Findings log
 
 Newest first. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · Longest single generation per model, December 2026
+- Summary: 8 s Veo 3.1; 15 s Kling 3.0, Gemini Omni 1.2, MiniMax H3; 30 s Kling 4.0, Seedance 2.5 and 2.6, Muse Video 2; 45 s HappyWan and Kling 4.5 Preview; 60 s PixVerse V7. The entry had stopped at 15 s. Meta advises about 10 s for the best quality, and one steady action when a take must be long.
+- Track: subject
+- Sources: https://kling.ai/document-api/guides/capability-map/video.md, https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md, https://www.alibabacloud.com/help/en/model-studio/happywan-guide, https://dev.meta.ai/docs/muse-video.md, the model cards of cinewright-genvideo
+- Magnitude: 0.3
+- Applied: C-20261222-1
 
 ### R-20261114-1 · 2026-11-14 · No theme staging, odd practical action, caused look-backs (Sculpting in Time)
 - Summary: New entry; also covers the script action-line rule (performance-words was at its token budget). Book rules, unverified.

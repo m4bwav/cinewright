@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-1 · 2026-12-22 · Shot list: longest generation per model brought up to date (0.6.42)
+- because: R-20261222-1
+- files: references/shot-list-order.md, RESEARCH.md (Current understanding)
+- A generation may be 30 to 60 s long now, so a scene can fit into one. The entry adds when not to fill it.
+
 ### C-20261128-1 · 2026-11-28 · held-stills: nothing mid-motion in held stills; chains change place by widening or a centred opening (0.6.32)
 - because: harvest kevintngo-zoom1 (an endless painted zoom; ideas only, no licence)
 - files: references/held-stills.md (new, from shared/vocab), needs.json

@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-1 · 2026-12-22 · Previs points to the clay adapter; H3's country limits in fight previs (0.6.42)
+- because: R-20261222-1; cinewright-genvideo's reading of the MiniMax H3 licence
+- files: references/previs-animation.md, references/fight-previs.md, RESEARCH.md (the unverified note of 2026-11-09 is settled)
+
 ### C-20261121-1 · 2026-11-21 · Walk weight, timing ladder, hide contact in the cut (0.6.30)
 - because: book harvest round 7 (track 64)
 - files: references/weight-and-contact.md
