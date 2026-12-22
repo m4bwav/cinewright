@@ -12,13 +12,11 @@ Per cue: OK; CUT (0.3 s or more of its speech is not heard at its head, tail or 
 recording also plays where no cue asks for it); MOVED (it plays, but not at its cue); MISSING (not found: absent
 or buried); MASKED (found, but the bed is too loud there to say whether it is whole). Exit 1 unless all are OK.
 
-How far to trust it: a repeat, a missing line or a cut in the recording you listed is reliable. MASKED is a hint
-to listen. It cannot see another take of the same words, a line changed by heavy effects or a changed pitch, or
-whether a line is easy to understand.
+Trust: a cut, repeat or gap in a recording you listed is reliable; MASKED is a hint to listen. It cannot see another
+take of the same words, a line under heavy effects, a stray fragment under about 0.4 s, or how clear a line is.
 
-The question (each declared line once and whole in the delivered sound) comes from OrkasVideoStudio's delivery
-check (MIT, (c) 2026 Orkas). The method here is different and written fresh: a matched filter finds the plays, and
-the line's own gain in the mix, window by window, says which words are there.
+The question comes from OrkasVideoStudio's delivery check (MIT, (c) 2026 Orkas); the method is new: a matched filter
+finds the plays, and the line's own gain in the mix, window by window, says which words are there.
 """
 # harvestwright: ishandutta2007-awesome-video-gen https://github.com/ishandutta2007/Awesome-Video-Gen tier - 2026-12-22
 import argparse
@@ -28,7 +26,7 @@ import math
 import subprocess
 import sys
 import tempfile
-from itertools import accumulate
+from itertools import accumulate, groupby
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -54,8 +52,8 @@ def matched(mix_file, piece, tmp):
     rev = tmp / "piece.f32"
     rev.write_bytes(array.array("f", reversed(piece)).tobytes())
     raw = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i"]
-    r = subprocess.run([need_tool("ffmpeg"), "-v", "error"] + raw + [str(mix_file)] + raw + [str(rev), "-filter_complex",
-                       "[0:a][1:a]afir", "-f", "f32le", "-"], capture_output=True)
+    r = subprocess.run([need_tool("ffmpeg"), "-v", "error", *raw, str(mix_file), *raw, str(rev),
+                        "-filter_complex", "[0:a][1:a]afir", "-f", "f32le", "-"], capture_output=True)
     if r.returncode != 0:
         raise SystemExit("ffmpeg afir failed: %s" % r.stderr.decode("utf-8", "replace").strip()[-400:])
     out = array.array("f")
@@ -99,17 +97,17 @@ def starts(mix, energy, mix_file, line, tmp):
                 found.append((corr, k - at))
     found.sort(reverse=True)
     kept = []
-    for corr, k in found:
-        if all(abs(k - o) > SAME * RATE for _, o in kept):
-            kept.append((corr, k))
+    for _, k in found:
+        if all(abs(k - o) > SAME * RATE for o in kept):
+            kept.append(k)
     return kept
 
 
 def windows(line):
     """Start samples of the line's speech windows."""
-    w, h = int(WIN * RATE), int(HOP * RATE)
-    e = [(i, dot(line[i:i + w], line[i:i + w]) / w) for i in range(0, max(1, len(line) - w + 1), h)]
-    loud = sorted(x for _, x in e)[int(len(e) * 0.9)] if e else 0.0
+    w = int(WIN * RATE)
+    e = [(i, dot(line[i:i + w], line[i:i + w]) / w) for i in range(0, max(1, len(line) - w + 1), int(HOP * RATE))]
+    loud = sorted(x for _, x in e)[int(len(e) * 0.9)]
     return [i for i, x in e if x > 1e-9 and x > loud * 10 ** (-SPEECH_DROP / 10)]
 
 
@@ -127,15 +125,11 @@ def play(mix, line, speech, k):
         gains.append((g, math.sqrt(20.0 * rest / (len(a) * p))))  # its error, taking 20 samples as one free one
     near = [sorted(g for g, _ in gains[max(0, j - 1):j + 2]) for j in range(len(gains))]
     smooth = [g[len(g) // 2] for g in near]
-    level = max(smooth) if smooth else 0.0
-    if level <= 0:
+    if max(smooth) <= 0:
         return [0] * len(speech)
-    level = sorted(g for g in smooth if g >= level / 2)
-    level = level[len(level) // 2]
-    marks = []
-    for g, (_, err) in zip(smooth, gains):
-        marks.append(1 if g >= HEARD * level else None if err > HEARD * level else 0)
-    return marks
+    level = sorted(g for g in smooth if g >= max(smooth) / 2)
+    floor = HEARD * level[len(level) // 2]
+    return [1 if g >= floor else None if err > floor else 0 for g, (_, err) in zip(smooth, gains)]
 
 
 def likeness(mix, line, speech, k, marks):
@@ -150,31 +144,23 @@ def likeness(mix, line, speech, k, marks):
 
 def seconds(marks, speech, want):
     """Seconds of the line under the windows marked `want`, overlaps counted once."""
-    end, total = -1.0, 0.0
+    end, total = 0.0, 0.0
     for i, m in zip(speech, marks):
         if m == want:
-            a, b = i / RATE, i / RATE + WIN
-            total += b - max(a, end) if end > a else WIN
-            end = b
+            total += i / RATE + WIN - max(i / RATE, end)
+            end = i / RATE + WIN
     return total
 
 
 def holes(marks, speech):
     """(where, line second, length) for each stretch of speech not heard, long enough to matter."""
-    out, j = [], 0
-    hit = [n for n, m in enumerate(marks) if m == 1]
-    while j < len(marks):
-        if marks[j] != 0:
-            j += 1
-            continue
-        e = j
-        while e + 1 < len(marks) and marks[e + 1] == 0:
-            e += 1
-        length = seconds(marks[j:e + 1], speech[j:e + 1], 0)
-        if length >= HOLE:
-            where = "tail" if hit and j > hit[-1] else "head" if hit and e < hit[0] else "inside"
-            out.append((where, round(speech[j] / RATE, 2), round(length, 2)))
-        j = e + 1
+    out, hit = [], [n for n, m in enumerate(marks) if m == 1]
+    for mark, run in groupby(range(len(marks)), key=lambda n: marks[n]):
+        run = list(run)
+        length = seconds([0] * len(run), [speech[n] for n in run], 0)
+        if mark == 0 and length >= HOLE:
+            where = "tail" if run[0] > hit[-1] else "head" if run[-1] < hit[0] else "inside"
+            out.append((where, speech[run[0]] / RATE, length))
     return out
 
 
@@ -182,7 +168,7 @@ def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
     cues = sorted(cues, key=lambda c: float(c["start"]))
     mix = pcm(mix_path, RATE, EDGE)
     if not mix:
-        raise SystemExit("%s: no sound could be read" % mix_path)
+        raise SystemExit("%s: no such file, or no sound in it" % mix_path)
     pad = int(PIECE * RATE)
     mix = [0.0] * pad + mix + [0.0] * pad
     energy = [0.0] + list(accumulate(x * x for x in mix))
@@ -201,11 +187,11 @@ def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
                     line = pcm(c["file"], RATE, ("atempo=%.4f," % r if r > 1.0005 else "") + EDGE)
                     speech = windows(line) if line else []
                     plays, faint = [], []
-                    for corr, k in (starts(mix, energy, mix_file, line, tmp) if speech else []):
+                    for k in (starts(mix, energy, mix_file, line, tmp) if speech else []):
                         marks = play(mix, line, speech, k)
                         heard, masked = seconds(marks, speech, 1), seconds(marks, speech, None)
                         real = heard >= masked and likeness(mix, line, speech, k, marks) >= ALIKE and heard >= min(MIN_PLAY, 0.6 * seconds([1] * len(speech), speech, 1))
-                        (plays if real else faint).append({"at": (k - pad) / RATE, "corr": corr, "heard": heard, "marks": marks})
+                        (plays if real else faint).append({"at": (k - pad) / RATE, "heard": heard, "marks": marks})
                     known[key] = {"rate": r, "speech": speech, "plays": plays, "faint": faint}
                 k = known[key]
                 if best is None or sum(p["heard"] for p in k["plays"]) > sum(p["heard"] for p in best["plays"]):
@@ -255,23 +241,18 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not (math.isfinite(a.late) and a.late > 0 and math.isfinite(a.max_rate) and a.max_rate >= 1):
         ap.error("--late must be above 0 and --max-rate at least 1")
-    if not Path(a.mix).is_file():
-        raise SystemExit("%s: no such file" % a.mix)
     cues = json.loads(Path(a.cues).read_text(encoding="utf-8"))
-    if not isinstance(cues, list) or not cues or not all(isinstance(c, dict) and c.get("file") and c.get("start") is not None for c in cues):
-        raise SystemExit("%s: need a non-empty list of {\"start\", \"file\"} cues" % a.cues)
+    try:
+        ok = bool(cues) and all(c["file"] and 0 <= float(c["start"]) < math.inf for c in cues)
+    except (TypeError, ValueError, KeyError):
+        ok = False
+    if not ok:
+        raise SystemExit("%s: need a non-empty list of cues, each with a file and a start of 0 or more seconds" % a.cues)
     for c in cues:
-        try:
-            ok = math.isfinite(float(c["start"])) and float(c["start"]) >= 0
-        except (TypeError, ValueError):
-            ok = False
-        if not ok:
-            raise SystemExit("%s: a cue's start must be 0 or more seconds, not %r" % (a.cues, c["start"]))
         if not Path(c["file"]).is_file():
-            beside = Path(a.cues).resolve().parent / c["file"]
-            if not beside.is_file():
-                raise SystemExit("%s: no such file" % c["file"])
-            c["file"] = str(beside)
+            c["file"] = str(Path(a.cues).resolve().parent / c["file"])
+        if not Path(c["file"]).is_file():
+            raise SystemExit("%s: no such file" % c["file"])
     rows = check(a.mix, cues, a.runtime, a.max_rate, a.late)
     bad = [r for r in rows if r["verdict"] != "OK"]
     if a.json:

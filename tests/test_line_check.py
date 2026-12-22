@@ -34,9 +34,7 @@ def syllables(seed, seconds):
 
 def write(path, x):
     with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(RATE)
+        w.setparams((1, 2, RATE, 0, "NONE", ""))
         w.writeframes(b"".join(struct.pack("<h", max(-32767, min(32767, int(v * 32767)))) for v in x))
     return path
 
@@ -45,18 +43,15 @@ def write(path, x):
 class TestLineCheck(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls._tmp = tempfile.TemporaryDirectory()
-        cls.tmp = Path(cls._tmp.name)
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = Path(tmp.name)
         cls.lines = [syllables(s, 2.4) for s in (1, 2, 3)]
         cls.at = [0.5, 3.5, 6.5]
         cls.cues = [{"start": t, "file": "l%d.wav" % i, "text": "line %d" % i} for i, t in enumerate(cls.at)]
         for i, x in enumerate(cls.lines):
             write(cls.tmp / ("l%d.wav" % i), x)
         (cls.tmp / "cues.json").write_text(json.dumps(cls.cues), encoding="utf-8")
-
-    @classmethod
-    def tearDownClass(cls):
-        cls._tmp.cleanup()
 
     def mix(self, laid, bed=0.02, seconds=13.0):
         rnd = random.Random(9)
@@ -69,15 +64,13 @@ class TestLineCheck(unittest.TestCase):
                     out[k + i] += 0.7 * v
         return write(self.tmp / "mix.wav", out)
 
-    def run_tool(self, *args, code=None):
+    def run_tool(self, *args, code):
         r = subprocess.run([sys.executable, str(TOOL)] + [str(a) for a in args], capture_output=True, text=True, encoding="utf-8")
-        if code is not None:
-            self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+        self.assertEqual(r.returncode, code, r.stdout + r.stderr)
         return r
 
-    def verdicts(self, laid, code, bed=0.02, *extra):
-        r = self.run_tool(self.mix(laid, bed), self.tmp / "cues.json", "--json", *extra, code=code)
-        rows = json.loads(r.stdout)
+    def verdicts(self, laid, code, bed=0.02):
+        rows = json.loads(self.run_tool(self.mix(laid, bed), self.tmp / "cues.json", "--json", code=code).stdout)
         return [x["verdict"] for x in rows], rows
 
     def test_whole_lines_pass_over_a_loud_bed(self):
@@ -98,6 +91,8 @@ class TestLineCheck(unittest.TestCase):
             self.assertIn(note, rows[1]["note"])
 
     def test_a_recording_two_cues_ask_for_is_no_repeat(self):
+        (self.tmp / "one.json").write_text(json.dumps([{"start": 0, "file": "l0.wav"}]), encoding="utf-8")
+        self.run_tool(self.tmp / "l0.wav", self.tmp / "one.json", code=0)  # alone, it is not its own repeat
         cues = [{"start": 0.5, "file": "l0.wav"}, {"start": 6.5, "file": "l0.wav"}]
         (self.tmp / "twice.json").write_text(json.dumps(cues), encoding="utf-8")
         self.run_tool(self.mix([(self.lines[0], 0.5), (self.lines[0], 6.5)]), self.tmp / "twice.json", code=0)
@@ -115,18 +110,10 @@ class TestLineCheck(unittest.TestCase):
         rows = json.loads(self.run_tool(out, self.tmp / "fit.json", "--json", code=0).stdout)
         self.assertGreater(rows[0]["rate"], 1.2)
 
-    def test_a_line_alone_is_not_its_own_repeat(self):
-        (self.tmp / "one.json").write_text(json.dumps([{"start": 0, "file": "l0.wav"}]), encoding="utf-8")
-        self.run_tool(self.tmp / "l0.wav", self.tmp / "one.json", code=0)
-
     def test_bad_input_is_refused(self):
         mix = self.mix([(self.lines[0], 0.5)])
         for text in ("[]", "{}", '[{"start": 0, "file": null}]', '[{"start": -1, "file": "l0.wav"}]',
                      '[{"start": "NaN", "file": "l0.wav"}]', '[{"start": 0, "file": "gone.wav"}]'):
             (self.tmp / "bad.json").write_text(text, encoding="utf-8")
             self.assertNotIn("Traceback", self.run_tool(mix, self.tmp / "bad.json", code=1).stderr, text)
-        self.assertEqual(self.run_tool(mix, self.tmp / "cues.json", "--late", "nan").returncode, 2)
-
-
-if __name__ == "__main__":
-    unittest.main()
+        self.run_tool(mix, self.tmp / "cues.json", "--late", "nan", code=2)
