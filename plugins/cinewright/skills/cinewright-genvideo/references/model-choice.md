@@ -13,7 +13,7 @@ If the user already renders with a model, stay with it. Use this entry when ther
 
 ## Rules
 
-1. Rights first. MiniMax H3's open weights exclude the USA, the EU, the UK and South Korea unless MiniMax gives a permit ([h3-variants](h3-variants.md)). LTX-2.5 needs a paid licence from 10 million USD of yearly revenue. Hosted models refuse some material: famous people on Muse, uploaded real faces on Seedance, recognisable people on Omni.
+1. Rights first. MiniMax H3's open weights, and the films made with them, are barred from the USA, the EU, the UK and South Korea unless MiniMax gives a permit ([h3-variants](h3-variants.md)). LTX-2.5 needs a paid licence from 10 million USD of yearly revenue. Hosted models refuse some material: famous people on Muse, uploaded real faces on Seedance, recognisable people on Omni.
 2. No cost per take, or the material must stay on the machine: `minimax-h3` where its licence allows it, else `ltx2`.
 3. Otherwise hosted, and the default is `muse` at 720p: first from text on both boards, level with the best from a picture, USD 0.08 a second with sound, 20 reference pictures.
 4. Leave the default for a reason:

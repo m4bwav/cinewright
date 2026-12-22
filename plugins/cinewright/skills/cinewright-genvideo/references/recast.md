@@ -9,7 +9,7 @@ sources: ["r/StableDiffusion 1x9n0dl, H3 Recast (Bambushu, MIT), 2026-11", "Civi
 
 # Recast an existing clip (character swap)
 
-Untested here. H3 Recast (Bambushu, MIT) runs Ref2VA with NRDX's BFS character swap LoRA and swaps 1-3 people in one pass, keeping motion, set and the clip's audio. The tested alternative is Viggle Remake `swap` ([viggle-remake](viggle-remake.md)).
+Untested here. H3 Recast (Bambushu, MIT) runs Ref2VA with NRDX's BFS character swap LoRA and swaps 1-3 people in one pass, keeping motion, set and the clip's audio. MIT covers its code only: the H3 weights and the result keep H3's country limits ([h3-variants](h3-variants.md)). The tested alternative is Viggle Remake `swap` ([viggle-remake](viggle-remake.md)).
 
 ## Rules
 

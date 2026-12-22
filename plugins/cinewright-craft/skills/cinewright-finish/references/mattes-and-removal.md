@@ -26,7 +26,7 @@ Read from the makers' pages; none run here yet. Try one shot before a scene.
 - CorridorKey 2.0 (2026-10-13): an NVIDIA card with 4 GB up to 1440p or 6 GB for 4K. More memory gives longer windows and a steadier edge.
 - ReFrameVideo: 4 to 5 minutes for 5 s on a 24 GB card, with a 6-step speed-up LoRA.
 - Licences. CorridorKey: free, also for paid work; not to be sold or offered as a paid service; companies above 20 million USD a year buy seats. BEN3: MIT (the maker sells a better version). BiRefNet-V2: MIT, with Meta's DINOv3 licence for its backbone. RMBG-3.0: non-commercial.
-- The H3 add-ons carry MiniMax H3's licence, which does not cover users in the EU, the UK, South Korea or the USA. They apply to MiniMax first.
+- The H3 add-ons carry MiniMax H3's licence: without a permit from MiniMax they may not be used, nor the result shown, in the EU, the UK, South Korea or the USA (cinewright-genvideo, entry h3-variants).
 
 ## Verify
 

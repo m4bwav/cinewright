@@ -11,24 +11,23 @@ sources: ["kohya-ss musubi-tuner docs/minimax_h3.md, 2026-09-24", "Black Forest 
 
 ## Rules
 
-- Default to references (turnaround, prop sheet, set plate); they carry their light, so use candid scene-lit photos, not studio stills. One maker found a character LoRA "indistinguishable" from plain references in most shots.
+- Default to references (turnaround, prop sheet, set plate); they carry their light, so use candid scene-lit photos, not studio stills. One maker could not tell a character LoRA from plain references in most shots.
 - H3 RefMods (MiniMaxH3Mod 0.2.6): Full Reference ties native refs on identity (ArcFace 0.37 vs 0.36, 2 seeds), ~12% faster; Compressed loses the face (0.08). Audio refs clone no voice. Several characters: Fantastic H3 Prompt Builder (MIT) shows RefMod pictures to the text encoder; claims less bleed (unmeasured).
 - Train a LoRA when the subject recurs: a series, a character in more than 10 to 15 shots, a hero prop across films, text-only shots.
 - Train the image model first: a LoRA on the keyframe model fixes outfit and body once; the video model animates consistent stills.
 - Train on the base checkpoint, run on the distilled one. CFG-distilled video models break under plain LoRA training: use the trainer's adapter, guidance loss or teacher matching.
 - Captions: trigger word plus what changes (pose, angle, light, background); the trigger absorbs the fixed look. One costume per LoRA. Drop any image with a wrong detail: a LoRA learns mistakes too. Anything in over a third of the set becomes identity; check body proportions too (post 1x0imbp).
 - Captions decide what a costume change costs. Leave the clothes out and the trigger carries that one outfit; if the subject changes clothes, name the outfit in every caption and add a few images in other clothes.
-- Update a LoRA by warm-starting from its best checkpoint, not by retraining from zero: same rank, a new run name, about half the learning rate, 500 to 1,000 steps, and a third to a half of the old images mixed in with the new ones so the face does not drift (untested). In ai-toolkit: `network.pretrained_lora_path`; steps restart at 0; an old run name resumes that run.
+- Update a LoRA by warm-starting from its best checkpoint, not from zero: same rank, a new run name, about half the learning rate, 500 to 1,000 steps, and a third to a half of the old images mixed in with the new ones so the face does not drift (untested). In ai-toolkit: `network.pretrained_lora_path`; steps restart at 0; an old run name resumes that run.
 - A one-off outfit: edit the keyframe instead of training. A recurring costume worn by several characters: a small costume LoRA (rank 8, 300 to 600 steps), stacked under the character LoRA at 0.7 to 0.9 (untested; check the pair for face clashes).
 - No set LoRA for one film: a 2026-10-15 census found 0 location LoRAs among 830 for an open video model; the one room LoRA learned textures, not layout. Use a blockout, plates and one grid reference (cinewright-sets); train one only if references lose the room in over a third of cards on an A/B.
-- Video-model LoRAs come last, for what references cannot carry (a style, a gait, a vehicle's motion); train them from clips, ideally hosted. Combined strength with a turbo LoRA past about 1.5 can break motion.
+- Video-model LoRAs come last, for what references cannot carry (a style, a gait, a vehicle's motion); train them from clips, ideally hosted. Combined strength with a turbo LoRA past about 1.5 can break motion. A LoRA trained on H3 keeps H3's country limits (genvideo, h3-variants).
 
 ## Numbers
 
-- Dataset: 25 to 40 images at 1024 px for a character (5 to 8 face close-ups among them), 15 to 25 for a prop; vary pose, light, background.
+- Dataset: 25 to 40 images at 1024 px for a character (5 to 8 face close-ups), 15 to 25 for a prop; vary pose, light, background.
 - Image LoRA: rank 16 to 32, lr about 1e-4, 1,500 to 2,500 steps, sample every 250; the best is often at 750 to 1,500. A 4B model: 1 to 3 hours on a 12 to 16 GB card. A 6B model at 8-bit, 16 GB, 768 to 1024 px: 7.5 s a step, 5.3 h for 2,500 (field lesson, 2026-10-12). Stop once samples stop improving.
 - Video LoRA: 10 to 200 clips of 3 to 15 s; hosted about $0.005 a step ($10 for 2,000).
-- Strength test: 0, 0.6, 0.8, 1.0.
 
 ## Vocabulary
 

@@ -6,7 +6,7 @@ tags: [vocab, qc, failures, taxonomy, framing, composition]
 last_checked: 2026-10-22
 sources: ["Marcos Mateu-Mestre, Framed Ink, 2010, and Framed Ink 2, 2016", "Joseph V. Mascelli, The Five C's of Cinematography, 1965", "Richard Garvey-Williams, Mastering Composition, 2014", "Andrey Tarkovsky, Sculpting in Time, 1986 (readable-device; paraphrased)"]
 ---
-<!-- copied from shared/vocab/failures-framing.md sha256:d0e26854bbd92afef257f592764ad45199cc1f8a87cd05ea17d9dae376d22794; edit the source -->
+<!-- copied from shared/vocab/failures-framing.md sha256:4400f62a493badbe8654aff9870e0db18e0b0783b95ca1d924397927295484aa; edit the source -->
 
 # Failure codes, framing and composition
 
@@ -29,5 +29,5 @@ Rungs and checks as in `failures-picture`. The eye jumping across a cut is `atte
 ## Rules
 
 - Composition faults are the cheapest to prevent in the card: margins, a described background, the horizon third and the foreground named first.
-- A kept take at the wrong angle: re-camera it rather than reroll. MiniMax H3 REF2VA with the CrossView-Warp LoRA (0.8, trigger `crossview`; node cseti007/ComfyUI-CrossViewWarp) held the face at az 20 (measured 19 deg). Keep az at or under 30, use 8 steps with a DMD-style turbo LoRA (a 4-step turbo copied the source); above 30 the angle falls short and the background is reinvented. Tested 2026-11-10.
+- A kept take at the wrong angle: re-camera it rather than reroll. MiniMax H3 REF2VA with the CrossView-Warp LoRA (0.8, trigger `crossview`; node cseti007/ComfyUI-CrossViewWarp) held the face at az 20 (measured 19 deg). Keep az at or under 30, use 8 steps with a DMD-style turbo LoRA (a 4-step turbo copied the source); above 30 the angle falls short and the background is reinvented. Tested 2026-11-10. H3's open weights are barred in the USA, the EU, the UK and South Korea without a permit (cinewright-genvideo, entry h3-variants).
 - Log the code (`takes log --fix`) as for the picture codes; a framing fault that survives two rerolls goes to the crop or the grade (rung 7) before a re-plan.

@@ -57,7 +57,7 @@ $ python scripts/cine.py compile examples/three-shot --model minimax-h3 --sequen
 
 - [compiled/veo/](compiled/veo/): one prompt and one settings file per card. 1A runs 6 s, 1B and 1C 4 s each.
 - [compiled/veo-sequence/](compiled/veo-sequence/): 1B and 1C in one 8 s generation with `[00:00-00:04]` and `[00:04-00:08]` blocks.
-- [compiled/minimax-h3-sequence/](compiled/minimax-h3-sequence/): all three shots in one 14.4 s local generation, as rendered in S2. It is 377 words against H3's 300-word guide (the S2 take at 336 words rendered well); the compiler warns, and the words cut first would be action or context, never identity or prop strings.
+- [compiled/minimax-h3-sequence/](compiled/minimax-h3-sequence/): all three shots in one 14.4 s local generation, as rendered in S2. It is 377 words against H3's 300-word guide (the S2 take at 336 words rendered well); the compiler warns, and the words cut first would be action or context, never identity or prop strings. Before you render or show anything made with H3's open weights, read which countries its licence leaves out: [h3-variants](../../plugins/cinewright/skills/cinewright-genvideo/references/h3-variants.md).
 
 Each prompt holds its cast's identity strings and the held prop's description word for word, the fixed eyeline phrases, and the same look string.
 
