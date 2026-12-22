@@ -110,3 +110,17 @@ Newest first. `Track` is subject, tooling, practice, or testing.
 - Sources: https://arxiv.org/abs/2612.16083
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
+
+### R-20261221-1 · 2026-12-21 · Directions for a dubbed or voiced line: scene, delivery, then how the feeling moves inside the line
+- Summary: PromptDub writes director notes for a text-to-speech model from the original clip: a vision model describes the scene and the character's state, an audio model describes the delivery, and a language model merges both into one global mood plus the change within the line. Listeners preferred it in 91% of blind comparisons over expressive speech baselines, and emotion similarity rose from 0.87 to 0.90. For a voice brief: give the scene, the delivery, and where in the line the feeling turns, not one emotion word. Self-reported; no code used here.
+- Track: subject
+- Sources: https://arxiv.org/abs/2612.29967
+- Magnitude: minor
+- Applied: none (kept as a note)
+
+### R-20261221-2 · 2026-12-21 · ComfyUI-SYSTMS-Pose: face and body rigs driven by audio or video
+- Summary: Nodes that build pose and face control for Wan VACE from Sapiens2. Not tried: it needs Sapiens2 weights and Wan 2.1 VACE, and the local route here is MiniMax H3, which takes neither. Look again if a shot needs lip-synced control on Wan.
+- Track: subject
+- Sources: https://github.com/systms-ai/ComfyUI-SYSTMS-Pose
+- Magnitude: minor
+- Applied: none (kept as a note)
