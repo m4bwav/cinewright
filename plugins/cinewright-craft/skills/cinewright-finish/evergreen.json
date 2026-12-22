@@ -13,13 +13,38 @@
   "source": null,
   "topic": "Color grading and VFX finishing for AI video: grade order, color spaces and delivery, crop to the film's frame, day for night, crowd multiplication, compositing and cleanup, upscale and interpolation",
   "tier": "moderate",
-  "interval_days": 30,
-  "last_checked": "2026-10-04",
-  "next_due": "2026-11-03",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-03",
   "verify_at_use": false,
-  "volatile_claims": [],
+  "volatile_claims": [
+    {
+      "claim": "LTX-2.5 finishing adapters, their frame limits and the hosted prices per second (entry finishing-models)",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "Runway Ruby states that it keeps the source's pixels when it converts SDR to HDR",
+      "checked": "2026-12-22"
+    },
+    {
+      "claim": "SeedVR2's ComfyUI node is maintained; newer open upscalers are Kandinsky VSR 2.0, SparkVSR, FlashVSR+ and two for MiniMax H3",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    },
+    {
+      "claim": "CorridorKey 2.0, BEN3 and the MiniMax H3 removal add-ons: limits and licences (entry mattes-and-removal)",
+      "checked": "2026-12-22",
+      "recheck_days": 60
+    }
+  ],
   "contradiction": null,
-  "events": [],
+  "events": [
+    {
+      "date": "2027-01-01",
+      "label": "hosted LTX HDR price doubles",
+      "settle_days": 2.0
+    }
+  ],
   "streak": {
     "quiet": 0,
     "pinned_min": 0,
@@ -32,12 +57,18 @@
       "m": null,
       "interval_after": 30,
       "note": "created"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.5,
+      "interval_after": 20.0,
+      "note": "R-20261222-1..5: LTX-2.5 finishing adapters, keyer and removal tools, newer upscalers, wear from repeated edits; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
     }
   ],
   "counts": {
     "learnings": 2,
     "changes": 1,
-    "research": 1,
+    "research": 2,
     "tests": 4
   },
   "consolidate_every": 25,

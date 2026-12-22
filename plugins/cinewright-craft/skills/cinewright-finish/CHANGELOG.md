@@ -4,7 +4,27 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
-### C-20261204-1 · 2026-12-04 · delivery-color: HLG-from-SDR note
+### C-20261222-4 · 2026-12-22 · New entry mattes-and-removal; three newer upscalers (0.6.41)
+- because: R-20261222-5
+- files: references/mattes-and-removal.md (new), references/upscale-and-interpolation.md, references/finishing-models.md, references/compositing-and-cleanup.md, SKILL.md (description names keying, Step 2), evergreen.json (claims)
+- A green-screen keyer, background removers and two tools that take people or objects out of a shot, each with its limits and licence. The upscale entry lists newer models beside SeedVR2, which stays the default because it is the one measured here.
+
+### C-20261222-3 · 2026-12-22 · Repair the region, not the shot; keep generative passes few (0.6.41)
+- because: R-20261222-3
+- files: references/compositing-and-cleanup.md
+- Two rules on repairing a take: inpaint one bad region before re-rendering, and make all changes in one pass from the master.
+
+### C-20261222-2 · 2026-12-22 · Upscalers for faces and for 4K; where FILM lives now (0.6.41)
+- because: R-20261222-2
+- files: references/upscale-and-interpolation.md, references/vertical-to-wide.md
+- SeedVR2 stays the default. SparkVSR and FlashVSR+ are listed as untested options for a face it changes and for 4K without tiles. The wide-frame entry names the official adapter and its opposite prompt rule.
+
+### C-20261222-1 · 2026-12-22 · New entry finishing-models (0.6.41)
+- because: R-20261222-1
+- files: references/finishing-models.md (new), references/delivery-color.md, references/day-for-night.md, SKILL.md (description, Step 2), evals/evals.json (trigger-3), evergreen.json (claims, event)
+- One entry for models that do a single finishing job, with limits, prices and licence. The HDR rule now names what to do when HDR is demanded.
+
+### C-20261204-2 · 2026-12-04 · delivery-color: HLG-from-SDR note
 - because: technique harvest 2026-12-04, ms-hdr-video (limin112/min-skill hdr-video, MIT), verdict note; untested here
 - files: references/delivery-color.md (Rules, one line)
 
@@ -37,7 +57,7 @@ Entry shape: `C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files
 - because: GPU test 2026-11-12 in the technique harvest (post 1tbuovn): centre kept at 35 dB, no seam, 70-92 s per 2 s clip
 - files: references/vertical-to-wide.md (new), SKILL.md (Step 4)
 
-### C-20261109-1 · 2026-11-09 · RTX VSR for drafts
+### C-20261109-3 · 2026-11-09 · RTX VSR for drafts
 - because: install tests 2026-11-09 in the technique harvest (post 1x3y8ot)
 - files: references/upscale-and-interpolation.md (RTX VSR drafts and review copies, 2.2 s vs SeedVR2 400 s, no texture restore)
 

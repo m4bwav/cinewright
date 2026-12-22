@@ -3,9 +3,9 @@ title: Blender passes
 slug: blender-passes
 summary: Render a blockout's control passes in Blender: inverse depth or Mist over one range per shot (Mist won one blind H3 test), masks from the same render, line passes, no depth of field or motion blur.
 tags: [sets, blockout, blender, depth, mask, previs, control]
-last_checked: 2026-10-23
-sources: ["Jason van Gumster, Blender All-in-One For Dummies, rendering in passes", "polywright bpy-recipes-scenes and bpy-recipes-physics, run on Blender 5.2.1, 2026-10-22"]
-volatile_claims: ["Blender 5.2 compositor and File Output API names"]
+last_checked: 2026-12-22
+sources: ["Jason van Gumster, Blender All-in-One For Dummies, rendering in passes", "polywright bpy-recipes-scenes and bpy-recipes-physics, run on Blender 5.2.1, 2026-10-22", "https://developer.blender.org/docs/release_notes/5.3/compositor/"]
+volatile_claims: ["Blender 5.3 compositor defaults and File Output naming"]
 ---
 
 # Blender passes
@@ -30,7 +30,7 @@ volatile_claims: ["Blender 5.2 compositor and File Output API names"]
 
 ## Pitfalls
 
-- An unnamed File Output node writes `Unsaved<pass>.png` from an unsaved file.
+- An unnamed File Output node writes `Unsaved<pass>.png` from an unsaved file. Blender 5.3 (2026-11-10) names files after the .blend file by default, and its new compositor tree starts without a Render Layers node. A script that worked in 5.2 must add that node itself and name every output.
 - Two faces on the same plane flicker in clay, depth and edge passes. Delete one or move it.
 - A range per frame instead of per shot: the depth video pulses as the camera moves.
 

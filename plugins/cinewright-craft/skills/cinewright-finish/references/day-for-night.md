@@ -3,8 +3,8 @@ title: Day for night
 slug: day-for-night
 summary: Make night in the grade from a normally exposed render lit from the night's source direction: lower exposure about 2 stops, cool the mids, darken the sky most, keep practical lights warm and bright.
 tags: [finish, grade, night, day-for-night]
-last_checked: 2026-10-04
-sources: ["Alexis Van Hurkman, Color Correction Handbook, 2nd ed., 2014", "Blain Brown, Cinematography: Theory and Practice, 3rd ed., 2016"]
+last_checked: 2026-12-22
+sources: ["Alexis Van Hurkman, Color Correction Handbook, 2nd ed., 2014", "Blain Brown, Cinematography: Theory and Practice, 3rd ed., 2016", "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Day-To-Night"]
 ---
 
 # Day for night
@@ -17,6 +17,7 @@ sources: ["Alexis Van Hurkman, Color Correction Handbook, 2nd ed., 2014", "Blain
 - Practical lights (lamps, fires, windows) stay warm and bright: key them with a qualifier or a window and protect them from the darkening.
 - Shadows from the sun stay; that is the giveaway of real day-for-night, and audiences accept it when the direction matches the scene's moon.
 - Do it per scene as part of match, then the film's look on top (entry grade-order).
+- A shot the grade cannot save (bright sky across the frame, hard noon shadows) can go through a relighting model instead: LTX-2.5 Day To Night, about 4 s at a time (entry finishing-models; untested here). It redraws the whole picture, so compare faces with the day take.
 
 ## Numbers
 

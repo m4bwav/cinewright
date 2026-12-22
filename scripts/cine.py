@@ -234,6 +234,19 @@ def lint_skill(root, s, ctx, errs):
             errs.append("%s: drift from %s (hand edit or source changed); edit the source, then cine.py build" % (rel(root, dst), src))
 
 
+def manifest_versions(root):
+    """{place: version} for the marketplace file (its metadata and each plugin entry) and both plugin.json files of each plugin."""
+    m = json.loads(lib.read_text(root / ".claude-plugin" / "marketplace.json"))
+    out = {"marketplace.json metadata": m.get("metadata", {}).get("version")}
+    for entry in m.get("plugins", []):
+        out["marketplace.json plugin %s" % entry.get("name")] = entry.get("version")
+        src = root / entry.get("source", "")
+        for f in (src / ".claude-plugin" / "plugin.json", src / "plugin.json"):
+            if f.is_file():
+                out[rel(root, f)] = json.loads(lib.read_text(f)).get("version")
+    return out
+
+
 def lint_manifests(root, errs):
     mp = root / ".claude-plugin" / "marketplace.json"
     if not mp.is_file():
@@ -262,6 +275,9 @@ def lint_manifests(root, errs):
             errs.append("%s/bin: claude.ai refuses a plugin with a top-level bin/" % rel(root, src))
         if (src / "README.md").is_file() and len(lib.read_text(src / "README.md").split()) < 40:
             errs.append("%s/README.md: under 40 words" % rel(root, src))
+    versions = manifest_versions(root)
+    if len(set(versions.values())) != 1 or None in versions.values():
+        errs.append("manifest versions differ: " + ", ".join("%s %s" % kv for kv in sorted(versions.items())))
 
 
 def lint(root):

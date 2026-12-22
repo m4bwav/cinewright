@@ -14,15 +14,30 @@
   "source": null,
   "topic": "Quality control of AI-generated video takes against shot cards: contact sheets, rubric, failure codes, spec and loudness checks",
   "tier": "moderate",
-  "interval_days": 30,
-  "last_checked": "2026-10-15",
-  "next_due": "2026-11-14",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-22",
+  "next_due": "2027-01-09",
   "verify_at_use": false,
   "volatile_claims": [
-    "qc loud default target -16 LUFS / -1 dBTP (re-check in S5)",
-    "ffmpeg ebur128 summary format",
-    "Ollama returns logprobs for the first generated token only (0.35.1)",
-    "local judge agreement figures (gemma4:26b)"
+    {
+      "claim": "qc loud measures against the web preset by default: -18 LUFS (2 LU either way), true peak -2 dBTP",
+      "checked": "2026-12-22",
+      "recheck_days": 90
+    },
+    {
+      "claim": "ffmpeg ebur128 prints the summary format that qc loud parses (9.0.1)",
+      "checked": "2026-12-22",
+      "recheck_days": 90
+    },
+    {
+      "claim": "Ollama returns a log probability for every generated token when logprobs is true (0.40.25)",
+      "checked": "2026-12-22"
+    },
+    "local judge agreement figures (gemma4:26b)",
+    {
+      "claim": "Decision models return a probability per claim (about ten on Ollama read stills; Gemini Decision 2 also reads video); none measured on our takes",
+      "checked": "2026-12-22"
+    }
   ],
   "contradiction": null,
   "events": [],
@@ -44,12 +59,18 @@
       "m": "major",
       "interval_after": 30,
       "note": "critic research R-20261015-1: qc judge, qc agree, standing claims, four entries"
+    },
+    {
+      "date": "2026-12-22",
+      "m": 0.4,
+      "interval_after": 20.0,
+      "note": "R-20261222-1..3: log probabilities on every token, decision models, judges against people; the gemma4:26b agreement figures were not re-measured; cost, shared by seven cinewright units: searches 23 · fetches about 250 · tool calls about 290"
     }
   ],
   "counts": {
     "learnings": 2,
     "changes": 5,
-    "research": 2,
+    "research": 3,
     "tests": 6
   },
   "consolidate_every": 25,

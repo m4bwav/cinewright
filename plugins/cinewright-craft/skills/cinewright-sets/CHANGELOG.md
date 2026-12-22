@@ -2,9 +2,32 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Entry shape: `### C-20261109-1 · 2026-11-09 · Time-to-Move measured
-- because: install tests 2026-11-09 in the technique harvest (post 1xjgy2w)
-- files: references/blockout-control.md (41/62/135 px path error, +20-28% GPU, hold 1 of 8 steps)
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
+
+### C-20261222-5 · 2026-12-22 · MiniMax H3 Image for painting the grey frame; two newer panorama LoRAs (0.6.41)
+- because: R-20261222-6
+- files: references/layout-to-render.md, references/panoramas.md, references/master-plates.md, evergreen.json (claim)
+- All three are options read from their makers' pages, each with its licence limit. The tested local routes stay the first choice.
+
+### C-20261222-4 · 2026-12-22 · Splats: mostly layout, sometimes the finished shot (0.6.41)
+- because: R-20261222-5
+- files: references/3d-models.md
+- One wrong sentence corrected.
+
+### C-20261222-3 · 2026-12-22 · Blender 5.3 defaults and two newer angle LoRAs (0.6.41)
+- because: R-20261222-4
+- files: references/blender-passes.md, references/coverage-angles.md
+- A pass script written for Blender 5.2 must now add its Render Layers node and name each output. Two angle LoRAs for Qwen-Image-2.1 are listed as untested options with their licence limit.
+
+### C-20261222-2 · 2026-12-22 · New entry layout-to-render: a clay clip becomes the finished shot (0.6.41)
+- because: R-20261222-2
+- files: references/layout-to-render.md (new), references/blockout-control.md, SKILL.md (description, Step 3), evals/evals.json (trigger-3)
+- The recipe, prices and licence of LTX-2.5 Layout to Render, and the check that has to follow it. The ban on sending the grey clay frame now names H3, the model it was measured on.
+
+### C-20261222-1 · 2026-12-22 · Atlas in place of Marble; reference images per call (0.6.41)
+- because: R-20261222-1, R-20261222-3
+- files: references/master-plates.md, evergreen.json (claims, event)
+- Marble closes on 2027-01-08, so the 3D world route names Atlas and HY-World 2.0. The list of reference images per call is new for six models.
 
 ### C-20261121-1 · 2026-11-21 · status beats: dominant head higher (0.6.31)
 - because: book harvest round 7 track 74 (McCloud, Making Comics p. 105)
@@ -31,11 +54,13 @@ Entry shape: `### C-20261109-1 · 2026-11-09 · Time-to-Move measured
 - because: technique harvest 2026-11-11 (post 1v3da53, NKD VFX Tools, GPL: ideas only, untested)
 - files: references/blockout-control.md (one rule, source)
 
+### C-20261109-3 · 2026-11-09 · Time-to-Move measured
+- because: install tests 2026-11-09 in the technique harvest (post 1xjgy2w)
+- files: references/blockout-control.md (41/62/135 px path error, +20-28% GPU, hold 1 of 8 steps)
+
 ### C-20261109-2 · 2026-11-09 · master-plates: establishing clip as reference video on return to a set
 - because: technique harvest 2026-11 batch 2 (community posts reviewed in a separate harvest workspace), each item single-source and untested here unless stated
 - files: references/master-plates.md (H3 Continuity Studio, MIT; never a speaking clip)
-
-### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
 ### C-20261109-1 · 2026-11-09 · blockout-control: Time-to-Move route
 - because: technique harvest 2026-11 (community posts reviewed in a separate harvest workspace), each item single-source and untested here

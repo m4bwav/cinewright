@@ -3,7 +3,7 @@ title: Identity score
 slug: identity-score
 summary: Score who is on screen by face embeddings against the character bible's refs (and props by crop similarity), with a margin over the other cast; trustworthy on MCU and closer, n/a on small faces.
 tags: [qc, identity, faces, props, scoring, references]
-last_checked: 2026-10-22
+last_checked: 2026-12-22
 sources: ["OpenCV Zoo, YuNet face detector and SFace recognizer (Apache 2.0)", "ConsisID and OpenS2V-Eval benchmarks: FaceSim-Arc, NexusScore, 2025-2026", "VBench subject consistency (DINO features)", "field test on two eight-section films against the reviewer's verdicts, 2026-10-09"]
 volatile_claims: ["InsightFace model weights are non-commercial", "thresholds tuned on one face model"]
 ---

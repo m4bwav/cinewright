@@ -3,9 +3,9 @@ title: 3D models for film and AI video
 slug: 3d-models
 summary: What 3D is for in a film (previs, techvis, control) and how much to build: only what the cameras see, detail by shot size, grey not textured, real scale and lens; polywright builds it.
 tags: [sets, 3d, previs, techvis, blockout, lod, splats, style, polywright]
-last_checked: 2026-10-17
-sources: ["https://thethirdfloorinc.com/?p=76", "https://caveacademy.com/wiki/post-production-assets/modelling/model-lods/, 2020", "https://www.tripo3d.ai/blog/explore/hd-model-hero-asset-requirements-for-film-vfx", "https://3dart.it/camera-projection-in-nuke", "https://unity.com/blog/games/realizing-rapid-conceptual-design-with-kitbashing", "https://radiancefields.com/jurassic-world-rebirth-and-gaussian-splatting, 2026-02-13", "https://flick.art/blog/blender-ai-filmmaking, 2026-06", "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-vcam-virtual-camera-settings", "Field tests 2026-10-13 to 10-17 (ai-docs/research)"]
-volatile_claims: ["splats are used for scouting and layout, not final pixels", "which video models take depth, pose and Canny controls"]
+last_checked: 2026-12-22
+sources: ["https://thethirdfloorinc.com/?p=76", "https://caveacademy.com/wiki/post-production-assets/modelling/model-lods/, 2020", "https://www.tripo3d.ai/blog/explore/hd-model-hero-asset-requirements-for-film-vfx", "https://3dart.it/camera-projection-in-nuke", "https://unity.com/blog/games/realizing-rapid-conceptual-design-with-kitbashing", "https://radiancefields.com/jurassic-world-rebirth-and-gaussian-splatting, 2026-02-13", "https://radiancefields.com/gaussian-splatting-in-superman", "https://flick.art/blog/blender-ai-filmmaking, 2026-06", "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-vcam-virtual-camera-settings", "Field tests 2026-10-13 to 10-17 (ai-docs/research)"]
+volatile_claims: ["splats mostly serve scouting and layout", "which video models take depth, pose and Canny controls"]
 ---
 
 # 3D models for film and AI video
@@ -16,7 +16,7 @@ volatile_claims: ["splats are used for scouting and layout, not final pixels", "
 - Build from the cards, not the script. Every planned camera with its lens, height and mark goes into the scene first; model only what those frusta see. A wall no card faces is not built.
 - Detail follows the largest size the object reaches on screen. Hero objects (the camera lingers, a hand touches it, the story turns on it) get a model and a prop sheet (cinewright-design, `kb show prop-sheets`); background is silhouette and mass.
 - Far things are not modelled: a sky, a skyline or a mountain range is a painted plate on a card or a 2.5D projection. That holds while the camera moves little; a big move past it needs geometry.
-- Real places: scout from a capture (photogrammetry, Gaussian splats, a map tile) and block on it; productions use splats for layout and sightlines, not final pixels.
+- Real places: scout from a capture (photogrammetry, Gaussian splats, a map tile) and block on it. Splats mostly serve layout and sightlines; a few finished shots are splat renders (*Superman*, 2025).
 - Hard-surface sets (machines, ships, ruins) come fastest from kitbashing: reused parts arranged, then repainted by the image model.
 - People in the blockout are stand-ins for height, marks and facing; identity comes from turnarounds and references, never from the mesh's face.
 - Controls are grey: clay, depth, pose, Canny of the clay. Texture in a control fights the references and is copied. The look (photoreal, painted, toon) lives in the style bible and the references; the blockout is the same for every style.

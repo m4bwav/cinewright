@@ -21,6 +21,15 @@
       "runs": 3
     },
     {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "prompt": "I have a grey playblast from Blender: a push-in through my chapel set while the door swings open. The camera and the timing are right. How do I turn it into the finished photoreal shot without losing them?",
+      "expectations": [
+        "the cinewright-sets skill is invoked"
+      ],
+      "runs": 3
+    },
+    {
       "id": "decoy-1",
       "kind": "trigger",
       "decoy": true,

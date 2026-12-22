@@ -2,19 +2,22 @@
 
 Findings that back [SKILL.md](SKILL.md). What it needs installed (ffmpeg): [SETUP.md](SETUP.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Topic: Quality control of AI-generated video takes against shot cards. Tier `moderate`. Last refresh 2026-10-03; next due 2026-11-02.
+Topic: Quality control of AI-generated video takes against shot cards. Tier `moderate`. Last refresh 2026-12-22; next due in `evergreen.json`.
 
 ## Current understanding
 
 - Settled (practice): a take is judged against what the card and bibles asked for, item by item, like a script supervisor's notes; the repair cost ladder orders fixes cheapest first (router entry `pipeline`).
-- Settled (tooling): ffmpeg's `tile` filter gives a contact sheet in one call; `ebur128=peak=true` reports integrated loudness, range and true peak; `-sseof` grabs the last frame. All three are in every full ffmpeg build.
-- Moving (testing): automatic video scorers (VBench-2.0, VideoScore2 and successors) rate model quality over many clips; none checks one take against a shot card, so the rubric stays agent- or human-judged.
+- Settled (tooling): ffmpeg's `tile` filter gives a contact sheet in one call; `ebur128=peak=true` reports integrated loudness, range and true peak; `-sseof` grabs the last frame. All three are in every full ffmpeg build. The ebur128 summary still has the form `qc loud` reads (ffmpeg 9.0.1, run 2026-12-22).
+- Moving (testing): automatic video scorers (VBench-2.0, VideoScore2 and successors) rate model quality over many clips; none checks one take against a shot card, so the rubric stays agent- or human-judged. In December 2026 multimodal judges that see the references passed all 15 open scorers, and still could not order the closest models (R-20261222-2).
+- Moving (2026-12): decision models answer a list of claims about frames or a clip with a probability each, hosted (Gemini Decision 2) or local (about ten in Ollama read stills, 2 to 35 billion parameters). Not tried on our labels.
 - Moving (2026-10-15): a local vision model is a usable second opinion per rubric item when it never sees the card text and describes first; a yes given in both claim orders was right 228 of 231 times on 368 labelled claims, a no in both only 54 of 95 (R-20261015-1, entry vision-judge).
 - One data point (2026-10-03, LEARNINGS L-002): a contact sheet at 300 px caught positions, eyelines and actions, but missed a scar on the wrong side; full frames caught it.
 
 ## Open questions
 
 - Should the sheet carry timestamps per frame (drawtext needs a font path, which differs per OS)?
+- Does a decision model (`clef-flash` or `d3:9b` first, then `pplx-decider` and `gemini-decision-2`) reach the describe-first judge's 83% on the labelled claims? The risk is known: claims asked without a description scored 69 to 82%.
+- Do the agreement figures for gemma4:26b still hold? Ollama changed how it feeds images to Gemma 4 in 0.40.12 and 0.40.20. Owed: one run over the labelled claims on a GPU, with log probabilities on and off. Put two newer readers beside it: Qwen 4 35B-A3B (37 GB) and Molmo 3 (4B and 8B, strong on depth and camera angle; in Ollama on a Mac only for now), both Apache-2.0.
 - Delivery loudness targets per platform: re-verified 2026-10-04 (cinewright-sound); copied here as shared vocab `loudness-targets`, one preset each in `qc loud --preset`.
 
 ## Search plan
@@ -30,15 +33,18 @@ Tooling:
 
 - `ffmpeg ebur128 true peak changelog <year>`; ffmpeg release notes for `tile`, `ebur128`, `-sseof`
 - `path:SKILL.md "contact sheet" video` on GitHub, sorted by recently updated
+- Newest models by kind, sorted by date (keyword searches missed eight of the ten): Ollama's lists for decision and vision models, https://ollama.com/search?c=decision&o=newest and https://ollama.com/search?c=vision&o=newest
+- Pages that list changes: https://ffmpeg.org/index.html#news, https://github.com/ollama/ollama/releases, https://aistudio.google.com/docs/changelog (video understanding, Decisions API)
 
 Practice:
 
 - `AI film QC reroll workflow contact sheet <year>`
-- `site:reddit.com/r/aivideo review takes consistency checklist`
+- `site:reddit.com/r/aivideo review takes consistency checklist` (through a web search; the site refuses automated reads)
+- Official forums and issue lists: https://github.com/ollama/ollama/issues, https://discuss.ai.google.dev/c/gemini-api/4, https://trac.ffmpeg.org/, https://lists.ffmpeg.org/pipermail/ffmpeg-user/
 
 Testing:
 
-- `VLM video judge agreement with human raters <year>`
+- `VLM video judge agreement with human raters <year>`; `video reward model human preference benchmark <year>`; `rubric video generation evaluation <year>`
 - `path:SKILL.md video qc evals`
 
 Best sources (primary first): ffmpeg filter docs, EBU R128 and Tech 3341, benchmark papers on arXiv. Noisy: prompt-pack sellers.
@@ -46,6 +52,27 @@ Best sources (primary first): ffmpeg filter docs, EBU R128 and Tech 3341, benchm
 ## Findings log
 
 Newest first. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · A probability per claim is now cheap: Ollama for every token, and decision models
+- Summary: Ollama 0.40.25 returns a log probability for every generated token when asked (three local runs on CPU: 12 of 13, 14 of 14 and 14 of 14 tokens, with alternatives at each keyed yes or no). The entry said first token only, true in 0.35.1. An open issue reports that asking for them can change a long greedy reply. Decision models skip the prose: Gemini Decision 2 (2026-12-15) takes up to 1,000 claims on one text, image, audio or video input for 0.10 USD per million input tokens; about ten run in Ollama on still images, from 0.85 to 34 GB (its decision list, read the same day). They do not describe before they judge, which cost our local judge accuracy.
+- Track: tooling
+- Sources: https://docs.ollama.com/api/generate, https://github.com/ollama/ollama/issues/18163, https://aistudio.google.com/docs/decisions-api, https://docs.ollama.com/capabilities/decision, https://ollama.com/library/clef-flash, https://ollama.com/library/d3, https://ollama.com/library/pplx-decider-flash, https://ollama.com/library/d1, https://ollama.com/library/clef-2
+- Magnitude: 0.4
+- Applied: C-20261222-1
+
+### R-20261222-2 · 2026-12-22 · Judges against people, winter 2026
+- Summary: On 3,915 videos from 50 models three multimodal judges that saw the references beat all 15 open reward and quality models (rank correlation 0.86 against 0.54 for the best of them); near ties stay unresolved for everyone. Vibrics writes the checklist from the request and freezes it before it sees a candidate: repeated scores spread 0.13 instead of 0.48, and it orders pairs like experts 74.7% of the time. ANIMACT: 40% of scripted contacts between characters do not happen in generated clips and 6.4% of clips pass on every axis. WorldJen: yes/no questions lean to yes.
+- Track: testing
+- Sources: https://arxiv.org/abs/2612.24019, https://arxiv.org/abs/2612.12662, https://arxiv.org/abs/2612.13992, https://arxiv.org/abs/2605.03475
+- Magnitude: 0.3
+- Applied: C-20261222-2
+
+### R-20261222-3 · 2026-12-22 · Meters, presets, face models and practice: no change
+- Summary: `qc loud` defaults to the web preset (-18 ± 2 LUFS, -2 dBTP); EBU R128 is at version 5 with the same targets. ffmpeg 9.1 changes nothing the skill uses. InsightFace still limits its model weights to non-commercial research; SFace is Apache-2.0 and the same 2021 file, so the thresholds in entry identity-score hold. No first-person account of a new review workflow was found this month.
+- Track: subject, practice
+- Sources: https://tech.ebu.ch/docs/r/r128.pdf, https://ffmpeg.org/index.html#news, https://github.com/deepinsight/insightface, https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+- Magnitude: 0.05
+- Applied: C-20261222-1 (version number)
 
 ### R-20261119-1 · 2026-11-19 · seam metric and framing check at chained joins (sc40 S28, S30, S39, S27, S12)
 - Summary: stdlib seam score (luma spike over the local median, CIE76 colour step of 6 frames each side, settle dE at 0.5/1/2 s, segment drift) separates chained joins (spike 1.4-2.1x, step 0.4-1.6 dE) from scene cuts (spike 25-53x, step about 20 dE). Spike and step miss a push-in that speeds up at the join; a block-matching zoom estimate (192x108, median distance ratio) catches it: A's last frame to B at +1 s 1.063 against 1.005 over the second before (warn), still ending 1.000, a --continue-from join 0.978, steady pull-out chains 0.93 at a 1.1x rate (pass). Global colour transfer (MKL, Reinhard) removes a step (8.6 to 0.12 dE on a synthetic join) but real H3 joins sit under 2 dE already, and a ramp brings the offset back as creep: match only at 3 dE or more, constant. Rank competing takes of a continuation by the join before the rubric (S39, an unreleased pipeline, idea only).

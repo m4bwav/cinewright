@@ -3,9 +3,9 @@ title: Using a vision model as a judge
 slug: vision-judge
 summary: Turn a card into short claims, have a vision model describe the frames before judging, never show it the card text, crop small parts, let geometry decide sides and counts, and escalate split verdicts.
 tags: [qc, judge, vlm, claims, crops, escalation]
-last_checked: 2026-11-20
-sources: ["field test 2026-10-14/15: 624 claims on a sky-duel film judged by gemma4:26b against the agent's reads by eye", "caption-then-verify, arXiv 2608.15574, 2026-08", "SPOTLIGHT, arXiv 2511.18102", "ViCrop, arXiv 2502.17422, ICLR 2025", "ViewSpatial-Bench, arXiv 2505.21500", "VQAScore, arXiv 2404.01291", "FVScore, arXiv 2611.22673", "PhyRubric, arXiv 2611.13576", "Gemma 4 model card (visual token budgets), Hugging Face google/gemma-4-26B-A4B-it", "Gemini API video understanding docs, https://ai.google.dev/gemini-api/docs/video-understanding (read 2026-10-15)"]
-volatile_claims: ["Ollama returns logprobs for the first generated token only (0.35.1)", "agreement figures for gemma4:26b"]
+last_checked: 2026-12-22
+sources: ["field test 2026-10-14/15: 624 claims on a sky-duel film judged by gemma4:26b against the agent's reads by eye", "caption-then-verify, arXiv 2608.15574, 2026-08", "SPOTLIGHT, arXiv 2511.18102", "ViCrop, arXiv 2502.17422, ICLR 2025", "ViewSpatial-Bench, arXiv 2505.21500", "VQAScore, arXiv 2404.01291", "FVScore, arXiv 2611.22673", "PhyRubric, arXiv 2611.13576", "Gemma 4 model card (visual token budgets), Hugging Face google/gemma-4-26B-A4B-it", "https://aistudio.google.com/docs/video-understanding", "Ollama 0.40.25, local run 2026-12-22"]
+volatile_claims: ["Ollama returns a log probability for every generated token (0.40.25)", "agreement figures for gemma4:26b"]
 ---
 
 # Using a vision model as a judge
@@ -33,10 +33,10 @@ volatile_claims: ["Ollama returns logprobs for the first generated token only (0
 ## Pitfalls
 
 - A judge prompt changed and adopted on one round: test it on the labelled set and under two paraphrases.
-- Ollama 0.35.1 returns a log probability for the first generated token only, so a P(yes) score needs the verdict as the first token, and that costs accuracy (above).
+- Ollama now returns a log probability for every token (`logprobs`), so P(yes) can be read at each keyed verdict, after the description. Re-measure agreement before using it. Models that answer with a probability: entry decision-models.
 
 ## Verify
 
 - The ledger's latest prompt version agrees with the reviewer at least as well as the one before it.
 
-Related: builds on [qc-loop](qc-loop.md); see also [identity-score](identity-score.md), [judge-calibration](judge-calibration.md), [review-passes](review-passes.md).
+Related: builds on [qc-loop](qc-loop.md); see also [judge-calibration](judge-calibration.md), [decision-models](decision-models.md).

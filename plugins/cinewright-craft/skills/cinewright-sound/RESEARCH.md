@@ -2,19 +2,22 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
-Topic: Sound design and mixing for AI video: layers and stems, foley, ambience, music spotting, Chion's terms, generated audio, battle sound, mixing to loudness targets (EBU R128, ATSC A/85, Netflix, web). Tier `moderate`. Last refresh 2026-10-04; next due 2026-11-03.
+Topic: Sound design and mixing for AI video: layers and stems, foley, ambience, music spotting, Chion's terms, generated audio, battle sound, mixing to loudness targets (EBU R128, ATSC A/85, Netflix, web). Tier `moderate`. Last refresh 2026-12-22; next due in `evergreen.json`.
 
 ## Current understanding
 
 - Settled (craft): six layers and D/M/E stems (Holman 2010, Sonnenschein 2001), Chion's terms (Audio-Vision 2019), spotting (Karlin and Wright 2004).
-- Settled (standards, checked 2026-10-04): EBU R128 v4 (Aug 2020) -23.0 LUFS, -1 dBTP, ±1.0 LU only where the target is not practical; R128 s2 (Nov 2023) -20 to -16 LUFS interim distribution; Tech 3344 -2 dBTP before lossy encoders; ATSC A/85:2026-07 -24 LKFS about ±2 dB, below -2 dBTP, dialogue-anchored; Netflix -27 LKFS ±2 LU dialogue-gated, -2 dBTP; Spotify -14 LUFS; BS.1770-5 (11/2023).
+- Settled (standards; EBU and Spotify checked 2026-12-22, the rest 2026-10-04): EBU R128 v5 (Nov 2023) -23.0 LUFS, -1 dBTP, ±1.0 LU only where the target is not practical; R128 s4 (Nov 2023), mix at most 5 LU above the dialogue for films sent to TV or streaming; R128 s2 (Nov 2023) -20 to -16 LUFS interim distribution; Tech 3344 -2 dBTP before lossy encoders; ATSC A/85:2026-07 -24 LKFS about ±2 dB, below -2 dBTP, dialogue-anchored; Netflix -27 LKFS ±2 LU dialogue-gated, -2 dBTP; Spotify -14 LUFS; BS.1770-5 (11/2023).
 - Settled (runtime, 2026-10-04): `qc loud --preset web|ebu-r128|atsc-a85|netflix|music-streaming`, default web (-18 ± 2, -2 dBTP).
-- Unverified: YouTube -14 LUFS (not in YouTube Help), Apple Music -16, AES TD1008 (access refused).
+- Settled (one study, 2026-12): sound made as separate stems on an editor's timeline comes closer to a real mix than one baked track (StemCue).
+- Unverified: YouTube -14 LUFS (not in YouTube Help), Apple Music -16, AES TD1008 (access refused); every video-to-audio tool and the voice isolator named in entry generated-audio, on our own cuts.
 
 ## Open questions
 
 - A dialogue-gated meter in the standard library? ffmpeg's ebur128 has no dialogue gate, so ATSC and Netflix presets stay approximate.
-- Do current video models deliver 48 kHz audio? The local model gave 32 kHz AAC.
+- Do current video models deliver 48 kHz audio? The local model gave 32 kHz AAC. On 2026-12-22 no maker's page gave a rate for Kling 4.0, LTX-2.5 or Omni clips; probe the next hosted take and write the number down.
+- Does SyncReward sort our own takes the way the reviewer does, and does it run on a 24 GB card? The makers name data-centre cards only.
+- Is the integrated loudness of our dialogue stem close enough to a speech-gated reading for the 5 LU check? Compare on one mix with a gated meter.
 
 ## Search plan
 
@@ -22,22 +25,25 @@ Four tracks; every refresh runs at least one query on each, scoped to the time s
 
 Subject:
 
-- `EBU R128 revision loudness <year>`
+- `EBU R128 revision loudness <year>`; the papers load straight from https://tech.ebu.ch/docs/r/ (r128.pdf is always the newest), while the publication pages refuse automated reads
 - `ATSC A/85 revision <year>` and `Netflix sound mix specification loudness <year>`
 
 Tooling:
 
 - `path:SKILL.md "loudness"` on GitHub code search; skills.sh weekly installs for `audio mixing`
 - `https://registry.modelcontextprotocol.io/v0/servers?search=audio`
+- Pages that list changes: https://elevenlabs.io/docs/changelog, https://docs.dev.runwayml.com/changelog.md (sound endpoints), https://ffmpeg.org/index.html#news, Hugging Face model search for `foley`
+- Most liked models made since the last refresh, per task (audio-to-audio, text-to-audio): `https://huggingface.co/api/models?filter=<task>&sort=likes&direction=-1&limit=100`, then keep the new ones by `createdAt`
 
 Practice:
 
 - `AI video generated audio mix foley <month> <year>`
 - `streaming platform loudness normalization LUFS <year>`
+- Official forums and lists: https://trac.ffmpeg.org/, https://lists.ffmpeg.org/pipermail/ffmpeg-user/, https://discuss.ai.google.dev/c/gemini-api/4 (Omni audio), https://forum.comfy.org/. Gearspace refuses automated reads (403): open it in a browser.
 
 Testing:
 
-- `loudness meter BS.1770 test signals compliance <year>`
+- `loudness meter BS.1770 test signals compliance <year>`; `video to audio benchmark stems <year>`
 - `path:SKILL.md audio evals`
 
 Best sources (primary first): EBU R128 and its supplements (tech.ebu.ch); ATSC A/85 (atsc.org); Netflix partner pages (studiopartner.netflix.net, JavaScript only: read in a browser); ITU-R BS.1770; Chion, Audio-Vision; Holman; Sonnenschein. Noisy: forum posts quoting platform LUFS numbers without a source.
@@ -45,6 +51,41 @@ Best sources (primary first): EBU R128 and its supplements (tech.ebu.ch); ATSC A
 ## Findings log
 
 Newest first. `Track` is subject, tooling, practice, or testing.
+
+### R-20261222-1 · 2026-12-22 · EBU R128 is at version 5, and supplement 4 covers films on TV and streaming
+- Summary: The entry cited version 4 (August 2020). Version 5 (November 2023) keeps every target and adds references to supplements 3 and 4. Supplement 4 is new to this skill: for films and drama sent to TV or streaming the whole mix may sit at most 5 LU above the dialogue; within that no dynamics change is needed, and raising the dialogue to the level of the mix should be avoided. Cinema-style mixes can reach 15 LU or more. s2 and Spotify's page are unchanged.
+- Track: subject
+- Sources: https://tech.ebu.ch/docs/r/r128.pdf, https://tech.ebu.ch/docs/r/r128s4.pdf, https://tech.ebu.ch/docs/r/r128s2.pdf, https://support.spotify.com/us/artists/article/loudness-normalization/, https://www.production-expert.com/loudness-delivery-specs
+- Magnitude: 0.3
+- Applied: C-20261222-1
+
+### R-20261222-2 · 2026-12-22 · Sound from a silent picture: make stems, not one track
+- Summary: StemCue generates each stem apart on a timeline the editor draws; the sum of its stems lies closer to the real mix than a directly generated mix. No code was seen, but the order of work holds for any tool. Tools: ElevenLabs SFX v3 is open to every workspace since November and v2 is removed on 2027-03-01, while the API still defaults to v2. Mirelo SFX 2.1 takes up to 600 s of video. HunyuanVideo-Foley is still the most downloaded open model, and its licence excludes the EU, the UK and South Korea. Lightricks has a gated foley adapter for LTX-2.3.
+- Track: practice, tooling
+- Sources: https://arxiv.org/abs/2612.17710, https://elevenlabs.io/docs/changelog, https://docs.dev.runwayml.com/api, https://huggingface.co/tencent/HunyuanVideo-Foley, https://huggingface.co/Lightricks/LTX-2.3-22b-LoRA-Foley-V2A
+- Magnitude: 0.3
+- Applied: C-20261222-2; event 2027-03-01 (SFX v2 removed)
+
+### R-20261222-3 · 2026-12-22 · Meters and filters: no change
+- Summary: ffmpeg 9.1 came out on 2026-11-20 with a better built-in AAC encoder. loudnorm and ebur128 have had no commit since August, and the summary `qc loud` reads still has the same form (run on 9.0.1). No sound or mixing skill with real use was found on GitHub.
+- Track: tooling, testing
+- Sources: https://ffmpeg.org/index.html#news, https://github.com/FFmpeg/FFmpeg/commits/master/libavfilter/af_loudnorm.c
+- Magnitude: 0
+- Applied: none
+
+### R-20261222-4 · 2026-12-22 · A sync score that follows people
+- Summary: SyncReward was trained on 80,000 ratings of generated clips. On 1,000 other clips it picked the clip people preferred in 79 to 86% of pairs, by kind of sound; Synchformer, the metric the entry names, in 60 to 71%. Code, weights and ratings are open (Apache-2.0). The test is the makers' own, and their raters agree with each other only moderately (rank correlation 0.45 to 0.50), so it sorts takes and rejects none. No pass mark for Audiobox PQ was found; the entry uses it only to compare.
+- Track: testing
+- Sources: https://arxiv.org/abs/2610.16338, https://github.com/WeChatCV/SyncReward, https://arxiv.org/abs/2608.25157
+- Magnitude: 0.2
+- Applied: C-20261222-3
+
+### R-20261222-5 · 2026-12-22 · A dialogue stem from a take whose sound is one track
+- Summary: Inworld Voice Isolator (open weights, Apache-2.0, November 2026) splits a 48 kHz recording into the voice and the rest, with levels kept; the two files add up to the mono input. Video models hand over one finished track, so this gives the dialogue stem that the 5 LU check of EBU R128 s4 needs. Its makers say it neither picks a speaker nor restores a voice, and that small GPUs are untested. Found through the list of most liked new audio models; not run here.
+- Track: tooling
+- Sources: https://huggingface.co/inworld/voice-isolator, https://github.com/inworld-ai/voice-isolator
+- Magnitude: 0.2
+- Applied: C-20261222-4
 
 ### R-20261114-1 · 2026-11-14 · Reduced sound, music as refrain (Sculpting in Time)
 - Summary: One real source for a quiet sequence; a cue returns an earned feeling and never rescues a weak scene. Book rules, unverified.

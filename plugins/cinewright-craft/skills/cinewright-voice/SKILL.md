@@ -25,7 +25,7 @@ If the voicewright plugin is present, design, lock, check and finish voices with
 3. Pick the route, one per film, and say it in one line (`kb show voice-engines`):
    - Default: design or clone with an open engine (Qwen3-TTS), in ComfyUI if the user runs it (`kb show comfyui-voice`).
    - Hosted: ElevenLabs when the user has an account.
-   - Video model speaks the lines: Kling 3 voice binding, else the prompt's voice string plus a fix later (`kb show video-model-voices`).
+   - Video model speaks the lines: Kling voice binding, else the prompt's voice string plus a fix later (`kb show video-model-voices`).
 
 ## Step 2: the voice sheet
 
