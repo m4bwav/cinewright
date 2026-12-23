@@ -2,12 +2,11 @@
 """cinewright line check: does every narration line play once, whole and on its cue in the finished mix?
 
   python scripts/line_check.py MIX cues.json [--runtime S] [--max-rate 1.4] [--late 0.15] [--json]
-Run it; do not read it. Python 3.9+, standard library, ffmpeg, no model. MIX is the mix or the delivered film; cues.json, --runtime and
---max-rate are those `cine.py voice fit` got, so a line that was sped up is looked for sped up.
-Per cue: OK; CUT (0.3 s or more of its speech is gone at its head, tail or inside); REPEATED (the recording also plays where no cue asks for
-it); MOVED (it plays, but not at its cue); MISSING; LISTEN (cannot tell). A verdict says where to listen, it is no proof; its limits are in
-SKILL.md (Step 4) and references/audio-qc.md. Exit 0 when all are OK, 1 when not, 2 without verdicts when the input cannot be used or ffmpeg
-cannot decode a file whole. The question is OrkasVideoStudio's (MIT, (c) 2026 Orkas), the method new (RESEARCH.md, R-20261222-6).
+Run it; do not read it. Python 3.9+, standard library, ffmpeg, no model. MIX is the mix or the delivered film; cues.json, --runtime and --max-rate are
+those `cine.py voice fit` got, so a sped-up line is looked for sped up. Per cue: OK; CUT (0.3 s or more of its speech is gone at its head, tail or
+inside); REPEATED (the recording also plays where no cue asks for it); MOVED (it plays, but not at its cue); MISSING; LISTEN (cannot tell). A verdict
+says where to listen, it is no proof; its limits: SKILL.md (Step 4), references/audio-qc.md. Exit 0 when all are OK, 1 when not, 2 without verdicts when
+the input cannot be used or ffmpeg cannot decode a file whole. The question is OrkasVideoStudio's (MIT, (c) 2026 Orkas), the method new (R-20261222-6).
 """
 # harvestwright: ishandutta2007-awesome-video-gen https://github.com/ishandutta2007/Awesome-Video-Gen tier - 2026-12-22
 import argparse
@@ -44,23 +43,26 @@ def ffmpeg(*args):
     """ffmpeg's output and its messages. Sound it could not decode is no evidence about a line, so that ends the run."""
     for strict in ([], ["-xerror"]):  # it can lose sound and still end with 0; -xerror tells that from harmless messages
         r = subprocess.run([need_tool("ffmpeg"), "-v", "error", "-nostdin", *strict, *args, "-"], capture_output=True)
-        said = r.stderr.decode("utf-8", "replace").strip()[-900:]
-        if r.returncode != 0 or not r.stdout:
-            raise SystemExit("ffmpeg could not decode %s (exit code %d): %s" % (args[args.index("-i") + 1], r.returncode, said or "it gave no message"))
+        said = r.stderr.decode("utf-8", "replace").strip()
+        if r.returncode != 0 or not r.stdout or "CRC mismatch" in said:  # a page of an Ogg file is lost, and its length may be wrong too
+            raise SystemExit("ffmpeg could not decode %s (exit code %d): %s" % (args[args.index("-i") + 1], r.returncode, said[-900:] or "it gave no message"))
         if not said:
             break
-    return r.stdout, said
+    return r.stdout, said[-900:]
 
 
-def sound(path, af=EDGE):
-    data, said = ffmpeg("-i", str(path), "-vn", "-ac", "1", "-ar", str(RATE), "-af", af, "-f", "s16le")
+def sound(path, af=EDGE, film=False):
+    read = ["-i", str(path), "-vn", "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-af"]
+    data, said = ffmpeg(*read, af)
     if said and af == EDGE:  # Ogg, Matroska and cut MP4 lose sound even under -xerror: then it is shorter than the header says
         r = run_tool([need_tool("ffprobe"), "-v", "warning", "-select_streams", "a:0", "-show_entries", "stream=duration:format=duration",
                       "-of", "default=nk=1:nw=1", str(path)])
         told = [float(x) for x in r.stdout.split() if x[0].isdigit() and "Estimating" not in r.stderr]  # the sound's length, else the file's
-        if told and len(data) / 2 / RATE < told[0] - 0.1:
+        if told and len(data) / 2 / RATE < told[0] - 0.25:  # less can be a whole MP3's padding
             raise SystemExit("ffmpeg decoded %.2f of the %.2f s of %s: %s" % (len(data) / 2 / RATE, told[0], path, said))
         print("ffmpeg on %s, judged all the same: %s" % (path, said[:200]), file=sys.stderr)
+    if film:  # on the film's clock, so sound that starts after the picture keeps its place; not for the length above: it fills holes
+        data = ffmpeg(*read, af + ",aresample=async=1:first_pts=0")[0]
     return [x / 32768.0 for x in array.array("h", data)]
 
 
@@ -121,13 +123,12 @@ def shifted(mix, line, speech, k):
         aa, power = dot(a, a), [0.0] + list(accumulate(x * x for x in b))
         best.append(max([abs(dot(a, b[d:d + WIN])) / math.sqrt(aa * (power[d + WIN] - power[d]) + 1e-9)
                          for d in range(0, len(b) - WIN + 1, 2)] or [0.0]))
-    best = [median(best[max(0, j - 2):j + 3]) for j in range(len(best))]
-    return [1 if x >= THERE else 0 if x <= ABSENT else None for x in best]
+    return [1 if x >= THERE else 0 if x <= ABSENT else None for x in (median(best[max(0, j - 2):j + 3]) for j in range(len(best)))]
 
 
 def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
     cues = sorted(cues, key=lambda c: float(c["start"]))
-    mix = sound(mix_path)
+    mix = sound(mix_path, film=True)
     fits = [r["rate"] for r in voice_fit(cues, runtime or len(mix) / RATE, max_rate=max_rate)]
     mix = [0.0] * PIECE + mix + [0.0] * PIECE
     late, known, rows, extras = late * RATE, {}, [], []
