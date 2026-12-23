@@ -79,10 +79,10 @@ class TestLineCheck(unittest.TestCase):
         self.assertEqual(self.check([(a, 0.5), (b, 3.5), (c, 6.5)], cues, 0.08)[0], ["OK"] * 3)
         self.assertEqual(self.check([(a, 0.5), ([-v for v in b], 3.5), (c, 6.5)], cues)[0], ["OK"] * 3)  # polarity is no fault
         for laid, want, note in (([(b[:half], 3.5)], "CUT", "tail"), ([(gap, 3.5)], "CUT", "inside"), ([], "MISSING", "not found"),
-                                 ([(b, 4.0)], "MOVED", "4.00 s"), ([(b, 3.5), (b[:half], 9.5)], "REPEATED", "9.50 s")):
+                                 ([(b, 4.0)], "MOVED", "4.00 s"), ([(b, 3.5), (b[:half], 9.5)], "REPEATED", "9.50 s"),
+                                 ([(b, 3.5), (b[half:], 9.5)], "REPEATED", "9.45 s")):  # a fragment is named where it is heard, on a grid of 0.05 s
             got, rows = self.check([(a, 0.5), (c, 6.5)] + laid, cues)
-            self.assertEqual(got, ["OK", want, "OK"])
-            self.assertIn(note, rows[1]["note"])
+            self.assertEqual((got, note in rows[1]["note"]), (["OK", want, "OK"], True), rows[1])
 
     def test_listed_lines_that_share_sound_are_not_each_others_repeats(self):
         a, b, c = self.lines
@@ -110,6 +110,9 @@ class TestLineCheck(unittest.TestCase):
                      '[{"start": "NaN", "file": "l0.wav"}]', '[{"start": 0, "file": "gone.wav"}]'):
             self.check([], text, mix=self.tmp / "l0.wav", code=2)
         self.check([], [(0, "l0.wav")], mix=self.tmp / "gone.wav", code=2)
+        subprocess.run("ffmpeg -v error -i l0.wav -f flac - > pipe.flac", shell=True, cwd=self.tmp, check=True)  # its header gives no length
+        self.check([], [(0, "pipe.flac")], mix=self.tmp / "l0.wav", code=2, said='add "seconds"')
+        self.check([], '[{"start": 0, "file": "pipe.flac", "seconds": 2.4}]', mix=self.tmp / "l0.wav", code=0)
         self.check([], "\ufeff" + '[{"start": 0, "file": "l0.wav"}]', mix=self.tmp / "l0.wav", code=0)
 
     def test_sound_ffmpeg_does_not_decode_whole_gives_its_error_and_no_verdict(self):
@@ -117,13 +120,12 @@ class TestLineCheck(unittest.TestCase):
         self.check(list(zip(self.lines, (0.5, 3.5, 6.5))), cues, code=0)
         for fault, said in (("killed l1.wav", "no message"), ("killed mix.wav", "mix.wav"), ("killed mix.f32", "mix.f32"), ("unstarted l1.wav", "memory")):
             self.check([], cues, mix=mix, code=2, fault=("-c", FAULT, *fault.split()), said=said)
-        for name in ("l1.wav", "mix.wav"):  # damaged for real: ffmpeg skips the bad part and still ends with 0
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", self.tmp / name, bad], check=True)
-            data = bad.read_bytes()
-            bad.write_bytes(data[:len(data) // 3] + bytes(len(data) // 3) + data[len(data) // 3 * 2:])
-            self.check([], [(t, f.replace(name, "bad.flac")) for t, f in cues], mix=bad if name == "mix.wav" else mix, code=2, said="[flac")
+        for name, kind, said in (("l1.wav", "flac", "[flac"), ("mix.wav", "flac", "[flac"), ("l1.wav", "matroska", "ended"), ("mix.wav", "matroska", "ended")):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", self.tmp / name, "-c:a", "flac", "-f", kind, bad], check=True)
+            data = bad.read_bytes()  # damaged for real, a hole or cut short: ffmpeg skips the bad part and still ends with 0
+            bad.write_bytes(data[:len(data) // 3] + (bytes(len(data) // 3) + data[len(data) // 3 * 2:] if kind == "flac" else b""))
+            self.check([], [(t, f.replace(name, "bad.flac")) for t, f in cues], mix=bad if name == "mix.wav" else mix, code=2, said=said)
         stream, data = self.tmp / "stream.wav", mix.read_bytes()  # no length in its header, as speech servers send it: no damage
         stream.write_bytes(data[:40] + b"\xff" * 4 + data[44:])
-        write(self.tmp / "silent.wav", [0.0] * RATE)
-        got, rows = self.check([], cues[:2] + [(6.5, "silent.wav")], mix=stream)
+        got, rows = self.check([], cues[:2] + [(6.5, write(self.tmp / "silent.wav", [0.0] * RATE).name)], mix=stream)
         self.assertEqual((got, rows[2]["note"]), (["OK", "OK", "MISSING"], "the line's own file holds no sound"))
