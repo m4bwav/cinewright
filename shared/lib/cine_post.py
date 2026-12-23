@@ -40,7 +40,6 @@ import importlib.util
 import json
 import math
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -136,7 +135,7 @@ def frames_rgb(path, size=(64, 36), fps=1.0, max_frames=12):
     if Path(path).suffix.lower() not in STILL_EXT:
         vf = "fps=%g,%s" % (fps, vf)
         args += ["-frames:v", str(max_frames)]
-    r = subprocess.run(args + ["-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    r = cine.spawn(args + ["-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
     if r.returncode != 0 or not r.stdout:
         raise SystemExit("ffmpeg could not read %s: %s" % (path, r.stderr.decode(errors="replace")[-300:]))
     n = w * h * 3
@@ -356,8 +355,8 @@ def plan_report(p, shots):
 def frames_all(path, size=(64, 36)):
     info = cine.probe(path)
     w, h = size
-    r = subprocess.run([cine.need_tool("ffmpeg"), "-v", "error", "-i", str(path), "-an", "-vf", "scale=%d:%d" % (w, h),
-                        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+    r = cine.spawn([cine.need_tool("ffmpeg"), "-v", "error", "-i", str(path), "-an", "-vf", "scale=%d:%d" % (w, h),
+                    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
     n = w * h * 3
     return [r.stdout[i:i + n] for i in range(0, len(r.stdout) - n + 1, n)], info["fps"]
 
@@ -503,8 +502,8 @@ def cut_rows(path):
 
 def signature(f, t0, t1):
     """Mean 64x36 grey picture of a row, one frame a second: two rows that look the same have close signatures."""
-    r = subprocess.run([cine.need_tool("ffmpeg"), "-v", "error", "-ss", "%.3f" % t0, "-t", "%.3f" % max(0.04, t1 - t0), "-i", str(f),
-                        "-vf", "fps=1,scale=64:36", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+    r = cine.spawn([cine.need_tool("ffmpeg"), "-v", "error", "-ss", "%.3f" % t0, "-t", "%.3f" % max(0.04, t1 - t0), "-i", str(f),
+                    "-vf", "fps=1,scale=64:36", "-f", "rawvideo", "-pix_fmt", "gray", "-"])
     fr = [r.stdout[i:i + 2304] for i in range(0, len(r.stdout) - 2303, 2304)] or [bytes(2304)]
     return [sum(x[k] for x in fr) / len(fr) for k in range(2304)]
 
