@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
 """cinewright line check: does every narration line play once, whole and on its cue in the finished mix?
 
-Run it; do not read it. Python 3.9+, standard library only, needs ffmpeg. No model.
   python scripts/line_check.py MIX cues.json [--runtime S] [--max-rate 1.4] [--late 0.15] [--json]
-
-MIX is the mix or the delivered film. cues.json is the list `cine.py voice fit` reads ({"start", "file"} per
-line, "text" optional); give the same --runtime and --max-rate, so a line that was sped up is looked for sped up.
-
-Per cue: OK; CUT (0.3 s or more of its speech is gone at its head, tail or inside); REPEATED (the recording also
-plays where no cue asks for it); MOVED (it plays, but not at its cue); MISSING; LISTEN (cannot tell: the bed is over
-it, or its speed is not known). Exit 0 when all are OK, 1 when not, 2 when the input cannot be used.
-
-Limits. A line sped up another way than `voice fit --filter` prints it (a filter before its atempo, another tool)
-matches only roughly: a whole one can get LISTEN, and a hole or a repeat of it can pass. A line slowed down, or sped up
-without the right --runtime, reads as MISSING. Not seen: a second copy within 0.15 s of the first, a stray fragment
-under about 0.5 s, another take of the same words, heavy effects or a changed pitch, how clear a line is. A bed near
-the voice's level brings LISTEN and hides faults. The mix is read in mono. A verdict says where to listen; it is no proof.
-
-The question is OrkasVideoStudio's (MIT, (c) 2026 Orkas), the method new: a matched filter proposes plays, the line's
-gain per window says which words are there, and each line found is taken out of the mix before others are looked for.
+Run it; do not read it. Python 3.9+, standard library, ffmpeg, no model. MIX is the mix or the delivered film. Give the cues.json, --runtime
+and --max-rate that `cine.py voice fit` got, so a line that was sped up is looked for sped up.
+Per cue: OK; CUT (0.3 s or more of its speech is gone at its head, tail or inside); REPEATED (the recording also plays where no cue asks for
+it); MOVED (it plays, but not at its cue); MISSING; LISTEN (cannot tell). A verdict says where to listen, it is no proof; its limits are in
+SKILL.md (Step 4) and references/audio-qc.md. Exit 0 when all are OK, 1 when not, 2 without verdicts when the input cannot be used or ffmpeg
+cannot decode a file whole. The question is OrkasVideoStudio's (MIT, (c) 2026 Orkas), the method new: a matched filter proposes plays, the
+line's gain per window says which words are there, and each line found is taken out of the mix before others are looked for.
 """
 # harvestwright: ishandutta2007-awesome-video-gen https://github.com/ishandutta2007/Awesome-Video-Gen tier - 2026-12-22
 import argparse
@@ -30,17 +20,16 @@ import sys
 import tempfile
 from itertools import accumulate, groupby
 from pathlib import Path
+from statistics import median_high as median
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from cine import need_tool, pcm, voice_fit  # noqa: E402  (synced runtime copy)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cine import need_tool, voice_fit  # noqa: E402  (synced runtime copy)
 
-RATE = 8000
+RATE, WIN, HOP = 8000, 800, 400  # samples a second, per window (0.1 s) and between windows
 EDGE = "highpass=f=500:poles=1"   # tilts speech and bed alike, so bass does not hide a line
 PIECE = 4 * RATE   # samples of line per matched filter
 PEAK = 9.0         # a play stands this many robust deviations over the rest of the filter's output
 SAME = 0.15        # plays closer than this are one play (echo, pitch side peaks)
-WIN, HOP = 800, 400  # samples per window (0.1 s) and between windows
 SPEECH_DROP = 25.0  # a window this far under the line's loud windows is a pause
 HEARD, HOLE = 0.35, 0.3  # gain under this share of the play's gain is not heard; so many seconds of that are a fault
 LIKE, LIKE_EXTRA = 0.35, 0.5    # correlation over the windows heard: at the cue, and anywhere else
@@ -53,26 +42,37 @@ def dot(a, b):
     return sum(x * y for x, y in zip(a, b))
 
 
-def starts(mix_file, line, tmp):
-    """(mix sample, polarity) at which the line's first sample would sit, for every play proposed, strongest first."""
+def ffmpeg(*args):
+    """What ffmpeg writes to its output. Sound it could not decode is no evidence about a line, so that ends the run."""
+    for strict in ([], ["-xerror"]):  # it can lose sound and still end with 0; -xerror tells that from harmless messages
+        r = subprocess.run([need_tool("ffmpeg"), "-v", "error", "-nostdin", *strict, *args, "-"], capture_output=True)
+        if r.returncode != 0:
+            raise SystemExit("ffmpeg could not decode %s (exit code %d): %s" % (args[args.index("-i") + 1], r.returncode,
+                             r.stderr.decode("utf-8", "replace").strip()[-900:] or "it gave no message"))
+        if not r.stderr:
+            break
+    return r.stdout
+
+
+def sound(path, af):
+    return [x / 32768.0 for x in array.array("h", ffmpeg("-i", str(path), "-vn", "-ac", "1", "-ar", str(RATE), "-af", af, "-f", "s16le"))]
+
+
+def starts(line, tmp):
+    """(mix sample, polarity) at which the line's first sample would sit, for every play in tmp/mix.f32, strongest first."""
     cuts, found = list(range(0, max(1, len(line) - PIECE // 4), PIECE)), []
     for at, end in zip(cuts, cuts[1:] + [len(line)]):
         if dot(line[at:end], line[at:end]) < 1e-6:
             continue
-        rev, raw = tmp / "piece.f32", ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i"]
+        rev, peaks, raw = tmp / "piece.f32", [], ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i"]
         rev.write_bytes(array.array("f", reversed(line[at:end])).tobytes())
-        r = subprocess.run([need_tool("ffmpeg"), "-v", "error", *raw, str(mix_file), *raw, str(rev),
-                            "-filter_complex", "[0:a][1:a]afir", "-f", "f32le", "-"], capture_output=True)
-        if r.returncode != 0:
-            raise SystemExit("ffmpeg afir failed: %s" % r.stderr.decode("utf-8", "replace").strip()[-400:])
-        out, peaks = array.array("f", r.stdout[:len(r.stdout) // 4 * 4])[end - at - 1:], []
+        out = array.array("f", ffmpeg(*raw, str(tmp / "mix.f32"), *raw, str(rev), "-filter_complex", "[0:a][1:a]afir", "-f", "f32le"))[end - at - 1:]
         for b in range(0, len(out), HOP):
             block = out[b:b + HOP]
             hi, lo = max(block), min(block)
             peaks.append((max(hi, -lo), b + block.index(hi if hi >= -lo else lo) - at, 1 if hi >= -lo else -1))
-        quiet = sorted(p[0] for p in peaks)
-        mid = quiet[len(quiet) // 2]
-        bar = mid + PEAK * 1.4826 * sorted(abs(p - mid) for p in quiet)[len(quiet) // 2]
+        mid = median(p[0] for p in peaks)
+        bar = mid + PEAK * 1.4826 * median(abs(p[0] - mid) for p in peaks)
         found += [(top / bar, k, sign) for top, k, sign in peaks if top > bar > 0]
     kept = []
     for _, k, sign in sorted(found, reverse=True):
@@ -90,23 +90,19 @@ def windows(line):
 
 def play(mix, line, speech, k, sign):
     """The line laid at mix sample k: per speech window heard (1), gone (0) or cannot tell (None)."""
-    stats, gains = [], []
+    stats = []
     for i in speech:
         a, b = line[i:i + WIN], mix[max(0, k + i):max(0, k + i + WIN)]
         b = b if len(b) == WIN else [0.0] * WIN
         stats.append((sign * dot(a, b), dot(a, a), dot(b, b)))
-    for j in range(len(stats)):  # median of three
-        near = sorted(ab / aa for ab, aa, _ in stats[max(0, j - 1):j + 2])
-        gains.append(near[len(near) // 2])
-    good = sorted(g for g in gains if g >= max(gains) / 2 > 0) or [0.0]
-    level = good[len(good) // 2]
+    gains = [median(ab / aa for ab, aa, _ in stats[max(0, j - 1):j + 2]) for j in range(len(stats))]
+    level = median([g for g in gains if g >= max(gains) / 2 > 0] or [0.0])
     hit = [g >= HEARD * level > 0 for g in gains]
     marks = [1 if h else None for h in hit]
-    for h, run in groupby(range(len(hit)), key=lambda j: hit[j]):  # gone only when the whole stretch says so
-        run = list(run)
+    for run in [list(r) for h, r in groupby(range(len(hit)), key=lambda j: hit[j]) if not h]:  # gone only when the whole stretch says so
         ab, aa, bb = (sum(stats[j][n] for j in run) for n in range(3))
         err = math.sqrt(20.0 * max(0.0, bb - ab * ab / aa) / (len(run) * WIN * aa))  # 20 samples count as one free one
-        if not h and ab / aa + 1.5 * err < HEARD * level:
+        if ab / aa + 1.5 * err < HEARD * level:
             marks[run[0]:run[-1] + 1] = [0] * len(run)
     ab, aa, bb = (sum(s[n] for s, h in zip(stats, hit) if h) for n in range(3))
     return {"k": k, "sign": sign, "marks": marks, "level": level, "heard": sum(hit) * HOP / RATE,
@@ -116,8 +112,7 @@ def play(mix, line, speech, k, sign):
 def take_out(mix, line, speech, p):
     """Subtract a play from the mix where it is heard."""
     spots = [(line[i:i + WIN], p["k"] + i) for i, m in zip(speech, p["marks"]) if m == 1]
-    gains = [dot(a, mix[at:at + WIN]) / dot(a, a) for a, at in spots]
-    for (a, at), g in zip(spots, gains):
+    for a, at, g in [(a, at, dot(a, mix[at:at + WIN]) / dot(a, a)) for a, at in spots]:
         for n in range(WIN):
             mix[at + n] -= g * FADE[n] * a[n]
 
@@ -130,18 +125,15 @@ def shifted(mix, line, speech, k):
         aa, power = dot(a, a), [0.0] + list(accumulate(x * x for x in b))
         best.append(max([abs(dot(a, b[d:d + WIN])) / math.sqrt(aa * (power[d + WIN] - power[d]) + 1e-9)
                          for d in range(0, len(b) - WIN + 1, 2)] or [0.0]))
-    marks = []
-    for j in range(len(best)):
-        near = sorted(best[max(0, j - 2):j + 3])
-        marks.append(1 if near[len(near) // 2] >= THERE else 0 if near[len(near) // 2] <= ABSENT else None)
-    return marks
+    best = [median(best[max(0, j - 2):j + 3]) for j in range(len(best))]
+    return [1 if x >= THERE else 0 if x <= ABSENT else None for x in best]
 
 
 def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
     cues = sorted(cues, key=lambda c: float(c["start"]))
-    mix = pcm(mix_path, RATE, EDGE)
+    mix = sound(mix_path, EDGE)
     if not mix:
-        raise SystemExit("%s: no such file, or no sound in it" % mix_path)
+        raise SystemExit("%s: no sound in it" % mix_path)
     fits = [r["rate"] for r in voice_fit(cues, runtime or len(mix) / RATE, max_rate=max_rate)]
     mix = [0.0] * PIECE + mix + [0.0] * PIECE
     late, known, rows, extras = late * RATE, {}, [], []
@@ -149,14 +141,13 @@ def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
         (Path(d) / "mix.f32").write_bytes(array.array("f", mix).tobytes())
         for c, fit in zip(cues, fits):
             row = {"cue": PIECE + float(c["start"]) * RATE, "path": Path(c["file"]).resolve(), "ways": [], "near": None, "traces": False,
-                   "moved": None, "again": [], "rough": False, "out": {"start": float(c["start"]), "file": c["file"], "text": str(c.get("text") or "")}}
+                   "moved": [], "again": [], "rough": False, "out": {"start": float(c["start"]), "file": c["file"], "text": str(c.get("text") or "")}}
             for r in ([fit, 1.0] if fit > 1.0005 else [1.0]):  # sped up by `voice fit`, or laid in as recorded
                 if (row["path"], r) not in known:
-                    line = pcm(c["file"], RATE, ("atempo=%.4f," % r if r > 1.0005 else "") + EDGE)
+                    line = sound(c["file"], ("atempo=%.4f," % r if r > 1.0005 else "") + EDGE)
                     line += [0.0] * (WIN - len(line))
                     speech = windows(line)
-                    known[row["path"], r] = {"rate": r, "line": line, "speech": speech, "seconds": len(speech) * HOP / RATE,
-                                             "seen": starts(Path(d) / "mix.f32", line, Path(d))}
+                    known[row["path"], r] = {"rate": r, "line": line, "speech": speech, "seconds": len(speech) * HOP / RATE, "seen": starts(line, Path(d))}
                 way = known[row["path"], r]
                 row["ways"].append(way)
                 for k, sign in way["seen"]:
@@ -184,13 +175,11 @@ def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
                 if m != 0:
                     a, b = max(0, row["k"] + i - SHIFT), min(len(rest), row["k"] + i + WIN + SHIFT)
                     rest[a:b] = [0.0] * max(0, b - a)
-    usual = sorted(r["near"]["level"] for r in rows if r["near"])
-
+    usual = median([r["near"]["level"] for r in rows if r["near"]] or [0.0])
     def extra(way, k, sign, own):
         p = dict(play(rest, way["line"], way["speech"], k, sign), way=way, own=own)
-        floor = own[0]["near"]["level"] if own[0]["near"] else usual[len(usual) // 2] if usual else 0.0
+        floor = own[0]["near"]["level"] if own[0]["near"] else usual
         return p if p["like"] >= LIKE_EXTRA and p["heard"] >= min(MIN_PLAY, 0.6 * way["seconds"]) and p["level"] >= FAINT * floor else None
-
     for (path, _), way in known.items():
         own = [r for r in rows if r["path"] == path]
         extras += [extra(way, k, sign, own) for k, sign in way["seen"] if all(abs(k - r["cue"]) > late for r in own)]
@@ -199,13 +188,8 @@ def check(mix_path, cues, runtime=None, max_rate=1.4, late=0.15):
         if p:
             take_out(rest, p["way"]["line"], p["way"]["speech"], p)
             lost = [r for r in p["own"] if not r["near"] and not r["moved"]]
-            if lost:
-                lost[0]["moved"] = p
-            else:
-                p["own"][0]["again"].append(p)
-    for row in rows:
-        row["out"].update(judge(row, runtime is None and row is rows[-1]))
-    return [r["out"] for r in rows]
+            (lost[0]["moved"] if lost else p["own"][0]["again"]).append(p)
+    return [dict(r["out"], **judge(r, runtime is None and r is rows[-1])) for r in rows]
 
 
 def judge(row, unknown):
@@ -213,27 +197,23 @@ def judge(row, unknown):
     def when(p, i=0):
         return "%.2f s" % ((p["k"] + i - PIECE) / RATE)
     near, way, marks, speech = row["near"], row["way"], row["marks"], row["way"]["speech"]
-    out = {"rate": way["rate"], "plays": [round((p["k"] - PIECE) / RATE, 2) for p in [near or row["moved"]] + row["again"] if p]}
-    if not speech:
-        return dict(out, verdict="MISSING", note="the line's own file holds no sound")
-    if row["again"]:
-        return dict(out, verdict="REPEATED", note="also plays at " + ", ".join(when(p) for p in row["again"]))
-    if row["moved"]:
-        return dict(out, verdict="MOVED", note="plays at %s, not at its cue" % when(row["moved"]))
-    if unknown and way["rate"] > 1.0005 and 0 in marks:
-        return dict(out, verdict="LISTEN", note="found in part or not at all; its speed is a guess without --runtime")
-    if 1 not in marks:
-        if row["traces"] or None in marks:
-            return dict(out, verdict="LISTEN", note="only traces of it at its cue: the bed is over it, or most of it is gone")
-        return dict(out, verdict="MISSING", note="not found at x%.2f speed: absent, buried, or laid at another speed" % way["rate"])
-    first, last, gone, dim = marks.index(1), len(marks) - 1 - marks[::-1].index(1), [], []
-    for heard, run in groupby(range(len(marks)), key=lambda j: marks[j] == 1):
-        run = list(run)
+    out = {"rate": way["rate"], "plays": [round((p["k"] - PIECE) / RATE, 2) for p in ([near] if near else row["moved"]) + row["again"]]}
+    for applies, verdict, note in (  # the first that applies
+            (not speech, "MISSING", "the line's own file holds no sound"),
+            (row["again"], "REPEATED", "also plays at " + ", ".join(when(p) for p in row["again"])),
+            (row["moved"], "MOVED", "plays at %s, not at its cue" % "".join(when(p) for p in row["moved"])),
+            (unknown and way["rate"] > 1.0005 and 0 in marks, "LISTEN", "found in part or not at all; its speed is a guess without --runtime"),
+            (1 not in marks and (row["traces"] or None in marks), "LISTEN", "only traces of it at its cue: the bed is over it, or most of it is gone"),
+            (1 not in marks, "MISSING", "not found at x%.2f speed: absent, buried, or laid at another speed" % way["rate"])):
+        if applies:
+            return dict(out, verdict=verdict, note=note)
+    gone, dim = [], []
+    for run in [list(r) for heard, r in groupby(range(len(marks)), key=lambda j: marks[j] == 1) if not heard]:
         none = [j for j in run if marks[j] == 0]
-        if not heard and (len(none) + 1) * HOP / RATE >= (2 * HOLE if row["rough"] else HOLE):
-            gone.append("%s: %.2f s of speech not heard, from %s of the mix" % ("head" if run[0] < first else "tail" if run[0] > last else "inside",
+        if (len(none) + 1) * HOP / RATE >= (2 * HOLE if row["rough"] else HOLE):
+            gone.append("%s: %.2f s of speech not heard, from %s of the mix" % ("head" if run[0] == 0 else "tail" if run[-1] == len(marks) - 1 else "inside",
                         (len(none) + 1) * HOP / RATE, when(row, speech[none[0]])))
-        elif not heard and (len(run) + 1) * HOP / RATE >= HOLE:
+        elif (len(run) + 1) * HOP / RATE >= HOLE:
             dim.append("%.2f s from %s" % ((len(run) + 1) * HOP / RATE, when(row, speech[run[0]])))
     if gone:
         return dict(out, verdict="CUT", note="; ".join(gone))
@@ -267,16 +247,12 @@ def main(argv=None):
     sys.stdout.reconfigure(errors="replace")
     try:
         rows = check(a.mix, read_cues(a.cues), a.runtime, a.max_rate, a.late)
-    except SystemExit as e:  # also how cine's helpers report a tool or a file that fails
+    except (SystemExit, OSError) as e:  # also how cine's helpers report a tool or a file that fails
         print(e, file=sys.stderr)
         return 2
     good = sum(r["verdict"] == "OK" for r in rows)
-    if a.json:
-        print(json.dumps(rows, indent=2))
-    else:
-        for r in rows:
-            print("%7.2fs %-8s %s%s" % (r["start"], r["verdict"], r["text"][:48] or Path(r["file"]).name, "  (%s)" % r["note"] if r["note"] else ""))
-        print("line check: %d of %d OK" % (good, len(rows)))
+    text = ["%7.2fs %-8s %s%s" % (r["start"], r["verdict"], r["text"][:48] or Path(r["file"]).name, "  (%s)" % r["note"] if r["note"] else "") for r in rows]
+    print(json.dumps(rows, indent=2) if a.json else "\n".join(text + ["line check: %d of %d OK" % (good, len(rows))]))
     return 0 if good == len(rows) else 1
 
 

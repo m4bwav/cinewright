@@ -12,9 +12,20 @@ import unittest
 import wave
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-TOOL = REPO / "plugins" / "cinewright-craft" / "skills" / "cinewright-sound" / "scripts" / "line_check.py"
+TOOL = Path(__file__).resolve().parent.parent / "plugins" / "cinewright-craft" / "skills" / "cinewright-sound" / "scripts" / "line_check.py"
 RATE = 16000
+FAULT = """import runpy, subprocess, sys
+real, (kind, name), sys.argv = subprocess.run, sys.argv[1:3], sys.argv[3:]
+def run(args, **kw):  # the ffmpeg call that reads the named file goes wrong
+    if name not in " ".join(args) or "-show_entries" in args:
+        return real(args, **kw)
+    if kind == "unstarted":
+        raise OSError("out of memory")
+    p = subprocess.Popen(args, stdout=subprocess.PIPE)
+    out, _, _ = p.stdout.read(9000), p.kill(), p.communicate()
+    return subprocess.CompletedProcess(args, p.returncode or 1, out, b"")
+subprocess.run = run
+runpy.run_path(sys.argv[0], run_name="__main__")"""
 
 
 def syllables(seed, seconds):
@@ -24,8 +35,7 @@ def syllables(seed, seconds):
         n, f, bend = int(rnd.uniform(0.14, 0.24) * RATE), rnd.uniform(110, 240), rnd.uniform(-60, 60)
         tones = [rnd.uniform(0.1, 1) for _ in range(12)]
         for i in range(n):
-            phase = 2 * math.pi * (f + bend * i / n / 2) * i / RATE
-            v = sum(a * math.sin(phase * (h + 1)) for h, a in enumerate(tones)) / 12 + rnd.gauss(0, 0.05)
+            v = sum(a * math.sin(2 * math.pi * (f + bend * i / n / 2) * i / RATE * (h + 1)) for h, a in enumerate(tones)) / 12 + rnd.gauss(0, 0.05)
             out.append(0.5 * v * math.sin(math.pi * i / n) ** 0.5)
         out += [0.0] * int(0.03 * RATE)
     return out[:int(seconds * RATE)]
@@ -42,23 +52,22 @@ def write(path, x):
 class TestLineCheck(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(tmp.cleanup)
-        cls.tmp = Path(tmp.name)
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.addClassCleanup(shutil.rmtree, cls.tmp)
         cls.lines = [syllables(s, 2.4) for s in (1, 2, 3)]
         cls.files = [write(cls.tmp / ("l%d.wav" % i), x).name for i, x in enumerate(cls.lines)]
 
-    def check(self, laid, cues, bed=0.02, code=None, mix=None):
+    def check(self, laid, cues, bed=0.02, code=None, mix=None, fault=(), said=""):
         random.seed(9)  # laid: (samples, start) over a bed; cues: (start, file) or the text of the file
         out = [bed * (math.sin(1382 * i / RATE) + math.sin(8294 * i / RATE)) + random.gauss(0, bed / 4) for i in range(13 * RATE)]
         for x, t in laid:
             for i, v in enumerate(x[:len(out) - int(t * RATE)]):
                 out[int(t * RATE) + i] += 0.7 * v
-        text = cues if isinstance(cues, str) else json.dumps([{"start": t, "file": f} for t, f in cues])
-        (self.tmp / "cues.json").write_text(text, encoding="utf-8")
-        r = subprocess.run([sys.executable, str(TOOL), str(mix or write(self.tmp / "mix.wav", out)), str(self.tmp / "cues.json"), "--json"],
+        (self.tmp / "cues.json").write_text(cues if isinstance(cues, str) else json.dumps([{"start": t, "file": f} for t, f in cues]), encoding="utf-8")
+        r = subprocess.run([sys.executable, *fault, str(TOOL), str(mix or write(self.tmp / "mix.wav", out)), str(self.tmp / "cues.json"), "--json"],
                            capture_output=True, text=True, encoding="utf-8")
         self.assertNotIn("Traceback", r.stderr)
+        self.assertIn(said, r.stderr)
         rows = json.loads(r.stdout or "[]")
         self.assertEqual(r.returncode, code if code is not None else int(any(x["verdict"] != "OK" for x in rows)), r.stdout + r.stderr)
         return [x["verdict"] for x in rows], rows
@@ -102,3 +111,19 @@ class TestLineCheck(unittest.TestCase):
             self.check([], text, mix=self.tmp / "l0.wav", code=2)
         self.check([], [(0, "l0.wav")], mix=self.tmp / "gone.wav", code=2)
         self.check([], "\ufeff" + '[{"start": 0, "file": "l0.wav"}]', mix=self.tmp / "l0.wav", code=0)
+
+    def test_sound_ffmpeg_does_not_decode_whole_gives_its_error_and_no_verdict(self):
+        cues, mix, bad = list(zip((0.5, 3.5, 6.5), self.files)), self.tmp / "mix.wav", self.tmp / "bad.flac"
+        self.check(list(zip(self.lines, (0.5, 3.5, 6.5))), cues, code=0)
+        for fault, said in (("killed l1.wav", "no message"), ("killed mix.wav", "mix.wav"), ("killed mix.f32", "mix.f32"), ("unstarted l1.wav", "memory")):
+            self.check([], cues, mix=mix, code=2, fault=("-c", FAULT, *fault.split()), said=said)
+        for name in ("l1.wav", "mix.wav"):  # damaged for real: ffmpeg skips the bad part and still ends with 0
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", self.tmp / name, bad], check=True)
+            data = bad.read_bytes()
+            bad.write_bytes(data[:len(data) // 3] + bytes(len(data) // 3) + data[len(data) // 3 * 2:])
+            self.check([], [(t, f.replace(name, "bad.flac")) for t, f in cues], mix=bad if name == "mix.wav" else mix, code=2, said="[flac")
+        stream, data = self.tmp / "stream.wav", mix.read_bytes()  # no length in its header, as speech servers send it: no damage
+        stream.write_bytes(data[:40] + b"\xff" * 4 + data[44:])
+        write(self.tmp / "silent.wav", [0.0] * RATE)
+        got, rows = self.check([], cues[:2] + [(6.5, "silent.wav")], mix=stream)
+        self.assertEqual((got, rows[2]["note"]), (["OK", "OK", "MISSING"], "the line's own file holds no sound"))
