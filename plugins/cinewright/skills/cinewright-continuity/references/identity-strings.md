@@ -33,6 +33,7 @@ sources: ["Pat P. Miller, Script Supervising and Film Continuity, 3rd ed., 1999"
 ## Verify
 
 - `continuity diff` reports IDENTITY or WARDROBE when a card's copy differs from the bible by one character.
+- `python scripts/bible_words.py <project>` lists characters whose identity string names clothes. A garment there stays in every prompt after a costume change.
 
 ## Notes
 
