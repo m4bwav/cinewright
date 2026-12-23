@@ -9,4 +9,4 @@ Ledger: chains.json.
 - Note: PR #118 was merged before CI finished (branch has no required checks); checks later passed. Consider requiring checks on cinewright master.
 
 Waiting askwright sets: none.
-Restart (only if new chains are added): Execute D:/m4bwa/Claude/Projects/Ai/cinewright/ai-docs/chains/video-analysis/build/manager-prompt.md
+Restart (only if new chains are added): Execute ai-docs/chains/video-analysis/build/manager-prompt.md

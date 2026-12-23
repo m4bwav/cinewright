@@ -56,7 +56,7 @@
     },
     {
       "date": "2026-10-15",
-      "m": "major",
+      "m": 0.6,
       "interval_after": 30,
       "note": "critic research R-20261015-1: qc judge, qc agree, standing claims, four entries"
     },
