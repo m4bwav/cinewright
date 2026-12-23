@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20261222-3 · 2026-12-22 · Clothes in an identity string are named by a script; what carries state between shots (0.6.44)
+- because: R-20261222-2
+- files: scripts/bible_words.py (new), SKILL.md (step 1), references/identity-strings.md (Verify), references/ai-continuity.md (one rule), ../../../../CODEMAP.md, tests/test_cine.py, version fields
+- An identity string goes into every prompt word for word, so a garment left in it stays after a costume change. `bible_words.py <project>` names it (exit 1 when it finds any, 2 when a file cannot be read). On eight stories it was not written on, it flagged none of 29 clean strings and found the garment in 23 of 25 outfits.
+
 ### C-20261222-2 · 2026-12-22 · Longest take in chain-models; two lessons no longer share an id (0.6.42)
 - because: R-20261222-1
 - files: references/chain-models.md (15 s on MiniMax H3, 30 to 60 s on some hosted models), LEARNINGS.md (`one-sun-per-exterior` is L-010; L-008 stays with the older lesson)

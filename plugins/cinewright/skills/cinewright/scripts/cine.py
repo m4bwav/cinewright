@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# copied from shared/lib/cine.py sha256:506b510bf14f497232dd98a92fa11fb7f02079a3b7d2c13626823fee52ddf3ce; edit the source
+# copied from shared/lib/cine.py sha256:700036f9f9889947b8c343118a4d309bfe2a29adc589d173c0dbb3f43aa39e9f; edit the source
 """cinewright runtime CLI: kb, cards, compile, continuity, qc, takes, voice.
 
 Run it; do not read it. Python 3.9+, standard library only.
@@ -1794,8 +1794,13 @@ def need_tool(name):
     return exe
 
 
+def spawn(args, **text):
+    """Start a program without the caller's input: ffmpeg would take its keys from there."""
+    return subprocess.run(args, capture_output=True, stdin=subprocess.DEVNULL, **text)
+
+
 def run_tool(args):
-    r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = spawn(args, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise SystemExit("%s failed (%d): %s" % (Path(args[0]).name, r.returncode, r.stderr.strip()[-600:]))
     return r
@@ -1857,8 +1862,8 @@ def loud_target(a):
 
 
 def loudness(path):
-    r = subprocess.run([need_tool("ffmpeg"), "-nostats", "-hide_banner", "-i", str(path), "-filter_complex",
-                        "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = spawn([need_tool("ffmpeg"), "-nostats", "-hide_banner", "-i", str(path), "-filter_complex",
+               "ebur128=peak=true", "-f", "null", "-"], encoding="utf-8", errors="replace")
     tail = r.stderr[r.stderr.rfind("Summary:"):] if "Summary:" in r.stderr else ""
     i = re.search(r"I:[\s]+(-?[\d.]+|-inf) LUFS", tail)
     if r.returncode != 0 or not i:
@@ -2124,19 +2129,22 @@ def frame_motion(clip, diff=True):
     return [(float(t), float(y)) for t, y in re.findall(r"pts_time:([\d.]+)\s+\S+YAVG=([\d.]+)", r.stdout)]
 
 
+def samples(raw):
+    """16-bit sound bytes as numbers from -1 to 1."""
+    import array
+    a = array.array("h")
+    a.frombytes(raw[:len(raw) // 2 * 2])
+    if sys.byteorder == "big":
+        a.byteswap()
+    return [x / 32768.0 for x in a]
+
+
 def pcm(clip, rate=8000, af=None):
     args = [need_tool("ffmpeg"), "-v", "error", "-i", str(clip), "-vn", "-ac", "1", "-ar", str(rate)]
     if af:
         args += ["-af", af]
-    r = subprocess.run(args + ["-f", "s16le", "-"], capture_output=True)
-    if r.returncode != 0:
-        return []
-    import array
-    a = array.array("h")
-    a.frombytes(r.stdout[:len(r.stdout) // 2 * 2])
-    if sys.byteorder == "big":
-        a.byteswap()
-    return [x / 32768.0 for x in a]
+    r = spawn(args + ["-f", "s16le", "-"])
+    return [] if r.returncode else samples(r.stdout)
 
 
 def window_db(x, rate=8000, win=0.1):
@@ -2553,15 +2561,10 @@ def voice_pcm(path, start=None, end=None):
     if end is not None:
         args += ["-to", "%.3f" % end]
     args += ["-i", str(path), "-vn", "-ac", "1", "-ar", str(VOICE_RATE), "-af", "highpass=f=60", "-f", "s16le", "-"]
-    r = subprocess.run(args, capture_output=True)
+    r = spawn(args)
     if r.returncode != 0:
         raise SystemExit("ffmpeg could not read audio from %s: %s" % (path, r.stderr.decode("utf-8", "replace").strip()[-300:]))
-    import array
-    a = array.array("h")
-    a.frombytes(r.stdout[:len(r.stdout) // 2 * 2])
-    if sys.byteorder == "big":
-        a.byteswap()
-    return [x / 32768.0 for x in a]
+    return samples(r.stdout)
 
 
 def f0_track(x, frame=0.04, hop=0.02, thresh=0.3, gate_db=35.0):

@@ -56,7 +56,7 @@ def words_check(clip, lines, lang=None, cap=CAP, vw=None):
         run_tool([need_tool("ffmpeg"), "-v", "error", "-y", "-i", str(clip), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
         args = [sys.executable, str(vw), "words", str(wav), "--transcribe", "--json", "--max", str(cap), "--text", " ".join(lines)]
         r = subprocess.run(args + (["--lang", lang] if lang else []), capture_output=True, text=True,
-                           encoding="utf-8", errors="replace")
+                           encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     finally:
         shutil.rmtree(str(tmp), ignore_errors=True)
     rows = []

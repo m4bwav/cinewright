@@ -50,7 +50,7 @@ def tiny_frames(clip, pix="gray", start=None, end=None, every=1):
     if every > 1:
         vf = "framestep=%d,%s" % (every, vf)
     args += ["-i", str(clip), "-vf", vf, "-fps_mode", "passthrough", "-pix_fmt", pix, "-f", "rawvideo", "-"]
-    r = subprocess.run(args, capture_output=True)
+    r = subprocess.run(args, capture_output=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         raise SystemExit("ffmpeg could not read %s: %s" % (clip, r.stderr.decode("utf-8", "replace").strip()[-300:]))
     n = PW * PH * (1 if pix == "gray" else 3)

@@ -78,7 +78,7 @@ def _median(v):
 
 def _ebur_short_max(path):
     r = subprocess.run([need_tool("ffmpeg"), "-nostats", "-hide_banner", "-i", str(path), "-vn", "-filter_complex",
-                        "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+                        "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     vals = [float(x) for x in re.findall(r"\sS:\s*(-?[\d.]+)", r.stderr)]
     vals = [v for v in vals if v > -70]
     return max(vals) if vals else None
