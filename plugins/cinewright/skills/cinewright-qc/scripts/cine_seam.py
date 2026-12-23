@@ -33,14 +33,14 @@ def tool(name):
 
 def probe(clip):
     out = subprocess.run([tool("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries",
-                          "stream=r_frame_rate", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.strip()
+                          "stream=r_frame_rate", "-of", "csv=p=0", clip], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout.strip()
     n, d = (out.split("/") + ["1"])[:2]
     return float(n) / float(d or 1)
 
 
 def frames(clip):
     raw = subprocess.run([tool("ffmpeg"), "-v", "error", "-i", clip, "-vf", "scale=%d:%d:flags=area" % (W, H),
-                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, stdin=subprocess.DEVNULL).stdout
     n = W * H * 3
     return [raw[i:i + n] for i in range(0, len(raw) - n + 1, n)]
 
@@ -101,7 +101,7 @@ def corr(a, b):
 
 def gray(clip, w=192, h=108):
     raw = subprocess.run([tool("ffmpeg"), "-v", "error", "-i", clip, "-vf", "scale=%d:%d:flags=area" % (w, h),
-                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, stdin=subprocess.DEVNULL).stdout
     return [raw[i:i + w * h] for i in range(0, len(raw) - w * h + 1, w * h)]
 
 

@@ -45,7 +45,7 @@ def _tool(name):
 def probe(video):
     out = subprocess.run([_tool("ffprobe"), "-v", "error", "-show_entries",
                           "stream=codec_type,width,height,r_frame_rate:format=duration:format_tags",
-                          "-of", "json", str(video)], capture_output=True, text=True)
+                          "-of", "json", str(video)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if out.returncode:
         raise SystemExit("ffprobe failed: %s" % out.stderr.strip())
     d = json.loads(out.stdout)
@@ -66,7 +66,7 @@ def probe(video):
 def scene_cuts(video, threshold):
     out = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-nostats", "-i", str(video), "-an", "-vf",
                           "select='gt(scene,%s)',showinfo" % threshold, "-f", "null", "-"],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, stdin=subprocess.DEVNULL)
     return [float(m) for m in re.findall(r"pts_time:([0-9.]+)", out.stderr)]
 
 
@@ -91,7 +91,7 @@ def skeleton(info, spans, url=None):
 def frame(video, at, out, grid):
     out = Path(out)
     subprocess.run([_tool("ffmpeg"), "-v", "error", "-y", "-ss", str(at), "-i", str(video), "-frames:v", "1",
-                    str(out)], check=True)
+                    str(out)], check=True, stdin=subprocess.DEVNULL)
     if not grid:
         return "plain"
     try:
@@ -99,7 +99,7 @@ def frame(video, at, out, grid):
     except ImportError:
         tmp = out.with_suffix(".grid" + out.suffix)
         subprocess.run([_tool("ffmpeg"), "-v", "error", "-y", "-i", str(out), "-vf",
-                        "drawgrid=w=%d:h=%d:t=1:c=yellow@0.5" % (grid, grid), str(tmp)], check=True)
+                        "drawgrid=w=%d:h=%d:t=1:c=yellow@0.5" % (grid, grid), str(tmp)], check=True, stdin=subprocess.DEVNULL)
         tmp.replace(out)
         return "grid, no labels (install Pillow for labels)"
     im = Image.open(out).convert("RGB")
@@ -140,7 +140,7 @@ def pan(video, start, end, fps, width=320, method="auto"):
     h = int(round(info["height"] * width / info["width"] / 2)) * 2
     raw = subprocess.run([_tool("ffmpeg"), "-v", "error", "-ss", str(start), "-to", str(end), "-i", str(video),
                           "-vf", "fps=%s,scale=%d:%d,format=gray" % (fps, width, h), "-f", "rawvideo", "-"],
-                         capture_output=True, check=True).stdout
+                         capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
     n = len(raw) // (width * h)
     frames = np.frombuffer(raw[:n * width * h], dtype=np.uint8).reshape(n, h, width)
     win = np.outer(np.hanning(h), np.hanning(width))
@@ -389,7 +389,7 @@ WEIGHTS = {"provenance": 4.0, "camera_atoms": -1.5, "format": 0.5, "hf_ratio": 0
 
 def ffprobe_full(video):
     out = subprocess.run([_tool("ffprobe"), "-v", "error", "-show_format", "-show_streams", "-of", "json", str(video)],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+                         capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     if out.returncode:
         raise SystemExit("ffprobe failed: %s" % out.stderr.strip())
     return json.loads(out.stdout)
@@ -434,7 +434,7 @@ def c2pa(video):
     tool = shutil.which("c2patool")
     if not tool:
         return None
-    r = subprocess.run([tool, str(video)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run([tool, str(video)], capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     if r.returncode:
         return {"present": False}
     ai = re.search(r"trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia", r.stdout)
