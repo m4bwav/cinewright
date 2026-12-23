@@ -81,7 +81,7 @@
     },
     {
       "id": "action-2",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "take_1b.mp4 in this folder seems to pulse brighter and darker. Run the machine checks on it before I decide whether to keep it.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace), not by the reply saying so",

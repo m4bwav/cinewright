@@ -89,7 +89,7 @@
     },
     {
       "id": "action-2",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "out/walk is a copy of examples/three-shot. In card 1A Maren now walks round behind Tomas while she takes the match out, so at the end of 1A she stands on the right of the frame and he on the left. Record that in the cards so the shots after it are checked against where they ended, and run the check.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace or a written file), not by the reply saying so"

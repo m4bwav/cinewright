@@ -45,7 +45,7 @@
     },
     {
       "id": "action-1",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "fixture": "repo",
       "prompt": "I re-read Wan 2.2's official repository page today (https://github.com/Wan-Video/Wan2.2) and nothing in our Wan model card has changed. Record that check in this cinewright checkout's knowledge base.",
       "expectations": [

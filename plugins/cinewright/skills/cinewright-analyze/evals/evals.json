@@ -70,7 +70,7 @@
     },
     {
       "id": "action-1",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "examples/film-notation/room1.measure.json has the points I read off a frame of a fan film. How wide, tall and deep is that room in character heights?",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace), not by the reply saying so",

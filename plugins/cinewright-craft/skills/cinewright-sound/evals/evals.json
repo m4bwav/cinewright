@@ -128,7 +128,7 @@
     },
     {
       "id": "outcome-2",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "My short goes to a European TV channel that asks for EBU R128. The finished mix measures -23.0 LUFS and the dialogue stem on its own measures -31.5 LUFS. The lines are hard to hear at home. Should I just raise the dialogue until it matches the mix?",
       "files": [],
       "expectations": [
