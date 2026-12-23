@@ -64,6 +64,13 @@ Best sources: makers' model, price and deprecation pages, then their prompt guid
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20261223-2 · 2026-12-23 · Practice: the host sets the price, not only the model
+- Summary: the nine cards with a price, against a reseller's list of 201 video models: other hosts ask 0.55 to 2.4 times the maker's price (one figure at 0.2 is not confirmed). fal sells HappyWan at half price until 2027-01-14. That list gives one figure per size and hides offers that end, regions, the silent rate (Veo 3.1 at 0.20) and longer clips (a 10 s Luma clip costs three times a 5 s one), so read the host's page.
+- Track: practice
+- Sources: https://videorouter.sh/pricing-index.json (reseller), https://github.com/synvia-corp/Awesome-AI-Video-Models, https://fal.ai/models/bytedance/seedance-2.5/text-to-video, https://fal.ai/models/alibaba/happy-wan/text-to-video
+- Magnitude: minor
+- Applied: references/model-choice.md
+
 ### R-20261222-9 · 2026-12-22 · Practice: worked examples in the prompt of hosted video models
 - Summary: "Video models are in-context learners" (Google DeepMind, 2026-11-29) gives unmodified Omni 1.1 Flash and Seedance 2.5 finished examples beside a full text rule. On a colour change Omni cannot do from text, one example cut the error in 31 of 32 layouts on stills and, by our count of its Table 1, in 21 of 32 on one-second video: all 12 edit layouts gained, and 8 of the 9 that ended worse with four examples than with none asked the model to fill a blank region. Examples also made best-of-N sampling pay more, with the pick made against the true answer, so that is an upper bound.
 - Limits: written by the maker of one of the two models; we found no control with a wrong or unrelated example, so part of the gain may come from any extra picture; no intervals in Table 1; Omni 1.2 not tested.
