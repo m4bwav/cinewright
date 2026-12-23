@@ -102,7 +102,7 @@
     },
     {
       "id": "action-2",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "The cut is locked. out/grade holds two rendered shots of scene 1, 1A.mp4 and 1B.mp4. The video model let the exposure creep brighter through each shot; the story does not call for it. Fix the creep inside each shot before the scene match, and put the fixed copies in out/grade/stable.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace), not by the reply saying so"

@@ -62,7 +62,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `f
 - Hand sound effects to sfxwright when present and read its sounds.json; this plugin's own steps stay as the fallback.
 
 ### C-20261015-1 · 2026-10-15 · Sound, music and sync checks
-- because: cinewright-qc R-20261015-1 (audio, human-practice and practitioner tracks)
+- because: cinewright-qc:R-20261015-1 (audio, human-practice and practitioner tracks)
 - files: references/audio-qc.md
 - MovieLabs audio fault words, lip-sync tolerances, per-stem quality scores, tempo checks, every effect needs a visible cause, sync metrics and spectrograms as flags only.
 

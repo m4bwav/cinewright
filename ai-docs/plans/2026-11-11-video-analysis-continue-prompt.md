@@ -42,4 +42,4 @@ madnesswright built a Project Nexus level from the fan film https://www.youtube.
 - Log every session in `ai-docs/log.md`; research in `ai-docs/research/`; decisions in `ai-docs/decisions/`.
 - Last step: run evergreen-wrapup, update `ai-docs/HANDOFF.md` ("Video analysis track": done, next, waiting on Mark), then print exactly:
 
-`Execute D:/m4bwa/Claude/Projects/Ai/cinewright/ai-docs/plans/2026-11-11-video-analysis-continue-prompt.md`
+`Execute ai-docs/plans/2026-11-11-video-analysis-continue-prompt.md`

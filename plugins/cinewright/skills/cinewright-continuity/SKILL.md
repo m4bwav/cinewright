@@ -24,7 +24,7 @@ Write these in the project folder (shapes in `scripts/schemas/`; layout in cinew
 - `bibles/style.json`: format and one look string.
 - `bibles/props.json` (optional): one description per held prop; compiled verbatim (cinewright-design, entry prop-constants).
 
-Then `CINE cards validate <project>`; fix every ERROR.
+Then `CINE cards validate <project>`; fix every ERROR. `python scripts/bible_words.py <project>` names clothes left in an identity string; move them to wardrobe.
 
 ## Step 2: diff every card
 

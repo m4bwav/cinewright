@@ -14,6 +14,7 @@ sources: ["https://cloud.google.com/blog/products/ai-machine-learning/ultimate-p
 - Each generation starts its picture and sound from nothing. Two clips cut together read as the scene restarting unless something carries across: the same identity strings, refs, light phrase, and one continuous sound named on both sides of the cut.
 - Prefer one generation holding several shots (timestamp blocks) over separate clips, when the model supports it. Put separate generations only at real changes of place or camera side.
 - A clip continued from the previous clip's last frame keeps composition but loses who people are and the shape of props. Restate identity strings and prop constants in every continuation.
+- Give state twice, place once. Restate in words what lasts (clothes, dirt, damage, how far a thing is built) for every person and object the shot names, next to its reference picture; a place that comes back needs its picture. No text for people the shot does not name: it costs framing (R-20261222-2).
 - At a continuation seam, the next clip starts "already moving, no pause"; trim the first few frames where the model eases in.
 - Every prompt states direction with the fixed screen-direction phrases. The model has no map of the scene.
 - Describe what is there. Exclusion lines lose against strong associations; write absences inside the positive description.

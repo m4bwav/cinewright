@@ -93,7 +93,7 @@
     },
     {
       "id": "action-2",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "out/cut is a copy of examples/three-shot, rendered as separate generations. Where exactly should I cut from 1A to 1B and from 1B to 1C so the seams between the generations do not show? Use the project's notes on cutting.",
       "expectations": [
         "the action happened, proven by the evidence below (a tool call in the trace or a written file), not by the reply saying so"
