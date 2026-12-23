@@ -42,7 +42,7 @@ def dot(a, b):
 def ffmpeg(*args):
     """ffmpeg's output and its messages. Sound it could not decode is no evidence about a line, so that ends the run."""
     for strict in ([], ["-xerror"]):  # it can lose sound and still end with 0; -xerror tells that from harmless messages
-        r = subprocess.run([need_tool("ffmpeg"), "-v", "error", "-nostdin", *strict, *args, "-"], capture_output=True)
+        r = subprocess.run([need_tool("ffmpeg"), "-v", "error", *strict, *args, "-"], stdin=subprocess.DEVNULL, capture_output=True)
         said = r.stderr.decode("utf-8", "replace").strip()
         if r.returncode != 0 or not r.stdout or "CRC mismatch" in said:  # a page of an Ogg file is lost, and its length may be wrong too
             raise SystemExit("ffmpeg could not decode %s (exit code %d): %s" % (args[args.index("-i") + 1], r.returncode, said[-900:] or "it gave no message"))
