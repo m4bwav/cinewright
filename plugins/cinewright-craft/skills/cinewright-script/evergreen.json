@@ -48,9 +48,7 @@
     "cases": 7,
     "passed": 6,
     "failed": 1,
-    "failing": [
-      "outcome-1"
-    ],
+    "failing": [],
     "last_failure": {
       "date": "2026-10-05",
       "note": "Mixed harness: rev 2 (a refused command covers that command only) for the 2026-10-05 reruns of the Sonnet and Opus failures, rev 1 for the rest; a full rev-2 rerun is deferred for budget. Haiku-only f"

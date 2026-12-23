@@ -17,7 +17,7 @@ summary: "Read before running or judging cinewright's evals: how a run is isolat
 2. Grading: trigger on the Skill call (2 of 3; decoy 0 of 3); action on the trace (the `cine.py` call), never a file a baseline could write by hand; outcome on stdlib checkers (`checks`) first, then a three-vote Sonnet judge on the remaining expectations, given every assistant message and every file the run wrote.
 3. A case names `plugins` it needs beside its own (craft cases that compile load core), because that is a real install and `compile` needs genvideo's model cards.
 4. Models: Haiku 4.5, Sonnet 5, Opus 5.5, three runs each with the skill and one baseline per model on value cases. Worth is read from the same runs, pooled over models (`export-worth`, then `evergreen.py worth --results`).
-5. Haiku: where Haiku answers in one turn without loading the skill, one description rewrite is made; if it does not move, the failure is recorded with that reason in TESTS.md and not tuned further. Sonnet and Opus failures are tuned to the three-iteration limit.
+5. Haiku: where Haiku answers in one turn without loading the skill, one description rewrite is made; if it does not move, the failure is recorded with that reason in TESTS.md and not tuned further. Such a case does not stay in `tests.failing` of evergreen.json (since 2026-12-22): a name in that list asks everyone who uses the skill to tune it. Sonnet and Opus failures are tuned to the three-iteration limit.
 
 ## Reasons
 
