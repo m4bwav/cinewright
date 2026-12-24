@@ -42,6 +42,7 @@ Resample to 48 kHz, keep the usable dialogue, cover seams with continuous ambien
 2. Reach the target once on the whole mix: measure, gain and limiter if the peak needs room, then a linear loudnorm pass.
 3. Run `CINE qc loud <mix> --preset <target>` on the mix and on the delivery file; both must PASS. Quote the lines.
 4. Stems (dialogue, music, effects) take the same gain as the mix.
+5. Narration laid from a cue list: `python scripts/line_check.py <delivered film> cues.json --runtime <film s>` (the list `voice fit` read) finds each recorded line in the finished sound. CUT, REPEATED, MOVED and MISSING point to a fault in the timeline: listen there, fix it, mix again. LISTEN means it cannot tell: the bed is too near the voice, or a sped-up line was not laid by the printed `--filter` chain. It cannot judge a line laid at another speed (reads as MISSING), a copy within 0.15 s, a fragment under 0.5 s, or another take of the same words. Exit code 2 with an ffmpeg error means that a file is damaged or was not read to its end: nothing was judged, so run again or replace the file.
 
 ## Output
 
