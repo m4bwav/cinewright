@@ -25,6 +25,7 @@ New to this? Start with [Getting started](https://github.com/m4bwav/cinewright/w
 | Host | How |
 |---|---|
 | Claude Code | `/plugin marketplace add m4bwav/cinewright`, then `/plugin install cinewright@cinewright` (and `cinewright-craft@cinewright` for the craft skills) |
+| Google Antigravity | `agy plugin install https://github.com/m4bwav/cinewright` |
 | GitHub Copilot CLI | `copilot plugin marketplace add m4bwav/cinewright`, then `copilot plugin install cinewright@cinewright` |
 | Any agent with the GitHub CLI | `gh skill install m4bwav/cinewright cinewright-continuity --agent claude-code` (plain skill names; `--agent` picks the host folder) |
 | claude.ai | Customize > Skills > Upload skill, one ZIP per skill from the release assets |
