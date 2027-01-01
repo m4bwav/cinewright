@@ -7,7 +7,7 @@ CUT is a cut list (edit/cut.json or the table in edit/cut.md) or a project folde
 scene detection found 8 of 12 cuts in one of ours and a missed cut makes a film look more varied. Spread = standard deviation of the shot lengths / their mean.
 It is held against 145,319 shots of 134 Hollywood films (1935-2005, N. Redfern's hollywood-hawkes data) and 200
 annotated phone videos (AutoShot), which agree. EVEN marks a stretch more even than 99 in 100 there; it says
-unusual, not bad: a cut to a steady beat is even on purpose. Python 3.9+, standard library only.
+unusual, not bad: a cut to a steady beat, or a trailer's fast last run of one-second shots, is even on purpose. Python 3.9+, standard library only.
 """
 # harvestwright: the-cinema-of-eisenstein-with-a Bordwell, The Cinema of Eisenstein (1993), pp. 46, 131 tier A 2027-01-01
 import argparse
@@ -103,7 +103,7 @@ def main(argv=None):
         return 0
     print("spread %.2f; films: %.2f in the middle, 1 in 100 under %.2f, for %d shots in a row" % (rep["spread"], rep["usual"][1], rep["usual"][0], min(40, len(v))))
     for e in rep["even"]:
-        print("EVEN shots %s to %s (%d): spread %.2f, as even as a drum beat; on purpose only if the piece keeps a beat. "
+        print("EVEN shots %s to %s (%d): spread %.2f, as even as a drum beat; on purpose where the piece keeps a beat, or in a trailer's fast last run. "
               "Else give the shots that carry the scene more time and cut the rest shorter" % (e["from"], e["to"], e["shots"], e["spread"]))
     print("pace: %s" % ("%d even stretch(es)" % len(runs) if runs else "OK"))
     return 0
