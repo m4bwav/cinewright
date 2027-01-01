@@ -16,6 +16,8 @@ Status: released and in upkeep; the version is on the [releases page](https://gi
 
 The [wiki](https://github.com/m4bwav/cinewright/wiki) has the pipeline step by step, every `cine.py` command with real output, the video models and an FAQ.
 
+Beside the prompts, the scripts make an animatic from stills, check the join between two generated segments, match a clip's colour to a still, fit narration and write its captions, and take an existing film apart ([examples with pictures](https://github.com/m4bwav/cinewright/wiki/Post-Tools)).
+
 A worked example lives in [examples/three-shot/](examples/three-shot/): a one-line idea taken through brief, script, shot list, bibles, design notes, a continuity diff that catches a planted error, and compiled Veo and MiniMax H3 prompts.
 
 ## Install
