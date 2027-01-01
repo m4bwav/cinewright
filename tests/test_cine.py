@@ -551,6 +551,72 @@ class TestPost(Base):
         self.assertIn("REDUNDANT 1A and 1C look the same", text)
         self.assertFalse((proj / "edit" / "cut.mp4").exists())
 
+class TestPace(Base):
+    """cine_pace.py: how even the shot lengths of a cut are, against films cut by people."""
+    PACE = REPO / "plugins" / "cinewright-craft" / "skills" / "cinewright-edit" / "scripts" / "cine_pace.py"
+
+    def cut(self, lengths, name="cut.json"):
+        f, t, rows = self.tmp / name, 0.0, []
+        for i, s in enumerate(lengths, 1):
+            rows.append({"slate": "%dA" % i, "take": "x.mp4", "in": t, "out": t + s, "reason": "story"})
+            t += s
+        f.write_text(json.dumps(rows), encoding="utf-8")
+        return f
+
+    def test_an_even_cut_is_marked_and_a_varied_one_is_not(self):
+        code, text = run(self.cut([4, 3, 4, 3, 4, 3, 3, 4, 2, 4, 4, 3, 4]), script=self.PACE)
+        self.assertEqual(code, 0, text)
+        self.assertIn("EVEN shots 1A to 13A (13): spread 0.19", text)
+        self.assertIn("1 in 100 under 0.30, for 13 shots", text)
+        code, text = run(self.cut([9, 3, 2, 1.5, 6, 2, 2, 12, 1, 4, 3, 1, 7]), script=self.PACE)
+        self.assertIn("pace: OK", text)
+        self.assertNotIn("EVEN", text)
+
+    def test_an_even_stretch_inside_a_varied_cut_is_named(self):
+        varied = [9, 3, 2, 1.5, 6, 2, 2, 12, 1, 4, 3, 1, 7]
+        code, text = run(self.cut(varied + [4] * 15 + varied), "--json", script=self.PACE)
+        rep = json.loads(text)
+        self.assertEqual(len(rep["even"]), 1, text)
+        self.assertIn(int(rep["even"][0]["from"][:-1]), range(12, 16))
+        self.assertIn(int(rep["even"][0]["to"][:-1]), range(26, 31))
+        self.assertEqual((rep["shots"], rep["usual"]), (41, [0.47, 0.88]))
+
+    def test_limits_follow_the_number_of_shots(self):
+        spec = importlib.util.spec_from_file_location("cine_pace", self.PACE)
+        pace = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pace)
+        self.assertIsNone(pace.usual(5))
+        low = [pace.usual(n)[0] for n in range(6, 60)]
+        self.assertEqual(low, sorted(low))
+        self.assertEqual((low[0], low[-1]), (0.19, 0.47))
+        self.assertAlmostEqual(pace.usual(9)[0], 0.256, places=3)
+        self.assertEqual(pace.even_runs([3.0] * 5), [])
+        self.assertEqual(pace.even_runs([3.0] * 14 + [3.4]), [(0, 14, 0.0)])
+        self.assertEqual(pace.even_runs([3.0] * 6), [(0, 5, 0.0)])
+
+    def test_what_is_no_cut_list_is_refused(self):
+        for lengths, want in (([3, 0, 3], "out is not after in"), ([], "has no rows")):
+            code, text = run(self.cut(lengths), script=self.PACE)
+            self.assertNotEqual(code, 0)
+            self.assertIn(want, text)
+        for name, body, want in (("a.json", "{\"x\": 1}", "no cut list"), ("b.json", "nope", "no cut list"), ("c.json", "[{\"in\": \"a\", \"out\": 2}]", "no cut list"),
+                                 ("d.md", "# nothing", "has no rows"), ("e.mp4", "", "no cut list")):
+            (self.tmp / name).write_text(body, encoding="utf-8")
+            code, text = run(self.tmp / name, script=self.PACE)
+            self.assertNotEqual(code, 0, name)
+            self.assertIn(want, text)
+            self.assertNotIn("Traceback", text)
+        code, text = run(self.tmp, script=self.PACE)
+        self.assertIn("not found", text)
+        (self.tmp / "edit").mkdir()
+        self.cut([3] * 7, "edit/cut.json")
+        code, text = run(self.tmp, script=self.PACE)
+        self.assertIn("EVEN shots 1A to 7A (7)", text)
+        code, text = run(self.cut([3, 4]), script=self.PACE)
+        self.assertEqual(code, 0, text)
+        self.assertIn("too few shots", text)
+
+
 class TestFight(Base):
     """cine_fight.py: fight plans replayed and held against the cards (fight plans, 2026-10-15)."""
     FIGHT = REPO / "plugins" / "cinewright-craft" / "skills" / "cinewright-movement" / "scripts" / "cine_fight.py"
@@ -2234,6 +2300,10 @@ class TestVisualStructure(Base):
         self.assertNotIn("red is held back", out)
         self.assertNotIn("violet", out)
         self.assertIn("2 flag(s)", out)
+        style["visual_structure"]["motifs"] = [{"carrier": "prop"}]  # cards validate names the missing hue; the graph still draws
+        lib.write_text(proj / "bibles/style.json", json.dumps(style))
+        code, out = run("cards", "graph", proj)
+        self.assertIn("FLAG MOTIF: (no hue) never enters", out)
 
     def test_cards_graph_passes_a_shaped_curve(self):
         proj = self.graph_project([(10, "flat", "blue"), (45, "limited", "blue"), (95, "deep", "red"), (30, "flat", "amber")], climax="3", peaks=["3"])

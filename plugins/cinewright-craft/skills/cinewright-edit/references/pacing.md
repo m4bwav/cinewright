@@ -12,7 +12,7 @@ sources: ["Bruce Block, The Visual Story, 3rd ed., 2021, ch. 8 (Rhythm)", "David
 ## Rules
 
 - Average shot length (ASL) = scene length / number of shots. Set a target ASL per scene from its job: quiet and tense scenes long, action and montage short. The style bible's period or director card may give one (cinewright-history).
-- Vary pace across the film: a fast scene lands harder after a slow one. Equal ASL everywhere reads as monotone.
+- Vary pace across the film: a fast scene lands harder after a slow one. Equal ASL everywhere reads as monotone; `cine_pace.py` marks it EVEN.
 - Hold a shot as long as it gives new information or feeling, then cut. A shot's length is set by its content, not by the card's duration; trim a 6 s take to 3.5 s when the beat is done.
 - A wide needs 1-2 s more to read than a close-up of the same moment.
 - Over target length: drop whole shots (the weakest beat) before shaving frames from every shot. Under target: hold reactions, never stretch action.

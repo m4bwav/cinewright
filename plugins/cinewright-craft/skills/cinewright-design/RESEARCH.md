@@ -46,6 +46,13 @@ Best sources (primary first): LoBrutto, The Filmmaker's Guide to Production Desi
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · A turn of mood needs no padding; more cues do not make a feeling clearer
+- Summary: Measured on studyforrest: one feature film, 12 viewers rating without pause, 9 observers of every shown emotion. Viewers who had just felt something bad were as happy at the next glad moment as those who had not (-1.3 of 26 points, range -6.6 to 2.5). How many kinds of cue show an emotion did not change how many observers name it, once its strength is equal. One film, ratings by keys.
+- Track: subject
+- Sources: https://github.com/psychoinformatics-de/studyforrest-data; question from Greg M. Smith, Film Structure and the Emotion System, 2003
+- Magnitude: 0.1
+- Applied: none; nothing here said the opposite
+
 ### R-20261222-1 · 2026-12-22 · The image model's licence covers the sheet, and the film made from it
 - Summary: read on the models' own pages. Apache-2.0: Qwen-Image-2512, Qwen-Image-Edit-2511, FLUX.2 klein 4B. Research or non-commercial only: Qwen-Image-2.1, FLUX.2 klein 9B. MiniMax H3 Image (November 2026) takes up to 16 pictures in one call; its licence bars the USA, the EU, the UK and South Korea without a permit, results included. A LoRA trained on MiniMax H3 is a derivative under H3's licence and carries the same limits.
 - Track: subject

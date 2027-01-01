@@ -46,6 +46,13 @@ Best sources (primary first): ASC Manual; Brown, Cinematography and Motion Pictu
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · Axial cuts in runs
+- Summary: Alexander Nevsky joins whole set-ups by cuts straight in and out on one axis. So the punch-in at the turn is not the only meant straight-in cut.
+- Track: subject
+- Sources: David Bordwell, The Cinema of Eisenstein, 1993 (paraphrased; no text copied)
+- Magnitude: 0.1
+- Applied: C-20270101-1
+
 ### R-20261117-1 · 2026-11-17 · Low-key practical recipe (In Praise of Shadows)
 - Summary: One or two weak warm practicals with flicker, paper diffusion, gold or lacquer catching light in places. Book rule, unverified.
 - Track: subject

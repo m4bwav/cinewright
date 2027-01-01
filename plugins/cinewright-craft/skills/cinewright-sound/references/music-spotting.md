@@ -13,6 +13,7 @@ sources: ["Fred Karlin and Rayburn Wright, On the Track, 2nd ed., 2004", "David 
 
 - Spot after picture lock (cinewright-edit). For each cue write in `sound/plan.md`: cue number, in and out timecode, what it does (tension, release, theme, time passing), diegetic or not, source and license.
 - Start and stop cues on story beats (a look, a decision, a door) or hidden under a louder sound; a cue that starts on a picture cut feels mechanical.
+- Name the one to three moments of the film where picture, cut and music hit together, and keep them rare: a strong picture accent goes with a weak musical one elsewhere (Bordwell on Eisenstein, 1993, p. 187; book rule, unverified).
 - Under dialogue: keep the cue sparse in the dialogue's range (about 300 Hz-3 kHz), duck it 6-10 dB while lines play, or leave the line unscored.
 - Less is more: an unscored scene makes the scored one count. Silence before a big cue gives it weight.
 - Temp music is a guide for mood and tempo, never the final cue unless licensed.

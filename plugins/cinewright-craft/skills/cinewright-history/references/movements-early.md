@@ -11,7 +11,7 @@ sources: ["David Bordwell and Kristin Thompson, Film History: An Introduction, 3
 
 ## Vocabulary
 
-- **soviet-montage** 1924-30 · look: B&W, high contrast, faces as types, masses · lens: wide and close, low angles · light: hard daylight · move: mostly static · cut: fast collision cuts, graphic contrast, repeated action · sound: silent, score · frame 1.33:1 · ref: Battleship Potemkin (1925), Odessa steps ~00:48
+- **soviet-montage** 1924-30 · look: B&W, high contrast, faces as types, masses · lens: wide and close, low angles · light: hard daylight · move: mostly static · cut: fast collision cuts (mean 2 to 2.6 s), graphic contrast, one action overlapped across the cut · sound: silent, score · frame 1.33:1 · ref: Battleship Potemkin (1925), Odessa steps ~00:48
 - **german-expressionism** 1919-27 · look: painted slanted sets, stark B&W, heavy makeup · lens: normal · light: hard, cast shadows as characters · move: static · cut: slow, tinted · frame 1.33:1 · ref: Nosferatu (1922), shadow on the stairs ~01:20
 - **classical-hollywood** 1930-60 · look: glossy studio, invisible style, glamour close-ups · lens: 35-50mm · light: three-point, soft key, backlight halo, high-key · move: smooth dolly, crane · cut: continuity, shot and reverse · sound: lush orchestral · frame 1.37:1 · ref: Casablanca (1942), airport farewell ~01:35
 - **film-noir** 1941-58 · look: B&W, night city, wet streets, blind-slat shadows · lens: wide, deep focus, low angles · light: low-key, hard, 8:1, single source, silhouettes · move: dolly, long take · cut: flashback · sound: voice-over, jazz · frame 1.37:1 · ref: Touch of Evil (1958), opening crane shot 00:00-03:20

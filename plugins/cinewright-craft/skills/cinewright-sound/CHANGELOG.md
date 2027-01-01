@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270101-1 · 2027-01-01 · Cuts go to the downbeat only when music leads (0.6.46)
+- because: R-20270101-1
+- files: references/audio-qc.md, references/music-spotting.md
+- The one rule that contradicted two other entries has its condition now; the spotting plan names the few moments where picture, cut and music meet.
+
 ### C-20261222-4 · 2026-12-22 · Where to get a dialogue stem from a one-track take (0.6.41)
 - because: R-20261222-5
 - files: references/generated-audio.md, references/mix-and-loudness.md
