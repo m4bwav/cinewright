@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# copied from shared/lib/cine_post.py sha256:5cdbe4a47f94778594838d240867a9f5166a091d6cf8b7383f2bb39b66ae2ae8; edit the source
+# copied from shared/lib/cine_post.py sha256:799082d8b891d7050b76b81dbdc7067d9177e7de24e37216b1265126fbe4e520; edit the source
 """cinewright post tools: animatic before any video spend, and one grade across every shot after.
 
 Run it; do not read it. Python 3.9+, standard library only, ffmpeg and ffprobe on PATH.
@@ -492,7 +492,7 @@ def cmd_grade(a):
 def cut_rows(path):
     """edit/cut.json (a list of rows), or the table in edit/cut.md: slate, take, in, out, cut type, reason."""
     if path.suffix == ".json":
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8-sig"))
     rows, num = [], lambda s: float(re.match(r"\s*([0-9.]+)", s).group(1))
     for line in path.read_text(encoding="utf-8").splitlines():
         c = [x.strip() for x in line.strip().strip("|").split("|")]

@@ -572,6 +572,14 @@ class TestPace(Base):
         self.assertIn("pace: OK", text)
         self.assertNotIn("EVEN", text)
 
+    def test_a_byte_order_mark_and_odd_slate_names_are_read(self):
+        f = self.cut([4] * 7)
+        f.write_text(f.read_text(encoding="utf-8").replace("1A", "caf\\u00e9\\u2192"), encoding="utf-8-sig")
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONUTF8"}
+        r = subprocess.run([sys.executable, str(self.PACE), str(f)], capture_output=True, env=dict(env, PYTHONIOENCODING="cp1252"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("EVEN shots caf\u00e9\u2192 to 7A", r.stdout.decode("utf-8"))
+
     def test_an_even_stretch_inside_a_varied_cut_is_named(self):
         varied = [9, 3, 2, 1.5, 6, 2, 2, 12, 1, 4, 3, 1, 7]
         code, text = run(self.cut(varied + [4] * 15 + varied), "--json", script=self.PACE)
@@ -2300,7 +2308,7 @@ class TestVisualStructure(Base):
         self.assertNotIn("red is held back", out)
         self.assertNotIn("violet", out)
         self.assertIn("2 flag(s)", out)
-        style["visual_structure"]["motifs"] = [{"carrier": "prop"}]  # cards validate names the missing hue; the graph still draws
+        style["visual_structure"]["motifs"] = [{"carrier": "prop"}, {"hue": 7, "enters": "2", "reserved_until": "2"}]  # cards validate names a missing or odd hue; the graph still draws
         lib.write_text(proj / "bibles/style.json", json.dumps(style))
         code, out = run("cards", "graph", proj)
         self.assertIn("FLAG MOTIF: (no hue) never enters", out)

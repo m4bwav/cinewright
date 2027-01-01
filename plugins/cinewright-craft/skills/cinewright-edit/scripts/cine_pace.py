@@ -84,6 +84,8 @@ def main(argv=None):
     ap.add_argument("cut", type=Path)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     shots = lengths(a.cut)
     v = [s for _n, s in shots]
     if not v:
