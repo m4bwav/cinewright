@@ -45,6 +45,13 @@ Best sources (primary first): Bordwell and Thompson, Film History and Film Art; 
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · Shot length and overlap in Soviet montage
+- Summary: Mean shot length of the silent Eisenstein films 2 to 2.6 s, Pudovkin about 2.5 s, Dovzhenko 3.5 to 4.5 s, Hollywood of the time 5 to 6 s (p. 46 and note); actions overlap across the cut. Runs of cuts along one axis belong to Alexander Nevsky, and were rare before.
+- Track: subject
+- Sources: David Bordwell, The Cinema of Eisenstein, 1993 (paraphrased; no text copied)
+- Magnitude: 0.1
+- Applied: C-20270101-1
+
 ### R-20261118-1 · 2026-11-18 · Bresson and Antonioni cards
 - Summary: Kovacs splits modernist minimalism into Bresson's (partial framing, offscreen action, elliptical cuts, flat acting), Antonioni's (geometric frames, figures detached from empty settings, inverted dramatic curve, holding past the action) and Bergman's (close-ups on bare backgrounds); the first two became cards, Bergman's card already covers his. Antonioni's own writings back dead time and painted color. Book rules, unverified by a render.
 - Track: subject

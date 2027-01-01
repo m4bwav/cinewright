@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270101-1 · 2027-01-01 · A second meant straight-in cut (0.6.46)
+- because: R-20270101-1
+- files: references/move-grammar.md
+- The punch-in rule names the one style that steps along the axis in runs.
+
 ### C-20261222-1 · 2026-12-22 · camera-moves: one source replaced (0.6.42)
 - because: a check of every web address in the repository; Wikipedia has no page "Camera movement"
 - files: references/camera-moves.md (from shared/vocab; also in analyze, genvideo, qc and shots)

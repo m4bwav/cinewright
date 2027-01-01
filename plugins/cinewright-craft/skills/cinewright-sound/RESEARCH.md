@@ -52,6 +52,13 @@ Best sources (primary first): EBU R128 and its supplements (tech.ebu.ch); ATSC A
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · Cuts and the beat
+- Summary: audio-qc told every cut to snap to the downbeat; pacing (cinewright-edit) and mix-and-loudness say on the beat only when music leads, and hits on picture cuts are no more frequent than chance in professional films. Bordwell on Eisenstein: strong picture accents against weak musical ones, both strong only at the peak (p. 187). Book rule, unverified.
+- Track: subject
+- Sources: David Bordwell, The Cinema of Eisenstein, 1993 (paraphrased; no text copied)
+- Magnitude: 0.1
+- Applied: C-20270101-1
+
 ### R-20261222-1 · 2026-12-22 · EBU R128 is at version 5, and supplement 4 covers films on TV and streaming
 - Summary: The entry cited version 4 (August 2020). Version 5 (November 2023) keeps every target and adds references to supplements 3 and 4. Supplement 4 is new to this skill: for films and drama sent to TV or streaming the whole mix may sit at most 5 LU above the dialogue; within that no dynamics change is needed, and raising the dialogue to the level of the mix should be avoided. Cinema-style mixes can reach 15 LU or more. s2 and Spotify's page are unchanged.
 - Track: subject

@@ -42,7 +42,7 @@ With approved stills (first frames) and a scratch track, cut the film as stills 
 
 ## Step 4: pace and length
 
-Set each scene's average shot length, then reach the target by dropping weak shots before trimming all of them (`kb show pacing`). The total lands within ±0.5 s of `target_seconds` on a short. With a visual plan, run `CINE_POST grade measure SHOTS --plan <project>` on the trimmed shots (named by card id) and fix what runs against it.
+Set each scene's average shot length, then reach the target by dropping weak shots before trimming all of them (`kb show pacing`). Run `python scripts/cine_pace.py <cut list>`: on EVEN, lengthen the shots that carry the scene and shorten the rest, unless the piece keeps a beat or it is a trailer's fast last run. The total lands within ±0.5 s of `target_seconds` on a short. With a visual plan, run `CINE_POST grade measure SHOTS --plan <project>` on the trimmed shots (named by card id) and fix what runs against it.
 
 ## Step 5: write and conform
 

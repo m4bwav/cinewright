@@ -491,7 +491,7 @@ def cmd_grade(a):
 def cut_rows(path):
     """edit/cut.json (a list of rows), or the table in edit/cut.md: slate, take, in, out, cut type, reason."""
     if path.suffix == ".json":
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8-sig"))
     rows, num = [], lambda s: float(re.match(r"\s*([0-9.]+)", s).group(1))
     for line in path.read_text(encoding="utf-8").splitlines():
         c = [x.strip() for x in line.strip().strip("|").split("|")]

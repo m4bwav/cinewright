@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270101-1 · 2027-01-01 · Soviet montage: shot length and overlap (0.6.46)
+- because: R-20270101-1
+- files: references/movements-early.md
+- The card gives the mean shot length and says what is repeated.
+
 ### C-20261118-1 · 2026-11-18 · Bresson and Antonioni cards (Screening Modernism, Architecture of Vision)
 - because: book distillation (technique-harvest round 21), R-20261118-1
 - files: references/directors-auteurs.md

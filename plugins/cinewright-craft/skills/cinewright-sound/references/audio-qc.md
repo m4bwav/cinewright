@@ -17,7 +17,7 @@ volatile_claims: ["sync metric reliability", "SyncReward follows people better t
 - Every effect needs a visible cause on screen at its frame; a sound with no cause is a fault, and so is a visible impact with no sound.
 - Listen with eyes closed once, then with the picture; mark every place where sound covers a picture fault.
 - Score each music cue and effect stem for production quality (Audiobox Aesthetics PQ) and compare takes of one cue; flag a stem far below its siblings.
-- Music: check that the tempo holds (beat tracking; drift and dropped beats are common in generated music) and snap cuts to downbeats. Listen to cymbals, reverb tails and "s" sounds for shimmer; a take that starts noisy is regenerated, not repaired.
+- Music: check that the tempo holds (beat tracking; generated music drifts) and snap cuts to downbeats only where music leads. Listen to cymbals, reverb tails and "s" sounds for shimmer; regenerate a take that starts noisy, do not repair it.
 - Mood fit: rank candidate cues by text-audio similarity (CLAP) to the scene's mood words against a contrasting prompt; relative only.
 - Quiet foley (steps, rain, typing) varies by seed: take the loudest of a few. Prompt only actions that are visible, and state "no music, no speech" positively.
 - Sync metrics (Synchformer offset) flag shots for a look, never reject: they disagree with each other and have reported 0.9 s on in-sync audio. To sort takes, SyncReward (open weights, Apache-2.0) follows people better, by its makers' own test; not tried here. Lip-sync scores (LSE-C/D) correlate poorly with people.

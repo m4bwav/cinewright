@@ -720,7 +720,7 @@ def cards_graph(p):
                 flags.append(("PEAK", "%s spikes at scene %s (%d), but a neighbour is more intense (%d): a contrast with no story peak under it" % (
                     pl["component"], s, level[s], max(near))))
     for m in vs.get("motifs", []):  # colour motifs (cinewright-design color-motifs)
-        hue, held = m["hue"], m.get("reserved_until")
+        hue, held = str(m.get("hue") or "(no hue)"), m.get("reserved_until")
         if m.get("enters") not in order:
             flags.append(("MOTIF", "%s never enters: give it an enters scene that has cards" % hue))
         for s in order[:order.index(held)] if held in order else []:

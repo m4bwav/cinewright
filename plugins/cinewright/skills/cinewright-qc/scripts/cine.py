@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# copied from shared/lib/cine.py sha256:700036f9f9889947b8c343118a4d309bfe2a29adc589d173c0dbb3f43aa39e9f; edit the source
+# copied from shared/lib/cine.py sha256:3792e440810ac72c23ab55e52b539f0daa4f4a7c821686ef13adf1c128eeeba7; edit the source
 """cinewright runtime CLI: kb, cards, compile, continuity, qc, takes, voice.
 
 Run it; do not read it. Python 3.9+, standard library only.
@@ -721,7 +721,7 @@ def cards_graph(p):
                 flags.append(("PEAK", "%s spikes at scene %s (%d), but a neighbour is more intense (%d): a contrast with no story peak under it" % (
                     pl["component"], s, level[s], max(near))))
     for m in vs.get("motifs", []):  # colour motifs (cinewright-design color-motifs)
-        hue, held = m["hue"], m.get("reserved_until")
+        hue, held = str(m.get("hue") or "(no hue)"), m.get("reserved_until")
         if m.get("enters") not in order:
             flags.append(("MOTIF", "%s never enters: give it an enters scene that has cards" % hue))
         for s in order[:order.index(held)] if held in order else []:
