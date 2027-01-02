@@ -35,7 +35,7 @@ Where to look first:
 ## Numbers
 
 - One scene, eleven rounds with its director: of 17 points he raised, 6 came back at least once. Four of those ended when the source was found: a lamp the card had asked for (two repairs had painted over it), a start picture with mirrored carvings, a still opening longer than the trim, a repair that had put a black wall beside the bridge instead of changing the bridge.
-- Two local models planned their next steps on six real notes (one run each). Card and start picture both opened before the first change: 2 of 12 plans without these rules, 11 of 12 with them. On three faults of chance, 4 of 6 plans left the card alone unless all takes had the fault; an earlier wording without the two cases had made all 6 rewrite a good card.
+- Two local models planned their next steps on six real notes (one run each). Card and start picture both opened before the first change: 2 of 12 plans without these rules, 11 of 12 with them. On three faults of chance, 5 of 6 plans left the card alone unless all takes had the fault, as many as without the rules. An earlier wording without the two cases had made all 6 rewrite a good card.
 
 ## Pitfalls
 
