@@ -3,8 +3,8 @@ title: Sound layers and stems
 slug: sound-layers
 summary: Build every scene from the same six layers (dialogue, foley, hard effects, ambience, room tone, music), keep them on separate tracks, and deliver dialogue, music and effects stems beside the mix.
 tags: [sound, layers, stems, foley, ambience, dme]
-last_checked: 2026-11-13
-sources: ["David Sonnenschein, Sound Design, 2001", "Tomlinson Holman, Sound for Film and Television, 3rd ed., 2010", "Walter Murch, Suddenly Something Clicked, 2025"]
+last_checked: 2027-01-02
+sources: ["David Sonnenschein, Sound Design, 2001", "Tomlinson Holman, Sound for Film and Television, 3rd ed., 2010", "Walter Murch, Suddenly Something Clicked, 2025", "Jay Rose, Producing Great Sound for Film and Video, 4th ed., 2014, ch. 17"]
 ---
 
 # Sound layers and stems
@@ -23,6 +23,7 @@ sources: ["David Sonnenschein, Sound Design, 2001", "Tomlinson Holman, Sound for
 - Tag each layer in `sound/plan.md` by where it sits on that range: speech (read for meaning), middle (a footstep, a door: sound with a shape), music (felt, not read). Where the two loudest layers at one moment carry the same tag, flag it: lower one, move it, or swap it for a sound of another kind. Book rule, unverified.
 - Plan density across the whole film, not one level throughout: mark where it thins and where it peaks, and let a sparse stretch come before each peak so the peak reads. Book rule, unverified.
 - One or two walkers need steps in sync. With three or more, get the pace and the surface right and stop syncing each step.
+- A cue that only works when it is hardly audible: switch it off first and play the moment. Not missed: leave it out. Missed: bring it back loud enough to do its work (Rose; book rule, unverified).
 - Stems: deliver D (dialogue), M (music) and E (effects, with foley and ambience) as separate files, each the length of the cut, which sum to the full mix. A dubbed or re-edited version needs them.
 - Reduced sound: for a quiet or inward sequence keep one real source (a clock, wind, a tap) and drop the rest; a single sound carries more than a full bed. Book rule, unverified (after Tarkovsky).
 

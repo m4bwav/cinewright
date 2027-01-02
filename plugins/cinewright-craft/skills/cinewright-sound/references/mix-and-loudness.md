@@ -3,7 +3,7 @@ title: Mix and loudness
 slug: mix-and-loudness
 summary: Mix in a fixed order (dialogue, effects, ambience, music) at 48 kHz, then reach the stated target once on the whole mix: gain and limiter, a linear loudnorm pass, qc loud.
 tags: [sound, mix, loudness, loudnorm, true-peak, ffmpeg]
-last_checked: 2026-12-22
+last_checked: 2027-01-02
 sources: ["https://ffmpeg.org/ffmpeg-filters.html", "https://tech.ebu.ch/docs/r/r128.pdf", "https://tech.ebu.ch/docs/r/r128s4.pdf", "Tomlinson Holman, Sound for Film and Television, 3rd ed., 2010", "https://github.com/Leonxlnx/earshot/blob/main/docs/launch-video-sound.md"]
 ---
 
@@ -23,7 +23,7 @@ sources: ["https://ffmpeg.org/ffmpeg-filters.html", "https://tech.ebu.ch/docs/r/
   4. Run `CINE qc loud mix.wav --preset <target>` and again on the delivery file; quote both.
 - Loudness range (LRA) for web and phones: about 5-10 LU; wider ranges make quiet lines inaudible on a phone speaker.
 - For TV and streaming, check the gap between mix and dialogue (EBU R128 s4): run `CINE qc loud` on the mix and on the dialogue stem and subtract (no stem: entry generated-audio names a voice isolator). Over 5 LU: lower the effects and music around the lines, do not raise the dialogue to meet them. 5 LU or less: leave the dynamics alone.
-- Reverb places a sound: dry reads as near, diffuse as far. To keep music on through dialogue, try blurring it with room reverb as well as ducking it, then bring it back dry when the line ends (worldizing, Murch, Suddenly Something Clicked, 2025; a film practice, untested on generated audio).
+- Reverb places a sound: dry reads as near, diffuse as far. Blurring the music with room reverb while a line runs, then dry again (worldizing, Murch, Suddenly Something Clicked, 2025), is a matter of taste: at equal loudness it saved no words in our test, so duck the music all the same.
 - Stems are normalised together with the mix (same gain), never each to the target (entry sound-layers).
 
 ## Numbers

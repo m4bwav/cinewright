@@ -52,6 +52,14 @@ Best sources (primary first): EBU R128 and its supplements (tech.ebu.ch); ATSC A
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270102-1 · 2027-01-02 · What keeps a line understood: another voice, a small speaker, a wall, blurred music
+- Summary: measured with a speech recogniser (Whisper) as the listener, all versions at equal loudness unless a level is named. Two voices, LibriSpeech, 80 lines: at 6 dB under, a rear voice with its top cut at 2 kHz cost 9% of the front words against 16% for the plain voice, the same as the plain voice at 9 dB (8%). Held-out (FLEURS, other voices, a smaller model, 75 lines): 24 against 31%, plain at 9 dB 23%. Rose's recipe of a cut below 300 Hz gained nothing in the first test (16 and 16%) and lost 1 to 6 points in the second; a little room on top seemed to help in the first (12%), within chance. Phone and set chains, 50 lines: 2.9 and 3.8% lost against 3.3% clean. Wall at 700 Hz twice: 12% at full level, 49% at 10 dB down over pink noise 20 dB under the line; at 1.5 kHz once 4 and 9%. Room reverb on music, 50 lines: 6.1 (some), 5.6 (all wet) and 6.4% (a hall) against 6.2% dry at equal loudness; music 3 dB lower 5.0%. The faint cue and the lone effect are book rules without a test.
+- Limits: a recogniser is not an ear. It counts words, not how natural or how tiring it sounds, and the recordings end at 8 kHz, so a cut above that was not tested. Distance and quality of the rear voice were not judged by a listener.
+- Track: subject, practice
+- Sources: Jay Rose, Producing Great Sound for Film and Video, 4th ed., 2014; Gareth Fry, Sound Design for the Stage, 2019 (both paraphrased); speech from LibriSpeech and FLEURS (CC BY 4.0)
+- Magnitude: 0.2
+- Applied: C-20270102-1
+
 ### R-20270101-1 · 2027-01-01 · Cuts and the beat
 - Summary: audio-qc told every cut to snap to the downbeat; pacing (cinewright-edit) and mix-and-loudness say on the beat only when music leads, and hits on picture cuts are no more frequent than chance in professional films. Bordwell on Eisenstein: strong picture accents against weak musical ones, both strong only at the peak (p. 187). Book rule, unverified.
 - Track: subject
