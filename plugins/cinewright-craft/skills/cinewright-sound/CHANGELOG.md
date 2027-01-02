@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270102-1 · 2027-01-02 · Two voices at once, a set in the room, a line through a wall, in numbers (0.6.48)
+- because: R-20270102-1
+- files: references/sound-perspective.md, references/sound-layers.md, references/mix-and-loudness.md
+- `voice_treatment: speaker` had no numbers, overlapping lines had no rule, and the advice to blur music under a line was untested. It is tested now and saves no words.
+
 ### C-20270101-1 · 2027-01-01 · Cuts go to the downbeat only when music leads (0.6.46)
 - because: R-20270101-1
 - files: references/audio-qc.md, references/music-spotting.md
