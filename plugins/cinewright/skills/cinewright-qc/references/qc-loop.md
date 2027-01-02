@@ -22,7 +22,7 @@ sources: ["https://arxiv.org/abs/2503.21755", "https://tech.ebu.ch/docs/r/r128.p
 - A take that fails only on edit-stage codes is kept as `keep-fix-in-edit`.
 - A take that is not the keeper but has a usable part (a reaction, a cutaway, a better end) is logged `hold`, not deleted; the edit may need it (book rule, unverified).
 - Record the observed end state of every kept take; the next card starts from what is there, not what was planned.
-- A note on the whole cut is a symptom: look for the cause up to a few scenes earlier before re-rendering the scene it names (cinewright-edit, entry assembly-to-delivery).
+- A note from the director or a viewer names a symptom: find its source before you repair (entry note-source). A note on the whole cut may have its cause a few scenes earlier (cinewright-edit, entry assembly-to-delivery).
 
 ## Numbers
 

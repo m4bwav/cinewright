@@ -4,6 +4,10 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270101-2 · 2027-01-01 · A fault inside one shot goes to cinewright-qc's note-source (0.6.47)
+- because: cinewright-qc R-20270101-1
+- files: references/assembly-to-delivery.md (the line on notes)
+
 ### C-20270101-1 · 2027-01-01 · A mark for a cut whose shots all run equally long (0.6.46)
 - because: R-20270101-1
 - files: scripts/cine_pace.py (new), SKILL.md (Step 4), references/pacing.md (at its token budget, so the numbers stand in the script and in R-20270101-1)

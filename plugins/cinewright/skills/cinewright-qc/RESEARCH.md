@@ -53,6 +53,14 @@ Best sources (primary first): ffmpeg filter docs, EBU R128 and Tech 3341, benchm
 
 Newest first. `Track` is subject, tooling, practice, or testing.
 
+### R-20270101-1 · 2027-01-01 · Book harvest: Catmull with Wallace, Creativity, Inc. (2014), against our own review rounds
+- Summary: the reviewers see the problem reliably and its source badly, so the maker takes the problem and looks for the source, often elsewhere (ch. 5, 10); work that comes back from a review with the same problem is stuck (ch. 6). One studio's account, no comparison. Held against one of our scenes with eleven rounds: 6 of 17 points came back (8 if a new fault in the same place counts), and four of them ended when the source was found in the card, the start picture, the trim or an earlier repair. Two local models on six unseen real notes: card and start picture opened before the first change in 2 of 12 plans without the rules, 11 of 12 with them (one run each; plans only, nothing was rendered). On faults of chance 5 of 6 plans left card and picture alone with and without the rules, and none of 6 with an earlier wording that had no separate case for chance.
+- Does not carry: reviewers without authority. Here the one who writes the note is the director, and a fix he names is an order.
+- Track: practice
+- Sources: Ed Catmull with Amy Wallace, Creativity, Inc., Random House, 2014
+- Magnitude: 0.3
+- Applied: C-20270101-1
+
 ### R-20261222-1 · 2026-12-22 · A probability per claim is now cheap: Ollama for every token, and decision models
 - Summary: Ollama 0.40.25 returns a log probability for every generated token when asked (three local runs on CPU: 12 of 13, 14 of 14 and 14 of 14 tokens, with alternatives at each keyed yes or no). The entry said first token only, true in 0.35.1. An open issue reports that asking for them can change a long greedy reply. Decision models skip the prose: Gemini Decision 2 (2026-12-15) takes up to 1,000 claims on one text, image, audio or video input for 0.10 USD per million input tokens; about ten run in Ollama on still images, from 0.85 to 34 GB (its decision list, read the same day). They do not describe before they judge, which cost our local judge accuracy.
 - Track: tooling

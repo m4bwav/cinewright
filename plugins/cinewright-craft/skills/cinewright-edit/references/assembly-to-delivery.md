@@ -20,7 +20,7 @@ sources: ["https://ffmpeg.org/ffmpeg-filters.html", "Ken Dancyger, The Technique
 - Make the first assembly picture only (muted) to judge the visual rhythm; add the sound after (after Murch).
 - Before the fine cut, look through all the passing takes of the scene once more. Better material turns up on the second look.
 - Audience pass, on the whole cut: a fresh agent context with no script, brief or cards watches it at full size and answers who is where, which way everyone is going, what happened, what it felt, and where it got lost. Compare the answers with the brief.
-- Notes from the user or the audience pass are symptoms. Look for the cause up to a few scenes earlier (a missing setup, unclear geography) before re-rendering the scene they name.
+- Notes from the user or the audience pass are symptoms. Look for the cause up to a few scenes earlier (a missing setup, unclear geography) before re-rendering the scene they name. A fault inside one shot: cinewright-qc, entry note-source (the other takes, then the card and the start picture).
 - When a choice is open, show two concrete cut versions side by side rather than asking an open question.
 
 ## Numbers

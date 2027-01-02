@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:`, `files:`, and a sentence on what changed.
 
+### C-20270101-1 · 2027-01-01 · New entry note-source: find where a note's fault comes from before repairing it (0.6.47)
+- because: R-20270101-1
+- files: references/note-source.md (new), references/qc-loop.md (the line on notes), cinewright-edit's references/assembly-to-delivery.md (pointer)
+- One take has the fault: chance, leave the card alone. All takes have it, or it came back: an input holds it, so change that and render again; never repair a returning point the same way twice.
+
 ### C-20261222-4 · 2026-12-22 · review-passes: a source that is gone is marked (0.6.42)
 - because: a check of every web address in the repository; Frame.io's comment guide no longer answers
 - files: references/review-passes.md (sources)
