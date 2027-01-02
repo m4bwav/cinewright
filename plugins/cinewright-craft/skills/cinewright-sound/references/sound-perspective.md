@@ -25,7 +25,7 @@ sources: ["David Bordwell and Kristin Thompson, Film Art: An Introduction, 12th 
 - Phone band-pass about 300-3400 Hz (the standard telephone band). Next-room music -6 to -10 dB plus reverb: an assumption, set by ear.
 - A radio or TV set in the room (`speaker`): `highpass=f=200:p=2,lowpass=f=7000:p=2,acompressor=threshold=-32dB:ratio=8:attack=3:release=80,aecho=0.9:0.6:9|17|29:0.3|0.22|0.15` (the band after Rose). Phone: the same with 300 and 3400 and without the echo. Set the level after the chain. Neither costs words: a recogniser missed no more than on the clean line.
 - Two voices, words of the front line lost to a recogniser in two tests (alone 3 and 10%): rear voice 3 dB under 26 and 47%, 6 dB 16 and 31%, 9 dB 8 and 23%, 12 dB 5 and 17%; with its top cut, 6 dB under 9 and 24%.
-- Through a wall: a cut at 1.5 kHz (one 12 dB filter) keeps the line readable, at 700 Hz (two of them) half the words are gone once it is 10 dB down with a quiet room's noise over it (1.5 kHz: 9%). For a line the plot needs, put the cut at 1.5 kHz or higher; lower makes it a murmur, and the card says so.
+- Through a wall: a cut at 1.5 kHz (one 12 dB filter) keeps the line readable, at 700 Hz (two of them) a third to half of the words are gone once it is 10 dB down with a quiet room's noise over it (1.5 kHz: 9%). For a line the plot needs, put the cut at 1.5 kHz or higher; lower makes it a murmur, and the card says so.
 
 ## Verify
 
